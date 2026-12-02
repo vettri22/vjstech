@@ -5,6 +5,7 @@ export interface Env {
   DB: D1Database;
   ASSETS: Fetcher;
   JWT_SECRET: string;
+  AUTH_PEPPER?: string;
   ADMIN_INITIAL_EMAIL?: string;
   ADMIN_INITIAL_PASSWORD?: string;
 }
@@ -18,6 +19,7 @@ export interface JwtUser {
 }
 
 const encoder = new TextEncoder();
+const decoder = new TextDecoder();
 
 function base64UrlEncode(data: Uint8Array | string): string {
   const bytes = typeof data === 'string' ? encoder.encode(data) : data;
@@ -39,6 +41,12 @@ function base64UrlDecode(str: string): Uint8Array {
   return bytes;
 }
 
+function toHex(bytes: ArrayBuffer): string {
+  return Array.from(new Uint8Array(bytes))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+}
+
 async function getHmacKey(secret: string): Promise<CryptoKey> {
   return crypto.subtle.importKey(
     'raw',
@@ -49,6 +57,93 @@ async function getHmacKey(secret: string): Promise<CryptoKey> {
   );
 }
 
+async function getAesKey(pepper: string): Promise<CryptoKey> {
+  const digest = await crypto.subtle.digest('SHA-256', encoder.encode(`vjs-email-aes:${pepper}`));
+  return crypto.subtle.importKey('raw', digest, { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']);
+}
+
+export function getPepper(env: Env): string {
+  return env.AUTH_PEPPER || env.JWT_SECRET || 'vjs-tech-fallback-secret';
+}
+
+// ==========================================
+// MULTI-LAYER DOUBLE HASHING (PASSWORDS & EMAILS)
+// ==========================================
+
+/**
+ * Layer 1: SHA-256(password) -> HMAC-SHA256(pepper, layer1)
+ * Layer 2: bcrypt(layer1Hmac, cost=10)
+ */
+async function passwordLayer1Digest(password: string, pepper: string): Promise<string> {
+  const sha = await crypto.subtle.digest('SHA-256', encoder.encode(password));
+  const key = await getHmacKey(`pw-pepper:${pepper}`);
+  const hmac = await crypto.subtle.sign('HMAC', key, encoder.encode(toHex(sha)));
+  return toHex(hmac);
+}
+
+export async function hashPassword(password: string, pepper: string): Promise<string> {
+  const layer1 = await passwordLayer1Digest(password, pepper);
+  const layer2 = await bcrypt.hash(layer1, 10);
+  return `dh1:${layer2}`;
+}
+
+export async function verifyPassword(
+  password: string,
+  storedHash: string,
+  pepper: string
+): Promise<{ valid: boolean; needsUpgrade: boolean }> {
+  if (storedHash.startsWith('dh1:')) {
+    const layer1 = await passwordLayer1Digest(password, pepper);
+    const valid = await bcrypt.compare(layer1, storedHash.slice(4));
+    return { valid, needsUpgrade: false };
+  }
+  // Legacy single-layer bcrypt fallback with transparent upgrade
+  const valid = await bcrypt.compare(password, storedHash);
+  return { valid, needsUpgrade: valid };
+}
+
+/**
+ * Multi-layer double hash for email blind index:
+ * Layer 1: SHA-256(normalizedEmail)
+ * Layer 2: HMAC-SHA256(pepper, layer1)
+ */
+export async function doubleHashEmail(email: string, pepper: string): Promise<string> {
+  const normalized = email.trim().toLowerCase();
+  const sha = await crypto.subtle.digest('SHA-256', encoder.encode(normalized));
+  const key = await getHmacKey(`email-pepper:${pepper}`);
+  const hmac = await crypto.subtle.sign('HMAC', key, encoder.encode(toHex(sha)));
+  return `eh1:${toHex(hmac)}`;
+}
+
+/**
+ * AES-256-GCM encryption for email at rest (never stored in plaintext in DB)
+ */
+export async function encryptEmail(email: string, pepper: string): Promise<string> {
+  const normalized = email.trim().toLowerCase();
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const key = await getAesKey(pepper);
+  const cipher = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, encoder.encode(normalized));
+  return `enc:v1:${base64UrlEncode(iv)}:${base64UrlEncode(new Uint8Array(cipher))}`;
+}
+
+export async function decryptEmail(stored: string, pepper: string): Promise<string> {
+  if (!stored || !stored.startsWith('enc:v1:')) return stored;
+  try {
+    const parts = stored.split(':');
+    if (parts.length !== 4) return stored;
+    const iv = base64UrlDecode(parts[2]);
+    const cipher = base64UrlDecode(parts[3]);
+    const key = await getAesKey(pepper);
+    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, cipher);
+    return decoder.decode(plain);
+  } catch {
+    return '[encrypted]';
+  }
+}
+
+// ==========================================
+// JWT SIGNING & VERIFICATION
+// ==========================================
 export async function signJwt(user: JwtUser, secret: string): Promise<string> {
   const now = Math.floor(Date.now() / 1000);
   const ttl = user.role === 'admin' ? 86400 : 86400 * 7;
@@ -68,20 +163,12 @@ export async function verifyJwt(token: string, secret: string): Promise<JwtUser 
     const key = await getHmacKey(secret);
     const ok = await crypto.subtle.verify('HMAC', key, base64UrlDecode(sig), encoder.encode(`${header}.${payload}`));
     if (!ok) return null;
-    const decoded = JSON.parse(new TextDecoder().decode(base64UrlDecode(payload))) as JwtUser;
+    const decoded = JSON.parse(decoder.decode(base64UrlDecode(payload))) as JwtUser;
     if (decoded.exp && decoded.exp < Math.floor(Date.now() / 1000)) return null;
     return decoded;
   } catch {
     return null;
   }
-}
-
-export async function hashPassword(password: string): Promise<string> {
-  return bcrypt.hash(password, 10);
-}
-
-export async function comparePassword(password: string, hash: string): Promise<boolean> {
-  return bcrypt.compare(password, hash);
 }
 
 export async function requireAuth(c: Context<{ Bindings: Env; Variables: { user: JwtUser } }>, next: Next) {

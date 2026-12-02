@@ -4,23 +4,59 @@ import { z } from 'zod';
 import {
   Env,
   JwtUser,
+  getPepper,
   signJwt,
   hashPassword,
-  comparePassword,
+  verifyPassword,
+  doubleHashEmail,
+  encryptEmail,
+  decryptEmail,
   requireAuth,
   requireAdmin,
   logAudit,
 } from './auth';
+import {
+  securityShield,
+  checkRateLimit,
+  recordRateLimitHit,
+  clearRateLimit,
+} from './security';
 
 const app = new Hono<{ Bindings: Env; Variables: { user: JwtUser } }>();
 const SITE_URL = 'https://vjstech.vettriselvam190.workers.dev';
+const ALLOWED_ORIGINS = [
+  'https://vjstech.vettriselvam190.workers.dev',
+  'http://localhost:3000',
+  'http://127.0.0.1:3000',
+];
+
+// Global Error Handler — never leak internal stack traces or DB schemas
+app.onError((err, c) => {
+  console.error('Unhandled edge error:', err);
+  return c.json({ error: 'An internal security or server error occurred.' }, 500);
+});
+
+// Edge WAF + Strict Security Headers on all routes
+app.use('*', securityShield);
+
+// Global API Burst Rate Limiter (120 req / 60s per IP)
+app.use('/api/*', async (c, next) => {
+  const ip = c.req.header('cf-connecting-ip') || 'unknown';
+  const rl = await checkRateLimit(c.env.DB, `global:${ip}`, 120, 60_000);
+  if (!rl.allowed) {
+    return c.json({ error: 'Rate limit exceeded. Please slow down.' }, 429);
+  }
+  await recordRateLimitHit(c.env.DB, `global:${ip}`, 120, 60_000);
+  await next();
+});
 
 app.use(
   '/api/*',
   cors({
-    origin: '*',
+    origin: (origin) => (!origin || ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0]),
     allowHeaders: ['Content-Type', 'Authorization'],
     allowMethods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    credentials: true,
   })
 );
 
@@ -151,11 +187,31 @@ app.post('/api/auth/login', async (c) => {
   if (!parsed.success) return c.json({ error: parsed.error.errors[0].message }, 400);
 
   const { email, password } = parsed.data;
-  const user = await c.env.DB.prepare('SELECT * FROM users WHERE email = ?').bind(email).first<any>();
-  const ip = c.req.header('cf-connecting-ip') || '';
+  const pepper = getPepper(c.env);
+  const emailHash = await doubleHashEmail(email, pepper);
+  const ip = c.req.header('cf-connecting-ip') || 'unknown';
+  const rlKey = `login:${ip}:${emailHash}`;
+
+  // Strict Brute-Force Rate Limit: max 5 failed attempts per 15 min
+  const rl = await checkRateLimit(c.env.DB, rlKey, 5, 15 * 60 * 1000);
+  if (!rl.allowed) {
+    return c.json(
+      {
+        error: `Security Rate Limit: Too many failed login attempts. Try again in ${Math.ceil(rl.retryAfterSec / 60)} minutes or request admin unlock.`,
+        rateLimitReached: true,
+      },
+      429
+    );
+  }
+
+  // Lookup via multi-layer double-hashed email blind index (with legacy fallback)
+  const user = await c.env.DB.prepare('SELECT * FROM users WHERE email_hash = ? OR email = ?')
+    .bind(emailHash, email)
+    .first<any>();
 
   if (!user) {
-    await logAudit(c.env.DB, { action: 'LOGIN_FAILURE', entityType: 'USER', details: { email }, ipAddress: ip });
+    await recordRateLimitHit(c.env.DB, rlKey, 5, 15 * 60 * 1000);
+    await logAudit(c.env.DB, { action: 'LOGIN_FAILURE', entityType: 'USER', details: { emailHash }, ipAddress: ip });
     return c.json({ error: 'Invalid email address or password.' }, 401);
   }
   if (user.role === 'client' && user.client_status === 'inactive') {
@@ -164,20 +220,35 @@ app.post('/api/auth/login', async (c) => {
       403
     );
   }
-  const ok = await comparePassword(password, user.password_hash);
-  if (!ok) {
+
+  const pwCheck = await verifyPassword(password, user.password_hash, pepper);
+  if (!pwCheck.valid) {
+    await recordRateLimitHit(c.env.DB, rlKey, 5, 15 * 60 * 1000);
     await logAudit(c.env.DB, {
       userId: user.id,
       action: 'LOGIN_FAILURE',
       entityType: 'USER',
-      details: { email, reason: 'Password mismatch' },
+      details: { reason: 'Password mismatch' },
       ipAddress: ip,
     });
     return c.json({ error: 'Invalid email address or password.' }, 401);
   }
 
+  // Clear login rate limit on successful authentication
+  await clearRateLimit(c.env.DB, rlKey);
+
+  // Transparently upgrade legacy single-hash / plaintext email rows to multi-layer double-hashed + encrypted
+  if (pwCheck.needsUpgrade || !user.email_hash || !String(user.email).startsWith('enc:v1:')) {
+    const upgradedHash = pwCheck.needsUpgrade ? await hashPassword(password, pepper) : user.password_hash;
+    const encryptedEmail = await encryptEmail(email, pepper);
+    await c.env.DB.prepare('UPDATE users SET email = ?, email_hash = ?, password_hash = ?, updated_at = ? WHERE id = ?')
+      .bind(encryptedEmail, emailHash, upgradedHash, new Date().toISOString(), user.id)
+      .run();
+  }
+
+  const plainEmail = await decryptEmail(user.email, pepper);
   const token = await signJwt(
-    { id: user.id, email: user.email, role: user.role, fullName: user.full_name },
+    { id: user.id, email: plainEmail, role: user.role, fullName: user.full_name },
     c.env.JWT_SECRET || 'vjs-tech-fallback-secret'
   );
   await logAudit(c.env.DB, { userId: user.id, action: 'LOGIN_SUCCESS', entityType: 'USER', entityId: user.id, ipAddress: ip });
@@ -186,7 +257,7 @@ app.post('/api/auth/login', async (c) => {
     token,
     user: {
       id: user.id,
-      email: user.email,
+      email: plainEmail,
       fullName: user.full_name,
       role: user.role,
       clientStatus: user.client_status || 'active',
@@ -197,23 +268,33 @@ app.post('/api/auth/login', async (c) => {
 });
 
 app.post('/api/auth/register', async (c) => {
+  const ip = c.req.header('cf-connecting-ip') || 'unknown';
+  const rl = await checkRateLimit(c.env.DB, `register:${ip}`, 5, 15 * 60 * 1000);
+  if (!rl.allowed) return c.json({ error: 'Too many registration attempts. Please try again later.' }, 429);
+  await recordRateLimitHit(c.env.DB, `register:${ip}`, 5, 15 * 60 * 1000);
+
   const body = await c.req.json().catch(() => ({}));
   const parsed = registerSchema.safeParse(body);
   if (!parsed.success) return c.json({ error: parsed.error.errors[0].message }, 400);
 
   const { email, password, fullName, organization, phone } = parsed.data;
-  const existing = await c.env.DB.prepare('SELECT id FROM users WHERE email = ?').bind(email).first();
+  const pepper = getPepper(c.env);
+  const emailHash = await doubleHashEmail(email, pepper);
+  const existing = await c.env.DB.prepare('SELECT id FROM users WHERE email_hash = ? OR email = ?')
+    .bind(emailHash, email)
+    .first();
   if (existing) return c.json({ error: 'An account with this email address already exists.' }, 409);
 
   const id = crypto.randomUUID();
   const now = new Date().toISOString();
-  const hash = await hashPassword(password);
+  const hash = await hashPassword(password, pepper);
+  const encryptedEmail = await encryptEmail(email, pepper);
 
   await c.env.DB.prepare(
-    `INSERT INTO users (id, email, password_hash, full_name, role, client_status, organization, phone, created_at, updated_at)
-     VALUES (?, ?, ?, ?, 'client', 'active', ?, ?, ?, ?)`
+    `INSERT INTO users (id, email, email_hash, password_hash, full_name, role, client_status, organization, phone, created_at, updated_at)
+     VALUES (?, ?, ?, ?, ?, 'client', 'active', ?, ?, ?, ?)`
   )
-    .bind(id, email, hash, fullName, organization || null, phone || null, now, now)
+    .bind(id, encryptedEmail, emailHash, hash, fullName, organization || null, phone || null, now, now)
     .run();
 
   const token = await signJwt(
@@ -225,6 +306,7 @@ app.post('/api/auth/register', async (c) => {
 
 app.get('/api/auth/me', requireAuth, async (c) => {
   const jwtUser = c.get('user');
+  const pepper = getPepper(c.env);
   const user = await c.env.DB.prepare(
     'SELECT id, email, full_name, role, organization, phone, created_at FROM users WHERE id = ?'
   )
@@ -234,7 +316,7 @@ app.get('/api/auth/me', requireAuth, async (c) => {
   return c.json({
     user: {
       id: user.id,
-      email: user.email,
+      email: await decryptEmail(user.email, pepper),
       fullName: user.full_name,
       role: user.role,
       organization: user.organization,
@@ -247,11 +329,18 @@ app.get('/api/auth/me', requireAuth, async (c) => {
 app.post('/api/auth/logout', requireAuth, (c) => c.json({ message: 'Successfully logged out.' }));
 
 app.get('/api/auth/clients', requireAdmin, async (c) => {
+  const pepper = getPepper(c.env);
   const { results } = await c.env.DB.prepare(
     `SELECT id, email, full_name, organization, phone, COALESCE(client_status, 'active') as client_status, created_at, updated_at
      FROM users WHERE role = 'client' ORDER BY created_at DESC`
-  ).all();
-  return c.json({ clients: results });
+  ).all<any>();
+  const clients = await Promise.all(
+    results.map(async (u) => ({
+      ...u,
+      email: await decryptEmail(u.email, pepper),
+    }))
+  );
+  return c.json({ clients });
 });
 
 app.post('/api/auth/create-client', requireAdmin, async (c) => {
@@ -260,19 +349,24 @@ app.post('/api/auth/create-client', requireAdmin, async (c) => {
   if (!parsed.success) return c.json({ error: parsed.error.errors[0].message }, 400);
 
   const { email, password, fullName, organization, phone, clientStatus } = parsed.data;
-  const existing = await c.env.DB.prepare('SELECT id FROM users WHERE email = ?').bind(email).first();
+  const pepper = getPepper(c.env);
+  const emailHash = await doubleHashEmail(email, pepper);
+  const existing = await c.env.DB.prepare('SELECT id FROM users WHERE email_hash = ? OR email = ?')
+    .bind(emailHash, email)
+    .first();
   if (existing) return c.json({ error: 'A user account with this email address already exists.' }, 409);
 
   const id = crypto.randomUUID();
   const now = new Date().toISOString();
-  const hash = await hashPassword(password);
+  const hash = await hashPassword(password, pepper);
+  const encryptedEmail = await encryptEmail(email, pepper);
   const status = clientStatus || 'active';
 
   await c.env.DB.prepare(
-    `INSERT INTO users (id, email, password_hash, full_name, role, client_status, organization, phone, created_at, updated_at)
-     VALUES (?, ?, ?, ?, 'client', ?, ?, ?, ?, ?)`
+    `INSERT INTO users (id, email, email_hash, password_hash, full_name, role, client_status, organization, phone, created_at, updated_at)
+     VALUES (?, ?, ?, ?, ?, 'client', ?, ?, ?, ?, ?)`
   )
-    .bind(id, email, hash, fullName, status, organization || null, phone || null, now, now)
+    .bind(id, encryptedEmail, emailHash, hash, fullName, status, organization || null, phone || null, now, now)
     .run();
 
   return c.json(
@@ -328,9 +422,17 @@ app.get('/api/auth/unlock-requests', requireAdmin, async (c) => {
 });
 
 app.post('/api/auth/approve-unlock/:id', requireAdmin, async (c) => {
+  const unlockId = c.req.param('id');
+  const item = await c.env.DB.prepare('SELECT email, ip_address FROM rate_limit_unlocks WHERE id = ?')
+    .bind(unlockId)
+    .first<{ email: string; ip_address: string }>();
   await c.env.DB.prepare('UPDATE rate_limit_unlocks SET status = ?, resolved_at = ? WHERE id = ?')
-    .bind('approved', new Date().toISOString(), c.req.param('id'))
+    .bind('approved', new Date().toISOString(), unlockId)
     .run();
+  if (item) {
+    const emailHash = await doubleHashEmail(item.email, getPepper(c.env));
+    await clearRateLimit(c.env.DB, `login:${item.ip_address || 'unknown'}:${emailHash}`);
+  }
   return c.json({ success: true, message: 'Rate limit unlock approved.' });
 });
 
@@ -582,6 +684,13 @@ const enquirySchema = z.object({
 });
 
 app.post('/api/enquiries', async (c) => {
+  const ip = c.req.header('cf-connecting-ip') || 'unknown';
+  const rl = await checkRateLimit(c.env.DB, `enquiry:${ip}`, 5, 15 * 60 * 1000);
+  if (!rl.allowed) {
+    return c.json({ error: 'Too many enquiries submitted. Please wait 15 minutes before trying again.' }, 429);
+  }
+  await recordRateLimitHit(c.env.DB, `enquiry:${ip}`, 5, 15 * 60 * 1000);
+
   const body = await c.req.json().catch(() => ({}));
   const parsed = enquirySchema.safeParse(body);
   if (!parsed.success) return c.json({ error: parsed.error.errors[0].message }, 400);
@@ -665,6 +774,7 @@ async function canAccessProject(db: D1Database, projectId: string, user: JwtUser
 
 app.get('/api/projects', requireAuth, async (c) => {
   const user = c.get('user');
+  const pepper = getPepper(c.env);
   const stmt =
     user.role === 'admin'
       ? c.env.DB.prepare(
@@ -675,8 +785,11 @@ app.get('/api/projects', requireAuth, async (c) => {
           `SELECT p.*, u.full_name as client_name, u.email as client_email, u.organization as client_org
            FROM projects p JOIN users u ON p.client_id = u.id WHERE p.client_id = ? ORDER BY p.created_at DESC`
         ).bind(user.id);
-  const { results } = await stmt.all();
-  return c.json({ projects: results });
+  const { results } = await stmt.all<any>();
+  const projects = await Promise.all(
+    results.map(async (p) => ({ ...p, client_email: await decryptEmail(p.client_email, pepper) }))
+  );
+  return c.json({ projects });
 });
 
 app.get('/api/projects/:id', requireAuth, async (c) => {
@@ -684,13 +797,15 @@ app.get('/api/projects/:id', requireAuth, async (c) => {
   if (!(await canAccessProject(c.env.DB, id, c.get('user')))) {
     return c.json({ error: 'Access denied.' }, 403);
   }
+  const pepper = getPepper(c.env);
   const project = await c.env.DB.prepare(
     `SELECT p.*, u.full_name as client_name, u.email as client_email, u.organization as client_org
      FROM projects p JOIN users u ON p.client_id = u.id WHERE p.id = ?`
   )
     .bind(id)
-    .first();
+    .first<any>();
   if (!project) return c.json({ error: 'Project not found.' }, 404);
+  project.client_email = await decryptEmail(project.client_email, pepper);
 
   const [milestones, updates, architectures, messages] = await Promise.all([
     c.env.DB.prepare('SELECT * FROM milestones WHERE project_id = ? ORDER BY order_index ASC').bind(id).all(),
