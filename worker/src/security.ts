@@ -10,10 +10,20 @@ const ATTACK_PATTERNS = [
   /\x00/,
 ];
 
+function applySecurityHeaders(c: Context<{ Bindings: Env }>) {
+  c.header('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
+  c.header('X-Content-Type-Options', 'nosniff');
+  c.header('X-Frame-Options', 'DENY');
+  c.header('Referrer-Policy', 'strict-origin-when-cross-origin');
+  c.header('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  c.header('Cross-Origin-Opener-Policy', 'same-origin');
+}
+
 /**
  * Edge WAF & Security Headers Middleware
  */
 export async function securityShield(c: Context<{ Bindings: Env }>, next: Next) {
+  applySecurityHeaders(c);
   const url = new URL(c.req.url);
   const target = decodeURIComponent(url.pathname + url.search);
 
@@ -31,13 +41,7 @@ export async function securityShield(c: Context<{ Bindings: Env }>, next: Next) 
   }
 
   await next();
-
-  c.header('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
-  c.header('X-Content-Type-Options', 'nosniff');
-  c.header('X-Frame-Options', 'DENY');
-  c.header('Referrer-Policy', 'strict-origin-when-cross-origin');
-  c.header('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
-  c.header('Cross-Origin-Opener-Policy', 'same-origin');
+  applySecurityHeaders(c);
 }
 
 /**
