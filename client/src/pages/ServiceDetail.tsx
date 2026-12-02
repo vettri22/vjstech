@@ -116,7 +116,7 @@ export const ServiceDetail: React.FC = () => {
               key={idx}
               className="p-5 rounded-xl border border-vjs-subtle bg-vjs-surface space-y-2"
             >
-              <div className="text-xl font-mono font-bold text-[#3B0A6B] dark:text-[#00E5FF]">
+              <div className="text-xl font-mono font-bold text-[#6D28D9] dark:text-[#00E5FF]">
                 0{idx + 1}
               </div>
               <h3 className="text-sm font-bold text-vjs-primary">{step.title}</h3>
@@ -156,7 +156,7 @@ export const ServiceDetail: React.FC = () => {
                 className="p-6 rounded-2xl border border-vjs-subtle bg-vjs-surface flex flex-col justify-between"
               >
                 <div className="space-y-2">
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#3B0A6B]/20 text-purple-300 border border-[#3B0A6B]/50">
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#6D28D9]/10 dark:bg-[#3B0A6B]/20 text-[#5B21B6] dark:text-purple-300 border border-[#6D28D9]/30 dark:border-[#3B0A6B]/50">
                     {proj.category}
                   </span>
                   <h3 className="text-lg font-bold text-vjs-primary">{proj.title}</h3>
@@ -220,7 +220,7 @@ export const ServiceDetail: React.FC = () => {
       </div>
 
       {/* Conversion Banner */}
-      <div className="p-8 sm:p-10 rounded-2xl border border-vjs-subtle bg-gradient-to-r from-vjs-surface via-vjs-surface-elevated to-[#3B0A6B]/20 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+      <div className="p-8 sm:p-10 rounded-2xl border border-vjs-subtle bg-gradient-to-r from-vjs-surface via-vjs-surface-elevated to-[#6D28D9]/10 dark:to-[#3B0A6B]/20 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
         <div className="space-y-2">
           <h2 className="text-xl font-bold text-vjs-primary">
             Ready to build with {service.title}?

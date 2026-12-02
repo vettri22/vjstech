@@ -4,4 +4,4 @@ Disallow: /admin
 Disallow: /portal
 Disallow: /api/
 
-Sitemap: https://vjstech.vercel.app/sitemap.xml
+Sitemap: https://vjstech.vettriselvam190.workers.dev/sitemap.xml

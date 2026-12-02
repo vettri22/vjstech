@@ -1,0 +1,20 @@
+{
+  "name": "vjstech-worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --format=esm --outfile=dist/worker.js --platform=neutral --main-fields=module,main --conditions=worker"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "hono": "^4.7.4",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250310.0",
+    "@types/bcryptjs": "^2.4.6",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.3"
+  }
+}

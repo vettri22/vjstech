@@ -253,7 +253,7 @@ export const ClientPortal: React.FC = () => {
       case 'Requirements Review':
       case 'Architecture & Prototype':
       case 'Proposal':
-        return 'bg-[#3B0A6B]/20 text-purple-300 border-[#3B0A6B]/60';
+        return 'bg-[#6D28D9]/10 dark:bg-[#3B0A6B]/20 text-[#5B21B6] dark:text-purple-300 border-[#6D28D9]/30 dark:border-[#3B0A6B]/60';
       case 'Testing & Hardening':
         return 'bg-amber-500/10 text-amber-300 border-amber-500/40';
       default:
@@ -282,7 +282,7 @@ export const ClientPortal: React.FC = () => {
       {/* Top Bar: Client info and Logout */}
       <div className="p-6 rounded-2xl border border-vjs-subtle bg-vjs-surface flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#3B0A6B] to-[#0B0B0E] border border-[#3B0A6B] flex items-center justify-center text-[#00E5FF] font-mono font-bold text-sm">
+          <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#6D28D9] to-[#4C1D95] dark:from-[#3B0A6B] dark:to-[#0B0B0E] border border-[#6D28D9] dark:border-[#3B0A6B] flex items-center justify-center text-white dark:text-[#00E5FF] font-mono font-bold text-sm">
             {user?.fullName.slice(0, 2).toUpperCase() || 'CL'}
           </div>
           <div>
@@ -932,8 +932,8 @@ export const ClientPortal: React.FC = () => {
                               key={msg.id}
                               className={`p-3.5 rounded-xl border space-y-1.5 ${
                                 isFromAdmin
-                                  ? 'bg-vjs-surface border-[#3B0A6B]/50 ml-0 mr-4'
-                                  : 'bg-vjs-surface-elevated border-[#00E5FF]/40 ml-4 mr-0'
+                                  ? 'bg-vjs-surface border-[#6D28D9]/35 dark:border-[#3B0A6B]/50 ml-0 mr-4'
+                                  : 'bg-vjs-surface-elevated border-[#008899]/40 dark:border-[#00E5FF]/40 ml-4 mr-0'
                               }`}
                             >
                               <div className="flex items-center justify-between gap-2">
@@ -941,8 +941,8 @@ export const ClientPortal: React.FC = () => {
                                   <span
                                     className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded ${
                                       isFromAdmin
-                                        ? 'bg-[#3B0A6B]/30 text-purple-300 border border-[#3B0A6B]/60'
-                                        : 'bg-[#00E5FF]/10 text-[#00E5FF] border border-[#00E5FF]/30'
+                                        ? 'bg-[#6D28D9]/10 dark:bg-[#3B0A6B]/30 text-[#5B21B6] dark:text-purple-300 border border-[#6D28D9]/35 dark:border-[#3B0A6B]/60'
+                                        : 'bg-[#008899]/10 dark:bg-[#00E5FF]/10 text-[#008899] dark:text-[#00E5FF] border border-[#008899]/30 dark:border-[#00E5FF]/30'
                                     }`}
                                   >
                                     {isFromAdmin ? 'VJS TECH Engineering Lead' : 'You (Client)'}

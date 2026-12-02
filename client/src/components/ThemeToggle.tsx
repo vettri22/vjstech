@@ -16,7 +16,7 @@ export const ThemeToggle: React.FC<{ className?: string }> = ({ className = '' }
       {theme === 'dark' ? (
         <Sun className="w-4 h-4 text-[#00E5FF]" aria-hidden="true" />
       ) : (
-        <Moon className="w-4 h-4 text-[#3B0A6B]" aria-hidden="true" />
+        <Moon className="w-4 h-4 text-[#6D28D9]" aria-hidden="true" />
       )}
     </button>
   );

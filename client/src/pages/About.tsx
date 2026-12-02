@@ -110,7 +110,7 @@ export const About: React.FC = () => {
               key={idx}
               className="p-6 rounded-2xl border border-vjs-subtle bg-vjs-surface space-y-2.5"
             >
-              <div className="w-7 h-7 rounded-lg bg-[#3B0A6B]/20 border border-[#3B0A6B]/40 flex items-center justify-center text-[#00E5FF] text-xs font-mono font-bold">
+              <div className="w-7 h-7 rounded-lg bg-[#6D28D9]/10 dark:bg-[#3B0A6B]/20 border border-[#6D28D9]/30 dark:border-[#3B0A6B]/40 flex items-center justify-center text-[#008899] dark:text-[#00E5FF] text-xs font-mono font-bold">
                 0{idx + 1}
               </div>
               <h3 className="text-base font-bold text-vjs-primary">{p.title}</h3>

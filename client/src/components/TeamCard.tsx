@@ -62,7 +62,7 @@ export const TeamCard: React.FC<{ member: TeamMemberProps }> = ({ member }) => {
             <h3 className="text-xl font-bold text-vjs-primary tracking-tight">
               {member.name}
             </h3>
-            <div className="mt-1 text-xs font-semibold text-[#00E5FF] font-mono">
+            <div className="mt-1 text-xs font-semibold text-[#008899] dark:text-[#00E5FF] font-mono">
               {member.role}
             </div>
           </div>

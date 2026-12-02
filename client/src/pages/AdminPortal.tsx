@@ -994,7 +994,7 @@ export const AdminPortal: React.FC = () => {
       {/* Top Header */}
       <div className="p-6 rounded-2xl border border-vjs-subtle bg-vjs-surface flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#3B0A6B]/30 border border-[#3B0A6B] flex items-center justify-center text-[#00E5FF]">
+          <div className="w-10 h-10 rounded-xl bg-[#6D28D9]/10 dark:bg-[#3B0A6B]/30 border border-[#6D28D9]/35 dark:border-[#3B0A6B] flex items-center justify-center text-[#008899] dark:text-[#00E5FF]">
             <ShieldCheck className="w-5 h-5" />
           </div>
           <div>
@@ -1002,7 +1002,7 @@ export const AdminPortal: React.FC = () => {
               <h1 className="text-base font-bold text-vjs-primary">
                 VJS TECH Staff Administration
               </h1>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#3B0A6B]/30 text-purple-300 border border-[#3B0A6B]">
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#6D28D9]/10 dark:bg-[#3B0A6B]/30 text-[#5B21B6] dark:text-purple-300 border border-[#6D28D9]/35 dark:border-[#3B0A6B]">
                 Admin Access
               </span>
             </div>
@@ -2144,7 +2144,7 @@ export const AdminPortal: React.FC = () => {
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-vjs-subtle pb-3">
                   <div className="flex items-center gap-2">
                     <span className="text-base font-bold text-vjs-primary">{item.title}</span>
-                    <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#3B0A6B]/30 text-purple-300 border border-[#3B0A6B]/50">
+                    <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#6D28D9]/10 dark:bg-[#3B0A6B]/30 text-[#5B21B6] dark:text-purple-300 border border-[#6D28D9]/30 dark:border-[#3B0A6B]/50">
                       {item.category}
                     </span>
                     <span className={`text-[10px] font-mono px-2 py-0.5 rounded ${item.is_published ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30' : 'bg-amber-500/10 text-amber-400 border border-amber-500/30'}`}>
@@ -2944,7 +2944,7 @@ export const AdminPortal: React.FC = () => {
                         />
                       </div>
                     ) : (
-                      <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#3B0A6B] to-[#0B0B0E] border border-[#3B0A6B]/60 text-[#00E5FF] font-mono font-bold flex items-center justify-center text-base shadow-md shrink-0">
+                      <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#6D28D9] to-[#4C1D95] dark:from-[#3B0A6B] dark:to-[#0B0B0E] border border-[#6D28D9] dark:border-[#3B0A6B]/60 text-white dark:text-[#00E5FF] font-mono font-bold flex items-center justify-center text-base shadow-md shrink-0">
                         {member.avatar_initials}
                       </div>
                     )}

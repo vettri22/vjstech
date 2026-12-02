@@ -24,7 +24,7 @@ export const TechnicalIllustration: React.FC = () => {
         <div className="p-3.5 rounded-xl border border-vjs-subtle bg-vjs-surface-elevated hover:border-[#00E5FF]/40 transition-colors">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="p-1.5 rounded-md bg-[#3B0A6B]/30 border border-[#3B0A6B]/60 text-[#00E5FF]">
+              <div className="p-1.5 rounded-md bg-[#6D28D9]/10 dark:bg-[#3B0A6B]/30 border border-[#6D28D9]/30 dark:border-[#3B0A6B]/60 text-[#008899] dark:text-[#00E5FF]">
                 <Layers className="w-4 h-4" />
               </div>
               <div>
@@ -32,7 +32,7 @@ export const TechnicalIllustration: React.FC = () => {
                 <div className="text-[11px] text-vjs-muted">React • TypeScript • Tailwind • Responsive UI/UX</div>
               </div>
             </div>
-            <span className="text-[10px] px-2 py-0.5 rounded bg-[#00E5FF]/10 text-[#00E5FF] border border-[#00E5FF]/30">
+            <span className="text-[10px] px-2 py-0.5 rounded bg-[#008899]/10 dark:bg-[#00E5FF]/10 text-[#008899] dark:text-[#00E5FF] border border-[#008899]/30 dark:border-[#00E5FF]/30">
               WCAG 2.2 AA
             </span>
           </div>
@@ -40,14 +40,14 @@ export const TechnicalIllustration: React.FC = () => {
 
         {/* Data Transit Line */}
         <div className="flex items-center justify-center">
-          <div className="h-3 w-px bg-gradient-to-b from-[#00E5FF] to-[#3B0A6B]" />
+          <div className="h-3 w-px bg-gradient-to-b from-[#008899] to-[#6D28D9] dark:from-[#00E5FF] dark:to-[#3B0A6B]" />
         </div>
 
         {/* Layer 2: API Gateway & Security */}
-        <div className="p-3.5 rounded-xl border border-[#3B0A6B]/50 bg-vjs-surface-elevated hover:border-[#00E5FF]/40 transition-colors">
+        <div className="p-3.5 rounded-xl border border-[#6D28D9]/30 dark:border-[#3B0A6B]/50 bg-vjs-surface-elevated hover:border-[#008899]/50 dark:hover:border-[#00E5FF]/40 transition-colors">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="p-1.5 rounded-md bg-[#3B0A6B]/40 border border-[#3B0A6B] text-[#00E5FF]">
+              <div className="p-1.5 rounded-md bg-[#6D28D9]/10 dark:bg-[#3B0A6B]/40 border border-[#6D28D9]/35 dark:border-[#3B0A6B] text-[#008899] dark:text-[#00E5FF]">
                 <ShieldCheck className="w-4 h-4" />
               </div>
               <div>
@@ -55,7 +55,7 @@ export const TechnicalIllustration: React.FC = () => {
                 <div className="text-[11px] text-vjs-muted">JWT Auth • RBAC • IDOR Defense • Rate Limiting</div>
               </div>
             </div>
-            <span className="text-[10px] px-2 py-0.5 rounded bg-[#3B0A6B]/30 text-purple-300 border border-[#3B0A6B]">
+            <span className="text-[10px] px-2 py-0.5 rounded bg-[#6D28D9]/10 dark:bg-[#3B0A6B]/30 text-[#5B21B6] dark:text-purple-300 border border-[#6D28D9]/35 dark:border-[#3B0A6B]">
               DPDP & OWASP
             </span>
           </div>
@@ -63,14 +63,14 @@ export const TechnicalIllustration: React.FC = () => {
 
         {/* Data Transit Line */}
         <div className="flex items-center justify-center">
-          <div className="h-3 w-px bg-gradient-to-b from-[#3B0A6B] to-[#00E5FF]" />
+          <div className="h-3 w-px bg-gradient-to-b from-[#6D28D9] to-[#008899] dark:from-[#3B0A6B] dark:to-[#00E5FF]" />
         </div>
 
         {/* Layer 3: Application Logic & AI */}
-        <div className="p-3.5 rounded-xl border border-vjs-subtle bg-vjs-surface-elevated hover:border-[#00E5FF]/40 transition-colors">
+        <div className="p-3.5 rounded-xl border border-vjs-subtle bg-vjs-surface-elevated hover:border-[#008899]/50 dark:hover:border-[#00E5FF]/40 transition-colors">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="p-1.5 rounded-md bg-[#3B0A6B]/30 border border-[#3B0A6B]/60 text-[#00E5FF]">
+              <div className="p-1.5 rounded-md bg-[#6D28D9]/10 dark:bg-[#3B0A6B]/30 border border-[#6D28D9]/30 dark:border-[#3B0A6B]/60 text-[#008899] dark:text-[#00E5FF]">
                 <Cpu className="w-4 h-4" />
               </div>
               <div>
@@ -86,14 +86,14 @@ export const TechnicalIllustration: React.FC = () => {
 
         {/* Data Transit Line */}
         <div className="flex items-center justify-center">
-          <div className="h-3 w-px bg-gradient-to-b from-[#00E5FF] to-[#3B0A6B]" />
+          <div className="h-3 w-px bg-gradient-to-b from-[#008899] to-[#6D28D9] dark:from-[#00E5FF] dark:to-[#3B0A6B]" />
         </div>
 
         {/* Layer 4: Database & Audit Storage */}
-        <div className="p-3.5 rounded-xl border border-vjs-subtle bg-vjs-surface-elevated hover:border-[#00E5FF]/40 transition-colors">
+        <div className="p-3.5 rounded-xl border border-vjs-subtle bg-vjs-surface-elevated hover:border-[#008899]/50 dark:hover:border-[#00E5FF]/40 transition-colors">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="p-1.5 rounded-md bg-[#3B0A6B]/30 border border-[#3B0A6B]/60 text-[#00E5FF]">
+              <div className="p-1.5 rounded-md bg-[#6D28D9]/10 dark:bg-[#3B0A6B]/30 border border-[#6D28D9]/30 dark:border-[#3B0A6B]/60 text-[#008899] dark:text-[#00E5FF]">
                 <Database className="w-4 h-4" />
               </div>
               <div>

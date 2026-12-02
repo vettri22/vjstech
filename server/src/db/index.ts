@@ -133,20 +133,20 @@ async function seedInitialData(db: SqlJsDatabase): Promise<void> {
 
     const officialTeam = [
       {
-        id: '5a047602-88d8-4ab0-849f-056ddc57bdf9',
-        name: 'Vijay Vasanthan K S',
-        role: 'Project Lead + Client Communication',
-        bio: 'Coordinates project planning, client communication, requirement discussions, and delivery alignment.',
-        responsibilities: 'Coordinates project planning, client communication, requirement discussions, and delivery alignment.',
-        skills: JSON.stringify(['Project Management', 'Client Relations', 'Requirements Engineering', 'Agile Delivery']),
-        avatar_initials: 'VV',
-        photo_url: '/uploads/team/team_5a047602-88d8-4ab0-849f-056ddc57bdf9_1792401529766.jpg',
+        id: '27f1ff30-51f6-4ee2-ba38-bd234364273d',
+        name: 'Vettriselvam U',
+        role: 'Founder & CEO • Database + DevOps',
+        bio: 'Focuses on database design, data management, deployment workflows, and DevOps responsibilities.',
+        responsibilities: 'Focuses on database design, data management, deployment workflows, and DevOps responsibilities.',
+        skills: JSON.stringify(['PostgreSQL / SQL', 'Database Optimization', 'Docker & CI/CD', 'Cloud Deployment', 'Linux']),
+        avatar_initials: 'VU',
+        photo_url: '/uploads/team/team_27f1ff30-51f6-4ee2-ba38-bd234364273d_1792401680094.jpg',
         order_index: 1,
       },
       {
         id: 'f0281466-edf5-4394-908c-e8e6e7d4d248',
-        name: 'Jai pirajhith M',
-        role: 'UI/UX + Frontend',
+        name: 'Jai Pirajhith M',
+        role: 'Co-Founder & CTO • UI/UX + Frontend',
         bio: 'Focuses on interface design, user experience, responsive layouts, and frontend implementation.',
         responsibilities: 'Focuses on interface design, user experience, responsive layouts, and frontend implementation.',
         skills: JSON.stringify(['UI/UX Design', 'React / TypeScript', 'Design Systems', 'Responsive Web', 'WCAG Accessibility']),
@@ -155,31 +155,31 @@ async function seedInitialData(db: SqlJsDatabase): Promise<void> {
         order_index: 2,
       },
       {
+        id: '5a047602-88d8-4ab0-849f-056ddc57bdf9',
+        name: 'Vijay Vasanthan K S',
+        role: 'Co-Founder & CMO • Project Lead + Client Communication',
+        bio: 'Coordinates project planning, client communication, requirement discussions, and delivery alignment.',
+        responsibilities: 'Coordinates project planning, client communication, requirement discussions, and delivery alignment.',
+        skills: JSON.stringify(['Project Management', 'Client Relations', 'Requirements Engineering', 'Agile Delivery']),
+        avatar_initials: 'VV',
+        photo_url: '/uploads/team/team_5a047602-88d8-4ab0-849f-056ddc57bdf9_1792401529766.jpg',
+        order_index: 3,
+      },
+      {
         id: '42ad33d5-ca77-4b3c-8777-9d5b1def6bdc',
         name: 'Keerthinandhan Y',
-        role: 'Backend + API',
+        role: 'Co-Founder & COO • Backend + API',
         bio: 'Focuses on backend services, application logic, API development, and system integration.',
         responsibilities: 'Focuses on backend services, application logic, API development, and system integration.',
         skills: JSON.stringify(['REST APIs', 'Node.js / Express', 'Python / FastAPI', 'System Integration', 'Auth & Security']),
         avatar_initials: 'KY',
         photo_url: '/uploads/team/team_42ad33d5-ca77-4b3c-8777-9d5b1def6bdc_1792399975615.png',
-        order_index: 3,
-      },
-      {
-        id: '27f1ff30-51f6-4ee2-ba38-bd234364273d',
-        name: 'Vettriselvam U',
-        role: 'Database + DevOps',
-        bio: 'Focuses on database design, data management, deployment workflows, and DevOps responsibilities.',
-        responsibilities: 'Focuses on database design, data management, deployment workflows, and DevOps responsibilities.',
-        skills: JSON.stringify(['PostgreSQL / SQL', 'Database Optimization', 'Docker & CI/CD', 'Cloud Deployment', 'Linux']),
-        avatar_initials: 'VU',
-        photo_url: '/uploads/team/team_27f1ff30-51f6-4ee2-ba38-bd234364273d_1792401680094.jpg',
         order_index: 4,
       },
       {
         id: '38df086b-17ea-4089-86a3-723705b77761',
         name: 'Sanjay Kumar E',
-        role: 'AI/ML + QA + Security',
+        role: 'Co-Founder & CFO • AI/ML + QA + Security',
         bio: 'Focuses on AI/ML integration, quality assurance, software testing, and security-focused reviews.',
         responsibilities: 'Focuses on AI/ML integration, quality assurance, software testing, and security-focused reviews.',
         skills: JSON.stringify(['AI/ML Integrations', 'Automated Testing', 'Application Security', 'Defensive Hardening', 'Quality Assurance']),
@@ -197,16 +197,47 @@ async function seedInitialData(db: SqlJsDatabase): Promise<void> {
       );
     }
   } else {
-    // Migration: Update existing team members with their portrait photo if currently missing
-    const defaultPhotos: Record<string, string> = {
-      'Vijay Vasanthan K S': '/uploads/team/team_5a047602-88d8-4ab0-849f-056ddc57bdf9_1792401529766.jpg',
-      'Jai pirajhith M': '/uploads/team/team_f0281466-edf5-4394-908c-e8e6e7d4d248_1792401279893.png',
-      'Keerthinandhan Y': '/uploads/team/team_42ad33d5-ca77-4b3c-8777-9d5b1def6bdc_1792399975615.png',
-      'Vettriselvam U': '/uploads/team/team_27f1ff30-51f6-4ee2-ba38-bd234364273d_1792401680094.jpg',
-      'Sanjay Kumar E': '/uploads/team/team_38df086b-17ea-4089-86a3-723705b77761_1792401476777.jpg',
-    };
-    for (const [name, photo] of Object.entries(defaultPhotos)) {
-      run("UPDATE team_members SET photo_url = ? WHERE name = ? AND (photo_url IS NULL OR photo_url = '')", [photo, name]);
+    // Migration: Update existing team members with executive titles, order, and portrait photo if missing
+    const teamMigrations = [
+      {
+        id: '27f1ff30-51f6-4ee2-ba38-bd234364273d',
+        name: 'Vettriselvam U',
+        role: 'Founder & CEO • Database + DevOps',
+        order_index: 1,
+        photo: '/uploads/team/team_27f1ff30-51f6-4ee2-ba38-bd234364273d_1792401680094.jpg',
+      },
+      {
+        id: 'f0281466-edf5-4394-908c-e8e6e7d4d248',
+        name: 'Jai Pirajhith M',
+        role: 'Co-Founder & CTO • UI/UX + Frontend',
+        order_index: 2,
+        photo: '/uploads/team/team_f0281466-edf5-4394-908c-e8e6e7d4d248_1792401279893.png',
+      },
+      {
+        id: '5a047602-88d8-4ab0-849f-056ddc57bdf9',
+        name: 'Vijay Vasanthan K S',
+        role: 'Co-Founder & CMO • Project Lead + Client Communication',
+        order_index: 3,
+        photo: '/uploads/team/team_5a047602-88d8-4ab0-849f-056ddc57bdf9_1792401529766.jpg',
+      },
+      {
+        id: '42ad33d5-ca77-4b3c-8777-9d5b1def6bdc',
+        name: 'Keerthinandhan Y',
+        role: 'Co-Founder & COO • Backend + API',
+        order_index: 4,
+        photo: '/uploads/team/team_42ad33d5-ca77-4b3c-8777-9d5b1def6bdc_1792399975615.png',
+      },
+      {
+        id: '38df086b-17ea-4089-86a3-723705b77761',
+        name: 'Sanjay Kumar E',
+        role: 'Co-Founder & CFO • AI/ML + QA + Security',
+        order_index: 5,
+        photo: '/uploads/team/team_38df086b-17ea-4089-86a3-723705b77761_1792401476777.jpg',
+      },
+    ];
+    for (const m of teamMigrations) {
+      run('UPDATE team_members SET name = ?, role = ?, order_index = ? WHERE id = ?', [m.name, m.role, m.order_index, m.id]);
+      run("UPDATE team_members SET photo_url = ? WHERE id = ? AND (photo_url IS NULL OR photo_url = '')", [m.photo, m.id]);
     }
   }
 

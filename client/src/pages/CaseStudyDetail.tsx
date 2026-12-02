@@ -87,7 +87,7 @@ export const CaseStudyDetail: React.FC = () => {
       {/* Header */}
       <div className="space-y-6 border-b border-vjs-subtle pb-8">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="text-xs font-mono px-3 py-1 rounded-md bg-[#3B0A6B]/20 text-purple-300 border border-[#3B0A6B]/50">
+          <span className="text-xs font-mono px-3 py-1 rounded-md bg-[#6D28D9]/10 dark:bg-[#3B0A6B]/20 text-[#5B21B6] dark:text-purple-300 border border-[#6D28D9]/30 dark:border-[#3B0A6B]/50">
             {project.category}
           </span>
           <span className="text-xs font-mono px-3 py-1 rounded-md bg-[#00E5FF]/10 text-[#00E5FF] border border-[#00E5FF]/30">
@@ -295,8 +295,8 @@ export const CaseStudyDetail: React.FC = () => {
       })()}
 
       {/* Measured Results & Outcomes */}
-      <div className="p-6 sm:p-8 rounded-2xl border border-[#3B0A6B]/50 bg-gradient-to-br from-vjs-surface to-[#3B0A6B]/15 space-y-2">
-        <div className="text-xs font-mono uppercase tracking-wider text-[#00E5FF]">
+      <div className="p-6 sm:p-8 rounded-2xl border border-[#6D28D9]/30 dark:border-[#3B0A6B]/50 bg-gradient-to-br from-vjs-surface to-[#6D28D9]/10 dark:to-[#3B0A6B]/15 space-y-2">
+        <div className="text-xs font-mono uppercase tracking-wider text-[#008899] dark:text-[#00E5FF]">
           Verified Result
         </div>
         <h3 className="text-lg font-bold text-vjs-primary">Measured Technical Outcome</h3>

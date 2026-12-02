@@ -349,7 +349,7 @@ export const Home: React.FC = () => {
                 })()}
 
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-mono px-2.5 py-1 rounded-md bg-[#3B0A6B]/20 text-purple-300 border border-[#3B0A6B]/50">
+                  <span className="text-[11px] font-mono px-2.5 py-1 rounded-md bg-[#6D28D9]/10 dark:bg-[#3B0A6B]/20 text-[#5B21B6] dark:text-purple-300 border border-[#6D28D9]/30 dark:border-[#3B0A6B]/50">
                     {project.category}
                   </span>
                   <span className="text-[11px] font-mono text-vjs-muted">
@@ -463,7 +463,7 @@ export const Home: React.FC = () => {
               key={idx}
               className="p-6 rounded-2xl border border-vjs-subtle bg-vjs-surface space-y-3 relative overflow-hidden"
             >
-              <div className="text-2xl font-mono font-bold text-[#3B0A6B]/80 dark:text-[#00E5FF]/60">
+              <div className="text-2xl font-mono font-bold text-[#6D28D9] dark:text-[#00E5FF]/60">
                 {step.num}
               </div>
               <h3 className="text-base font-bold text-vjs-primary">
@@ -497,7 +497,7 @@ export const Home: React.FC = () => {
               key={idx}
               className="p-6 rounded-2xl border border-vjs-subtle bg-vjs-surface space-y-2.5"
             >
-              <div className="w-8 h-8 rounded-lg bg-[#3B0A6B]/20 border border-[#3B0A6B]/40 flex items-center justify-center text-[#00E5FF]">
+              <div className="w-8 h-8 rounded-lg bg-[#6D28D9]/10 dark:bg-[#3B0A6B]/20 border border-[#6D28D9]/30 dark:border-[#3B0A6B]/40 flex items-center justify-center text-[#008899] dark:text-[#00E5FF]">
                 <ShieldCheck className="w-4 h-4" />
               </div>
               <h3 className="text-base font-bold text-vjs-primary">
@@ -513,7 +513,7 @@ export const Home: React.FC = () => {
 
       {/* 6. FINAL CONVERSION SECTION */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative rounded-3xl border border-vjs-subtle bg-gradient-to-br from-vjs-surface via-vjs-surface-elevated to-[#3B0A6B]/20 p-8 sm:p-14 overflow-hidden">
+        <div className="relative rounded-3xl border border-vjs-subtle bg-gradient-to-br from-vjs-surface via-vjs-surface-elevated to-[#6D28D9]/10 dark:to-[#3B0A6B]/20 p-8 sm:p-14 overflow-hidden">
           <div className="relative z-10 max-w-2xl space-y-5">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md border border-vjs-subtle bg-vjs-surface text-xs font-mono text-[#00E5FF]">
               <span>Next Steps</span>

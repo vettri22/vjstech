@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   /* VJS TECH Mandatory Primary Brand Palette */
@@ -22,8 +23,8 @@
   --text-muted: #64748B;
   --accent-cyan: #008899; /* WCAG 4.5:1 compliant cyan on light bg */
   --accent-cyan-bg: rgba(0, 136, 153, 0.1);
-  --accent-purple: #3B0A6B;
-  --accent-purple-bg: rgba(59, 10, 107, 0.08);
+  --accent-purple: #6D28D9; /* Vibrant royal violet for clear visibility in light mode */
+  --accent-purple-bg: rgba(109, 40, 217, 0.1);
   --card-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
 }
 

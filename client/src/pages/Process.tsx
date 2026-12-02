@@ -77,7 +77,7 @@ export const Process: React.FC = () => {
             className="p-6 sm:p-8 rounded-2xl border border-vjs-subtle bg-vjs-surface grid grid-cols-1 lg:grid-cols-12 gap-6 items-start hover:border-[#00E5FF]/40 transition-colors"
           >
             <div className="lg:col-span-2">
-              <span className="text-3xl sm:text-4xl font-mono font-bold text-[#3B0A6B] dark:text-[#00E5FF]">
+              <span className="text-3xl sm:text-4xl font-mono font-bold text-[#6D28D9] dark:text-[#00E5FF]">
                 {step.number}
               </span>
             </div>
