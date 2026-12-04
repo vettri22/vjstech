@@ -38,10 +38,10 @@ export const CookieBanner: React.FC = () => {
     <aside
       aria-label="Cookie consent banner"
       role="region"
-      className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-md z-50 p-5 rounded-lg border border-[#27273A] bg-[#0A0A0E] text-vjs-primary shadow-2xl transition-all duration-300"
+      className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-md z-50 p-5 rounded-lg border border-[#27273A] bg-[#1C1D20] text-vjs-primary shadow-2xl transition-all duration-300"
     >
       <div className="flex items-start gap-3.5">
-        <div className="mt-0.5 p-2 rounded-md bg-[#3B0A6B]/30 border border-[#3B0A6B]/60 text-[#00E5FF] shrink-0">
+        <div className="mt-0.5 p-2 rounded-md bg-[#6250A0]/10 dark:bg-[#FFC928]/15 border border-[#6250A0] dark:border-[#FFC928]/60 text-[#6250A0] dark:text-[#FFC928] shrink-0">
           <Cookie className="w-5 h-5" aria-hidden="true" />
         </div>
         <div className="space-y-2 flex-1">
@@ -53,11 +53,11 @@ export const CookieBanner: React.FC = () => {
           </p>
           <div className="text-[11px] text-[#64748B] pt-0.5">
             Learn more in our{' '}
-            <Link to="/cookies" className="text-[#00E5FF] hover:underline underline-offset-2">
+            <Link to="/cookies" className="text-[#6250A0] dark:text-[#FFC928] hover:underline underline-offset-2">
               Cookie Policy
             </Link>{' '}
             and{' '}
-            <Link to="/privacy" className="text-[#00E5FF] hover:underline underline-offset-2">
+            <Link to="/privacy" className="text-[#6250A0] dark:text-[#FFC928] hover:underline underline-offset-2">
               Privacy Policy
             </Link>
             .
@@ -69,14 +69,14 @@ export const CookieBanner: React.FC = () => {
         <button
           type="button"
           onClick={handleEssential}
-          className="px-3.5 py-1.5 text-xs font-medium text-[#CBD5E1] bg-[#12121A] hover:bg-[#1A1A24] border border-[#2A2A3C] rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]"
+          className="px-3.5 py-1.5 text-xs font-medium text-[#CBD5E1] bg-[#12121A] hover:bg-[#1A1A24] border border-[#2A2A3C] rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6250A0] dark:ring-[#FFC928]"
         >
           Essential Only
         </button>
         <button
           type="button"
           onClick={handleAccept}
-          className="px-4 py-1.5 text-xs font-semibold text-[#050505] bg-[#00E5FF] hover:bg-[#33EAFF] rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]"
+          className="px-4 py-1.5 text-xs font-semibold text-[#1C1D20] bg-[#6250A0] dark:bg-[#FFC928] hover:bg-[#33EAFF] rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6250A0] dark:ring-[#FFC928]"
         >
           Accept All
         </button>

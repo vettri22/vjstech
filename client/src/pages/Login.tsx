@@ -85,7 +85,7 @@ export const Login: React.FC = () => {
   return (
     <div className="max-w-md mx-auto px-4 py-16 sm:py-24 space-y-8">
       <div className="text-center space-y-2">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md border border-vjs-subtle bg-vjs-surface text-xs font-mono text-[#00E5FF]">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md border border-vjs-subtle bg-vjs-surface text-xs font-mono text-[#6250A0] dark:text-[#FFC928]">
           <ShieldCheck className="w-3.5 h-3.5" />
           <span>Secure Client Access</span>
         </div>
@@ -148,7 +148,7 @@ export const Login: React.FC = () => {
                 value={email}
                 onChange={e => setEmail(e.target.value)}
                 placeholder="name@company.com"
-                className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-vjs-subtle bg-vjs-surface-elevated text-vjs-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]"
+                className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-vjs-subtle bg-vjs-surface-elevated text-vjs-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6250A0] dark:ring-[#FFC928]"
               />
             </div>
           </div>
@@ -169,14 +169,14 @@ export const Login: React.FC = () => {
                 value={password}
                 onChange={e => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full pl-9 pr-10 py-2 text-xs rounded-lg border border-vjs-subtle bg-vjs-surface-elevated text-vjs-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]"
+                className="w-full pl-9 pr-10 py-2 text-xs rounded-lg border border-vjs-subtle bg-vjs-surface-elevated text-vjs-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6250A0] dark:ring-[#FFC928]"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(prev => !prev)}
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
                 title={showPassword ? 'Hide password' : 'Show password'}
-                className="absolute right-2.5 top-2 p-0.5 text-vjs-muted hover:text-vjs-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF] rounded"
+                className="absolute right-2.5 top-2 p-0.5 text-vjs-muted hover:text-vjs-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6250A0] dark:ring-[#FFC928] rounded"
               >
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
@@ -187,7 +187,7 @@ export const Login: React.FC = () => {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full py-2.5 px-4 rounded-xl bg-[#00E5FF] hover:bg-[#33EBFF] disabled:opacity-50 text-[#050505] font-bold text-xs tracking-wide shadow transition-colors flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]"
+              className="w-full py-2.5 px-4 rounded-xl bg-[#6250A0] dark:bg-[#FFC928] hover:bg-[#52428B] dark:hover:bg-[#FFD557] disabled:opacity-50 text-[#1C1D20] font-bold text-xs tracking-wide shadow transition-colors flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6250A0] dark:ring-[#FFC928]"
             >
               <span>{isLoading ? 'Authenticating...' : 'Sign In to Portal'}</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -199,7 +199,7 @@ export const Login: React.FC = () => {
           <div className="text-vjs-primary font-medium">Client Portal Provisioning</div>
           <p className="text-[11px] text-vjs-secondary max-w-xs mx-auto leading-relaxed">
             Client accounts are provisioned exclusively by VJS TECH Administration for verified project engagements. If you require access, please reach out via{' '}
-            <Link to="/contact" className="text-[#00E5FF] font-semibold hover:underline">
+            <Link to="/contact" className="text-[#6250A0] dark:text-[#FFC928] font-semibold hover:underline">
               Project Enquiries
             </Link>.
           </p>

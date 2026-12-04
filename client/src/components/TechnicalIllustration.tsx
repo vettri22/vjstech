@@ -1,126 +1,192 @@
-import React from 'react';
-import { Layers, ShieldCheck, Cpu, Database } from 'lucide-react';
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import {
+  Globe,
+  ShoppingBag,
+  Smartphone,
+  Sparkles,
+  CheckCircle2,
+  ArrowRight,
+  Star,
+} from 'lucide-react';
+
+interface SolutionOption {
+  id: string;
+  tabLabel: string;
+  title: string;
+  serviceQuery: string;
+  summary: string;
+  benefits: string[];
+  idealFor: string;
+  icon: React.ReactNode;
+}
+
+const SOLUTIONS: SolutionOption[] = [
+  {
+    id: 'website',
+    tabLabel: 'Website',
+    title: 'Professional Business Website',
+    serviceQuery: 'Web Development',
+    summary: 'Make a strong first impression online so customers can trust your brand and contact you easily.',
+    benefits: [
+      'Works smoothly on mobile phones, tablets & laptops',
+      'Easy for customers to find you on Google Search',
+      'WhatsApp, phone & enquiry form connected directly',
+    ],
+    idealFor: 'Shops, Agencies, Clinics, Consultants & Startups',
+    icon: <Globe className="w-5 h-5" />,
+  },
+  {
+    id: 'store',
+    tabLabel: 'Online Store',
+    title: 'Online Shop (E-Commerce)',
+    serviceQuery: 'E-Commerce Development',
+    summary: 'Sell your products 24/7 with product galleries, cart, and safe online payments.',
+    benefits: [
+      'Clean product catalog with categories & search',
+      'Shopping cart, wishlist & Razorpay / UPI checkout',
+      'Simple Admin Panel to add products & track orders',
+    ],
+    idealFor: 'Boutiques, Retail Brands, Food & Product Sellers',
+    icon: <ShoppingBag className="w-5 h-5" />,
+  },
+  {
+    id: 'app',
+    tabLabel: 'Custom App',
+    title: 'Web & Mobile Applications',
+    serviceQuery: 'Full-Stack Web Applications',
+    summary: 'Manage your customers, bookings, staff, or students from one secure dashboard.',
+    benefits: [
+      'Private login portals for your clients & team',
+      'Live progress tracking, billing & file sharing',
+      'Built around your exact daily business workflow',
+    ],
+    idealFor: 'Growing Businesses, Service Teams & Institutions',
+    icon: <Smartphone className="w-5 h-5" />,
+  },
+  {
+    id: 'ai',
+    tabLabel: 'Smart AI',
+    title: 'AI & Time-Saving Automation',
+    serviceQuery: 'AI-Assisted Solutions',
+    summary: 'Save hours every week with smart tools that answer questions, analyze data, and create reports.',
+    benefits: [
+      'Smart dashboards that turn raw numbers into clear charts',
+      'Automated PDF reports, certificates & notifications',
+      'Custom AI assistants trained for your business needs',
+    ],
+    idealFor: 'Education, Energy, Security & Modern Teams',
+    icon: <Sparkles className="w-5 h-5" />,
+  },
+];
 
 export const TechnicalIllustration: React.FC = () => {
+  const [activeId, setActiveId] = useState<string>('website');
+  const active = SOLUTIONS.find(s => s.id === activeId) || SOLUTIONS[0];
+
   return (
-    <div className="relative w-full rounded-2xl border border-vjs-subtle bg-vjs-surface p-5 sm:p-6 shadow-2xl overflow-hidden">
-      {/* Editorial Header bar with simulated terminal status */}
-      <div className="flex items-center justify-between pb-4 border-b border-vjs-subtle text-xs font-mono">
-        <div className="flex items-center gap-2">
-          <div className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
-          <div className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
-          <div className="w-2.5 h-2.5 rounded-full bg-[#00E5FF]/80" />
-          <span className="text-vjs-muted ml-2">architecture-spec.vjs</span>
+    <div className="relative rounded-2xl border border-vjs-strong bg-vjs-surface p-5 sm:p-6 shadow-xl overflow-hidden space-y-5">
+      {/* Top Header */}
+      <div className="flex items-center justify-between gap-2 pb-3 border-b border-vjs-subtle">
+        <div>
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#6250A0] dark:text-[#FFC928]">
+            Interactive Guide
+          </span>
+          <h2 className="text-base sm:text-lg font-bold text-vjs-primary">
+            What We Can Build For You
+          </h2>
         </div>
-        <div className="flex items-center gap-1.5 text-xs text-[#00E5FF]">
-          <span className="inline-block w-2 h-2 rounded-full bg-[#00E5FF] animate-pulse" />
-          <span>PRODUCTION READY</span>
+        <span className="text-[11px] px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 font-medium">
+          100% Custom Built
+        </span>
+      </div>
+
+      {/* Interactive Category Selector */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2" role="tablist" aria-label="Solution types">
+        {SOLUTIONS.map(item => {
+          const isSelected = item.id === active.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              aria-selected={isSelected}
+              onClick={() => setActiveId(item.id)}
+              className={`px-3 py-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors ${
+                isSelected
+                  ? 'bg-[#6250A0] text-white dark:bg-[#FFC928] dark:text-[#1C1D20] shadow-md'
+                  : 'bg-vjs-surface-elevated border border-vjs-subtle text-vjs-secondary hover:text-vjs-primary hover:border-[#6250A0]/40 dark:hover:border-[#FFC928]/40'
+              }`}
+            >
+              {item.icon}
+              <span>{item.tabLabel}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Selected Solution Plain-English Card */}
+      <div className="p-5 rounded-xl border border-vjs-subtle bg-vjs-surface-elevated space-y-4">
+        <div className="flex items-start gap-3">
+          <div className="p-2.5 rounded-xl bg-[#6250A0]/10 dark:bg-[#FFC928]/15 text-[#6250A0] dark:text-[#FFC928] border border-[#6250A0]/35 dark:border-[#FFC928]/40 shrink-0">
+            {active.icon}
+          </div>
+          <div className="space-y-1">
+            <h3 className="text-base font-bold text-vjs-primary">{active.title}</h3>
+            <p className="text-xs sm:text-sm text-vjs-secondary leading-relaxed">
+              {active.summary}
+            </p>
+          </div>
+        </div>
+
+        <div className="space-y-2 pt-2 border-t border-vjs-subtle">
+          {active.benefits.map((benefit, idx) => (
+            <div key={idx} className="flex items-start gap-2 text-xs text-vjs-primary">
+              <CheckCircle2 className="w-4 h-4 text-[#6250A0] dark:text-[#FFC928] shrink-0 mt-0.5" />
+              <span>{benefit}</span>
+            </div>
+          ))}
+        </div>
+
+        <div className="pt-3 border-t border-vjs-subtle flex flex-wrap items-center justify-between gap-3">
+          <div className="text-[11px] text-vjs-muted">
+            <span className="font-semibold text-vjs-secondary">Best for:</span> {active.idealFor}
+          </div>
+          <Link
+            to={`/contact?service=${encodeURIComponent(active.serviceQuery)}`}
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#6250A0] dark:text-[#FFC928] hover:underline"
+          >
+            <span>Get a Free Quote</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
         </div>
       </div>
 
-      {/* Layered Architectural Blueprint */}
-      <div className="mt-5 space-y-3.5 font-mono">
-        {/* Layer 1: Client & Presentation */}
-        <div className="p-3.5 rounded-xl border border-vjs-subtle bg-vjs-surface-elevated hover:border-[#00E5FF]/40 transition-colors">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <div className="p-1.5 rounded-md bg-[#6D28D9]/10 dark:bg-[#3B0A6B]/30 border border-[#6D28D9]/30 dark:border-[#3B0A6B]/60 text-[#008899] dark:text-[#00E5FF]">
-                <Layers className="w-4 h-4" />
+      {/* Trust Strip */}
+      <div className="pt-1 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div className="flex items-center gap-2.5">
+          <div className="flex -space-x-2">
+            {['VU', 'JP', 'VV', 'KY', 'SK'].map((init, i) => (
+              <div
+                key={init}
+                className={`w-7 h-7 rounded-lg border-2 border-[var(--bg-surface)] flex items-center justify-center text-[10px] font-bold ${
+                  i === 0
+                    ? 'bg-[#6250A0] text-white dark:bg-[#FFC928] dark:text-[#1C1D20]'
+                    : 'bg-vjs-surface-elevated text-vjs-primary'
+                }`}
+              >
+                {init}
               </div>
-              <div>
-                <div className="text-xs font-bold text-vjs-primary">PRESENTATION TIER</div>
-                <div className="text-[11px] text-vjs-muted">React • TypeScript • Tailwind • Responsive UI/UX</div>
-              </div>
-            </div>
-            <span className="text-[10px] px-2 py-0.5 rounded bg-[#008899]/10 dark:bg-[#00E5FF]/10 text-[#008899] dark:text-[#00E5FF] border border-[#008899]/30 dark:border-[#00E5FF]/30">
-              WCAG 2.2 AA
-            </span>
+            ))}
           </div>
+          <span className="text-vjs-secondary text-xs font-medium">
+            Direct 5-member founder team
+          </span>
         </div>
 
-        {/* Data Transit Line */}
-        <div className="flex items-center justify-center">
-          <div className="h-3 w-px bg-gradient-to-b from-[#008899] to-[#6D28D9] dark:from-[#00E5FF] dark:to-[#3B0A6B]" />
-        </div>
-
-        {/* Layer 2: API Gateway & Security */}
-        <div className="p-3.5 rounded-xl border border-[#6D28D9]/30 dark:border-[#3B0A6B]/50 bg-vjs-surface-elevated hover:border-[#008899]/50 dark:hover:border-[#00E5FF]/40 transition-colors">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <div className="p-1.5 rounded-md bg-[#6D28D9]/10 dark:bg-[#3B0A6B]/40 border border-[#6D28D9]/35 dark:border-[#3B0A6B] text-[#008899] dark:text-[#00E5FF]">
-                <ShieldCheck className="w-4 h-4" />
-              </div>
-              <div>
-                <div className="text-xs font-bold text-vjs-primary">SECURITY & API GATEWAY</div>
-                <div className="text-[11px] text-vjs-muted">JWT Auth • RBAC • IDOR Defense • Rate Limiting</div>
-              </div>
-            </div>
-            <span className="text-[10px] px-2 py-0.5 rounded bg-[#6D28D9]/10 dark:bg-[#3B0A6B]/30 text-[#5B21B6] dark:text-purple-300 border border-[#6D28D9]/35 dark:border-[#3B0A6B]">
-              DPDP & OWASP
-            </span>
-          </div>
-        </div>
-
-        {/* Data Transit Line */}
-        <div className="flex items-center justify-center">
-          <div className="h-3 w-px bg-gradient-to-b from-[#6D28D9] to-[#008899] dark:from-[#3B0A6B] dark:to-[#00E5FF]" />
-        </div>
-
-        {/* Layer 3: Application Logic & AI */}
-        <div className="p-3.5 rounded-xl border border-vjs-subtle bg-vjs-surface-elevated hover:border-[#008899]/50 dark:hover:border-[#00E5FF]/40 transition-colors">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <div className="p-1.5 rounded-md bg-[#6D28D9]/10 dark:bg-[#3B0A6B]/30 border border-[#6D28D9]/30 dark:border-[#3B0A6B]/60 text-[#008899] dark:text-[#00E5FF]">
-                <Cpu className="w-4 h-4" />
-              </div>
-              <div>
-                <div className="text-xs font-bold text-vjs-primary">APPLICATION CORE & WORKFLOWS</div>
-                <div className="text-[11px] text-vjs-muted">Node.js / Express • Python AI Inference • Task Queues</div>
-              </div>
-            </div>
-            <span className="text-[10px] px-2 py-0.5 rounded bg-vjs-surface text-vjs-secondary border border-vjs-subtle">
-              Async Services
-            </span>
-          </div>
-        </div>
-
-        {/* Data Transit Line */}
-        <div className="flex items-center justify-center">
-          <div className="h-3 w-px bg-gradient-to-b from-[#008899] to-[#6D28D9] dark:from-[#00E5FF] dark:to-[#3B0A6B]" />
-        </div>
-
-        {/* Layer 4: Database & Audit Storage */}
-        <div className="p-3.5 rounded-xl border border-vjs-subtle bg-vjs-surface-elevated hover:border-[#008899]/50 dark:hover:border-[#00E5FF]/40 transition-colors">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <div className="p-1.5 rounded-md bg-[#6D28D9]/10 dark:bg-[#3B0A6B]/30 border border-[#6D28D9]/30 dark:border-[#3B0A6B]/60 text-[#008899] dark:text-[#00E5FF]">
-                <Database className="w-4 h-4" />
-              </div>
-              <div>
-                <div className="text-xs font-bold text-vjs-primary">DATA & AUDIT ENGINE</div>
-                <div className="text-[11px] text-vjs-muted">PostgreSQL / SQLite • Parameterized SQL • Audit Trail</div>
-              </div>
-            </div>
-            <span className="text-[10px] px-2 py-0.5 rounded bg-[#00E5FF]/10 text-[#00E5FF] border border-[#00E5FF]/30">
-              ACID Compliant
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {/* Engineering Metrics Footer */}
-      <div className="mt-5 pt-4 border-t border-vjs-subtle grid grid-cols-3 gap-2 text-center font-mono">
-        <div className="p-2 rounded-lg bg-vjs-surface border border-vjs-subtle">
-          <div className="text-xs font-bold text-[#00E5FF]">100%</div>
-          <div className="text-[10px] text-vjs-muted">Type-Safe</div>
-        </div>
-        <div className="p-2 rounded-lg bg-vjs-surface border border-vjs-subtle">
-          <div className="text-xs font-bold text-vjs-primary">0</div>
-          <div className="text-[10px] text-vjs-muted">Trackers</div>
-        </div>
-        <div className="p-2 rounded-lg bg-vjs-surface border border-vjs-subtle">
-          <div className="text-xs font-bold text-purple-400">Strict</div>
-          <div className="text-[10px] text-vjs-muted">IDOR Guard</div>
+        <div className="flex items-center gap-1 text-amber-500 font-semibold text-xs">
+          <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+          <span className="text-vjs-primary">100% Custom Code</span>
         </div>
       </div>
     </div>

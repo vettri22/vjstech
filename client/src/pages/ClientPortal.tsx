@@ -289,7 +289,7 @@ export const ClientPortal: React.FC = () => {
   const getStatusBadge = (status: string) => {
     switch (status) {
       case 'In Development':
-        return 'bg-[#00E5FF]/10 text-[#00E5FF] border-[#00E5FF]/40';
+        return 'bg-[#6250A0]/10 dark:bg-[#FFC928]/15 text-[#6250A0] dark:text-[#FFC928] border-[#6250A0] dark:border-[#FFC928]/40';
       case 'Approved':
       case 'Completed':
       case 'Delivered & Deployed':
@@ -297,7 +297,7 @@ export const ClientPortal: React.FC = () => {
       case 'Requirements Review':
       case 'Architecture & Prototype':
       case 'Proposal':
-        return 'bg-[#6D28D9]/10 dark:bg-[#3B0A6B]/20 text-[#5B21B6] dark:text-purple-300 border-[#6D28D9]/30 dark:border-[#3B0A6B]/60';
+        return 'bg-[#6250A0]/10 dark:bg-[#FFC928]/15 dark:bg-[#6250A0]/10 dark:bg-[#FFC928]/15 text-[#5B21B6] dark:text-[#6250A0] dark:text-[#FFC928] border-[#6250A0] dark:border-[#FFC928]/30 dark:border-[#6250A0] dark:border-[#FFC928]/60';
       case 'Testing & Hardening':
         return 'bg-amber-500/10 text-amber-300 border-amber-500/40';
       default:
@@ -308,7 +308,7 @@ export const ClientPortal: React.FC = () => {
   if (isLoading) {
     return (
       <div className="max-w-7xl mx-auto px-4 py-24 text-center">
-        <div className="inline-block w-8 h-8 border-2 border-[#00E5FF] border-t-transparent rounded-full animate-spin" />
+        <div className="inline-block w-8 h-8 border-2 border-[#6250A0] dark:border-[#FFC928] border-t-transparent rounded-full animate-spin" />
         <p className="mt-4 text-xs font-mono text-vjs-muted">Loading authorized client records...</p>
       </div>
     );
@@ -326,13 +326,13 @@ export const ClientPortal: React.FC = () => {
       {/* Top Bar: Client info and Logout */}
       <div className="p-6 rounded-2xl border border-vjs-subtle bg-vjs-surface flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#6D28D9] to-[#4C1D95] dark:from-[#3B0A6B] dark:to-[#0B0B0E] border border-[#6D28D9] dark:border-[#3B0A6B] flex items-center justify-center text-white dark:text-[#00E5FF] font-mono font-bold text-sm">
+          <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#6D28D9] to-[#4C1D95] dark:from-[#3B0A6B] dark:to-[#232428] border border-[#6250A0] dark:border-[#FFC928] dark:border-[#6250A0] dark:border-[#FFC928] flex items-center justify-center text-white dark:text-[#6250A0] dark:text-[#FFC928] font-mono font-bold text-sm">
             {user?.fullName.slice(0, 2).toUpperCase() || 'CL'}
           </div>
           <div>
             <div className="flex items-center gap-2">
               <h1 className="text-base font-bold text-vjs-primary">{user?.fullName}</h1>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#00E5FF]/10 text-[#00E5FF] border border-[#00E5FF]/30">
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#6250A0]/10 dark:bg-[#FFC928]/15 text-[#6250A0] dark:text-[#FFC928] border border-[#6250A0] dark:border-[#FFC928]/30">
                 Verified Client
               </span>
             </div>
@@ -357,7 +357,7 @@ export const ClientPortal: React.FC = () => {
       </div>
 
       {feedbackMessage && (
-        <div className="p-4 rounded-xl border border-[#00E5FF]/40 bg-[#00E5FF]/10 text-[#00E5FF] text-xs font-medium flex items-center justify-between gap-2">
+        <div className="p-4 rounded-xl border border-[#6250A0] dark:border-[#FFC928]/40 bg-[#6250A0]/10 dark:bg-[#FFC928]/15 text-[#6250A0] dark:text-[#FFC928] text-xs font-medium flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 shrink-0" />
             <span>{feedbackMessage}</span>
@@ -395,7 +395,7 @@ export const ClientPortal: React.FC = () => {
           <div className="pt-2">
             <a
               href="mailto:vjstechofficial@gmail.com"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#00E5FF] text-[#050505] text-xs font-bold hover:bg-[#33EBFF] transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#6250A0] text-white dark:bg-[#FFC928] dark:text-[#1C1D20] text-xs font-bold hover:bg-[#52428B] dark:hover:bg-[#FFD557] transition-colors"
             >
               Contact Project Lead
             </a>
@@ -416,12 +416,12 @@ export const ClientPortal: React.FC = () => {
                   onClick={() => setSelectedProjectId(proj.id)}
                   className={`w-full p-4 rounded-xl text-left border transition-all ${
                     selectedProjectId === proj.id
-                      ? 'border-[#00E5FF] bg-vjs-surface-elevated shadow-md'
+                      ? 'border-[#6250A0] dark:border-[#FFC928] bg-vjs-surface-elevated shadow-md'
                       : 'border-vjs-subtle bg-vjs-surface hover:border-vjs-strong'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[10px] font-mono font-bold text-[#00E5FF]">
+                    <span className="text-[10px] font-mono font-bold text-[#6250A0] dark:text-[#FFC928]">
                       {proj.reference_code}
                     </span>
                     <span
@@ -472,7 +472,7 @@ export const ClientPortal: React.FC = () => {
                 <div className="p-4 rounded-xl bg-vjs-surface-elevated border border-vjs-subtle space-y-3">
                   <div className="flex items-center justify-between flex-wrap gap-2">
                     <span className="text-xs font-mono font-bold uppercase tracking-wider text-vjs-primary flex items-center gap-1.5">
-                      <Calendar className="w-4 h-4 text-[#00E5FF]" />
+                      <Calendar className="w-4 h-4 text-[#6250A0] dark:text-[#FFC928]" />
                       <span>Dedicated Delivery Calendar</span>
                     </span>
                     <span className="text-[10px] font-mono text-vjs-muted">
@@ -495,7 +495,7 @@ export const ClientPortal: React.FC = () => {
 
                     <div className="p-3 rounded-lg bg-vjs-surface border border-vjs-subtle">
                       <span className="block text-vjs-muted text-[10px]">Access Isolation</span>
-                      <span className="text-[#00E5FF] font-bold">Server Guarded</span>
+                      <span className="text-[#6250A0] dark:text-[#FFC928] font-bold">Server Guarded</span>
                     </div>
                   </div>
 
@@ -506,7 +506,7 @@ export const ClientPortal: React.FC = () => {
                         ? 'bg-red-500/10 text-red-400 border border-red-500/30 font-bold'
                         : deadline.isNear
                         ? 'bg-amber-500/10 text-amber-300 border border-amber-500/30 font-bold'
-                        : 'bg-[#00E5FF]/10 text-[#00E5FF] border border-[#00E5FF]/30'
+                        : 'bg-[#6250A0]/10 dark:bg-[#FFC928]/15 text-[#6250A0] dark:text-[#FFC928] border border-[#6250A0] dark:border-[#FFC928]/30'
                     }`}
                   >
                     <Clock className="w-4 h-4 shrink-0" />
@@ -533,7 +533,7 @@ export const ClientPortal: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setActiveProjectTab('architectures')}
-                      className="px-2.5 py-1 rounded-lg bg-amber-400 text-[#050505] text-[11px] font-bold shrink-0 hover:bg-amber-300 transition-colors"
+                      className="px-2.5 py-1 rounded-lg bg-amber-400 text-[#1C1D20] text-[11px] font-bold shrink-0 hover:bg-amber-300 transition-colors"
                     >
                       Review Now
                     </button>
@@ -548,7 +548,7 @@ export const ClientPortal: React.FC = () => {
                   onClick={() => setActiveProjectTab('overview')}
                   className={`pb-2.5 px-3 font-bold border-b-2 transition-all flex items-center gap-1.5 ${
                     activeProjectTab === 'overview'
-                      ? 'border-[#00E5FF] text-[#00E5FF]'
+                      ? 'border-[#6250A0] dark:border-[#FFC928] text-[#6250A0] dark:text-[#FFC928]'
                       : 'border-transparent text-vjs-muted hover:text-vjs-primary'
                   }`}
                 >
@@ -561,14 +561,14 @@ export const ClientPortal: React.FC = () => {
                   onClick={() => setActiveProjectTab('architectures')}
                   className={`pb-2.5 px-3 font-bold border-b-2 transition-all flex items-center gap-1.5 ${
                     activeProjectTab === 'architectures'
-                      ? 'border-[#00E5FF] text-[#00E5FF]'
+                      ? 'border-[#6250A0] dark:border-[#FFC928] text-[#6250A0] dark:text-[#FFC928]'
                       : 'border-transparent text-vjs-muted hover:text-vjs-primary'
                   }`}
                 >
                   <Layers className="w-3.5 h-3.5" />
                   <span>Architecture & Ideas</span>
                   {pendingArchitectures.length > 0 && (
-                    <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-amber-400 text-[#050505] font-bold">
+                    <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-amber-400 text-[#1C1D20] font-bold">
                       {pendingArchitectures.length}
                     </span>
                   )}
@@ -579,7 +579,7 @@ export const ClientPortal: React.FC = () => {
                   onClick={() => setActiveProjectTab('messages')}
                   className={`pb-2.5 px-3 font-bold border-b-2 transition-all flex items-center gap-1.5 ${
                     activeProjectTab === 'messages'
-                      ? 'border-[#00E5FF] text-[#00E5FF]'
+                      ? 'border-[#6250A0] dark:border-[#FFC928] text-[#6250A0] dark:text-[#FFC928]'
                       : 'border-transparent text-vjs-muted hover:text-vjs-primary'
                   }`}
                 >
@@ -599,7 +599,7 @@ export const ClientPortal: React.FC = () => {
                   {/* Milestones Checklist */}
                   <div className="p-6 rounded-2xl border border-vjs-subtle bg-vjs-surface space-y-4">
                     <h3 className="text-sm font-bold text-vjs-primary font-mono uppercase tracking-wider flex items-center gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-[#00E5FF]" />
+                      <CheckCircle2 className="w-4 h-4 text-[#6250A0] dark:text-[#FFC928]" />
                       <span>Project Milestones & Deliverables</span>
                     </h3>
 
@@ -620,7 +620,7 @@ export const ClientPortal: React.FC = () => {
                                       isComplete
                                         ? 'bg-emerald-400'
                                         : isInProgress
-                                        ? 'bg-[#00E5FF] animate-pulse'
+                                        ? 'bg-[#6250A0] dark:bg-[#FFC928] animate-pulse'
                                         : 'bg-vjs-muted'
                                     }`}
                                   />
@@ -642,7 +642,7 @@ export const ClientPortal: React.FC = () => {
                                   isComplete
                                     ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
                                     : isInProgress
-                                    ? 'bg-[#00E5FF]/10 text-[#00E5FF] border-[#00E5FF]/30'
+                                    ? 'bg-[#6250A0]/10 dark:bg-[#FFC928]/15 text-[#6250A0] dark:text-[#FFC928] border-[#6250A0] dark:border-[#FFC928]/30'
                                     : 'bg-vjs-surface text-vjs-muted border-vjs-subtle'
                                 }`}
                               >
@@ -662,7 +662,7 @@ export const ClientPortal: React.FC = () => {
                   {/* Project Updates Stream */}
                   <div className="p-6 rounded-2xl border border-vjs-subtle bg-vjs-surface space-y-4">
                     <h3 className="text-sm font-bold text-vjs-primary font-mono uppercase tracking-wider flex items-center gap-2">
-                      <FileText className="w-4 h-4 text-[#00E5FF]" />
+                      <FileText className="w-4 h-4 text-[#6250A0] dark:text-[#FFC928]" />
                       <span>Sprint Timeline Logs</span>
                     </h3>
 
@@ -685,7 +685,7 @@ export const ClientPortal: React.FC = () => {
                               {update.message}
                             </p>
                             {update.author_name && (
-                              <div className="text-[10px] font-mono text-[#00E5FF]">
+                              <div className="text-[10px] font-mono text-[#6250A0] dark:text-[#FFC928]">
                                 Logged by: {update.author_name}
                               </div>
                             )}
@@ -709,7 +709,7 @@ export const ClientPortal: React.FC = () => {
                         value={updateTitle}
                         onChange={e => setUpdateTitle(e.target.value)}
                         placeholder="Subject / Sprint Topic"
-                        className="w-full px-3 py-1.5 text-xs rounded-lg border border-vjs-subtle bg-vjs-surface text-vjs-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]"
+                        className="w-full px-3 py-1.5 text-xs rounded-lg border border-vjs-subtle bg-vjs-surface text-vjs-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6250A0] dark:ring-[#FFC928]"
                       />
                       <textarea
                         rows={2}
@@ -717,12 +717,12 @@ export const ClientPortal: React.FC = () => {
                         value={updateMessage}
                         onChange={e => setUpdateMessage(e.target.value)}
                         placeholder="Enter your message or sprint note..."
-                        className="w-full px-3 py-1.5 text-xs rounded-lg border border-vjs-subtle bg-vjs-surface text-vjs-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]"
+                        className="w-full px-3 py-1.5 text-xs rounded-lg border border-vjs-subtle bg-vjs-surface text-vjs-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6250A0] dark:ring-[#FFC928]"
                       />
                       <button
                         type="submit"
                         disabled={isPostingUpdate}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#00E5FF] hover:bg-[#33EBFF] text-[#050505] text-xs font-bold transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#6250A0] hover:bg-[#52428B] text-white dark:bg-[#FFC928] dark:hover:bg-[#FFD557] dark:text-[#1C1D20] text-xs font-bold transition-colors"
                       >
                         <Send className="w-3 h-3" />
                         <span>{isPostingUpdate ? 'Submitting...' : 'Log Note'}</span>
@@ -739,7 +739,7 @@ export const ClientPortal: React.FC = () => {
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-vjs-subtle pb-4">
                       <div>
                         <h3 className="text-sm font-bold text-vjs-primary font-mono uppercase tracking-wider flex items-center gap-2">
-                          <Layers className="w-4 h-4 text-[#00E5FF]" />
+                          <Layers className="w-4 h-4 text-[#6250A0] dark:text-[#FFC928]" />
                           <span>Architecture & Idea Proposals</span>
                         </h3>
                         <p className="text-xs text-vjs-secondary mt-1">
@@ -811,7 +811,7 @@ export const ClientPortal: React.FC = () => {
                               {/* Tech Spec / Specification if available */}
                               {arch.tech_spec && (
                                 <div className="p-3.5 rounded-xl bg-vjs-surface border border-vjs-subtle space-y-1">
-                                  <div className="text-[10px] font-mono uppercase tracking-wider text-[#00E5FF] font-bold">
+                                  <div className="text-[10px] font-mono uppercase tracking-wider text-[#6250A0] dark:text-[#FFC928] font-bold">
                                     Technical Specification & Stack
                                   </div>
                                   <pre className="text-xs font-mono text-vjs-secondary whitespace-pre-wrap">
@@ -827,7 +827,7 @@ export const ClientPortal: React.FC = () => {
                                     href={arch.diagram_url}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1.5 text-xs font-mono text-[#00E5FF] hover:underline"
+                                    className="inline-flex items-center gap-1.5 text-xs font-mono text-[#6250A0] dark:text-[#FFC928] hover:underline"
                                   >
                                     <ExternalLink className="w-3.5 h-3.5" />
                                     <span>View Architecture Diagram / Prototype Wireframe</span>
@@ -864,7 +864,7 @@ export const ClientPortal: React.FC = () => {
                                     type="button"
                                     disabled={isSubmittingReview}
                                     onClick={() => handleReviewArchitecture(arch.id, 'approved')}
-                                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-500 text-[#050505] text-xs font-bold hover:bg-emerald-400 transition-colors"
+                                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-500 text-[#1C1D20] text-xs font-bold hover:bg-emerald-400 transition-colors"
                                   >
                                     <Check className="w-3.5 h-3.5" />
                                     <span>Approve Architecture Proposal</span>
@@ -950,14 +950,14 @@ export const ClientPortal: React.FC = () => {
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-vjs-subtle pb-4">
                       <div>
                         <h3 className="text-sm font-bold text-vjs-primary font-mono uppercase tracking-wider flex items-center gap-2">
-                          <MessageSquare className="w-4 h-4 text-[#00E5FF]" />
+                          <MessageSquare className="w-4 h-4 text-[#6250A0] dark:text-[#FFC928]" />
                           <span>Direct Conversation & Client Feedback Stream</span>
                         </h3>
                         <p className="text-xs text-vjs-secondary mt-1">
                           Direct, chronological communication channel between you and VJS TECH engineering leads.
                         </p>
                       </div>
-                      <span className="text-[10px] font-mono text-[#00E5FF] px-2 py-1 rounded bg-[#00E5FF]/10 border border-[#00E5FF]/30 shrink-0">
+                      <span className="text-[10px] font-mono text-[#6250A0] dark:text-[#FFC928] px-2 py-1 rounded bg-[#6250A0]/10 dark:bg-[#FFC928]/15 border border-[#6250A0] dark:border-[#FFC928]/30 shrink-0">
                         End-to-End Isolated
                       </span>
                     </div>
@@ -976,8 +976,8 @@ export const ClientPortal: React.FC = () => {
                               key={msg.id}
                               className={`p-3.5 rounded-xl border space-y-1.5 ${
                                 isFromAdmin
-                                  ? 'bg-vjs-surface border-[#6D28D9]/35 dark:border-[#3B0A6B]/50 ml-0 mr-4'
-                                  : 'bg-vjs-surface-elevated border-[#008899]/40 dark:border-[#00E5FF]/40 ml-4 mr-0'
+                                  ? 'bg-vjs-surface border-[#6250A0] dark:border-[#FFC928]/35 dark:border-[#6250A0] dark:border-[#FFC928]/50 ml-0 mr-4'
+                                  : 'bg-vjs-surface-elevated border-[#6250A0] dark:border-[#FFC928]/40 dark:border-[#6250A0] dark:border-[#FFC928]/40 ml-4 mr-0'
                               }`}
                             >
                               <div className="flex items-center justify-between gap-2">
@@ -985,8 +985,8 @@ export const ClientPortal: React.FC = () => {
                                   <span
                                     className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded ${
                                       isFromAdmin
-                                        ? 'bg-[#6D28D9]/10 dark:bg-[#3B0A6B]/30 text-[#5B21B6] dark:text-purple-300 border border-[#6D28D9]/35 dark:border-[#3B0A6B]/60'
-                                        : 'bg-[#008899]/10 dark:bg-[#00E5FF]/10 text-[#008899] dark:text-[#00E5FF] border border-[#008899]/30 dark:border-[#00E5FF]/30'
+                                        ? 'bg-[#6250A0]/10 dark:bg-[#FFC928]/15 dark:bg-[#6250A0]/10 dark:bg-[#FFC928]/15 text-[#5B21B6] dark:text-[#6250A0] dark:text-[#FFC928] border border-[#6250A0] dark:border-[#FFC928]/35 dark:border-[#6250A0] dark:border-[#FFC928]/60'
+                                        : 'bg-[#008899]/10 dark:bg-[#6250A0]/10 dark:bg-[#FFC928]/15 text-[#6250A0] dark:text-[#FFC928] border border-[#6250A0] dark:border-[#FFC928]/30 dark:border-[#6250A0] dark:border-[#FFC928]/30'
                                     }`}
                                   >
                                     {isFromAdmin ? 'VJS TECH Engineering Lead' : 'You (Client)'}
@@ -1023,7 +1023,7 @@ export const ClientPortal: React.FC = () => {
                           <select
                             value={directMessageType}
                             onChange={e => setDirectMessageType(e.target.value as any)}
-                            className="text-xs font-mono px-2 py-1 rounded bg-vjs-surface-elevated border border-vjs-subtle text-vjs-primary focus:outline-none focus:border-[#00E5FF]"
+                            className="text-xs font-mono px-2 py-1 rounded bg-vjs-surface-elevated border border-vjs-subtle text-vjs-primary focus:outline-none focus:border-[#6250A0] dark:border-[#FFC928]"
                           >
                             <option value="message">Direct Question</option>
                             <option value="feedback">Project Feedback</option>
@@ -1039,12 +1039,12 @@ export const ClientPortal: React.FC = () => {
                           value={directMessageText}
                           onChange={e => setDirectMessageText(e.target.value)}
                           placeholder="Type your message, sprint feedback, or inquiry to the engineering team..."
-                          className="flex-1 px-3 py-2 text-xs rounded-xl border border-vjs-subtle bg-vjs-surface text-vjs-primary focus:outline-none focus:ring-2 focus:ring-[#00E5FF]"
+                          className="flex-1 px-3 py-2 text-xs rounded-xl border border-vjs-subtle bg-vjs-surface text-vjs-primary focus:outline-none focus:ring-2 focus:ring-[#6250A0] dark:ring-[#FFC928]"
                         />
                         <button
                           type="submit"
                           disabled={isSendingMessage || !directMessageText.trim()}
-                          className="px-4 py-2 rounded-xl bg-[#00E5FF] hover:bg-[#33EBFF] text-[#050505] text-xs font-bold transition-colors flex items-center justify-center gap-1.5 self-end shrink-0 disabled:opacity-50"
+                          className="px-4 py-2 rounded-xl bg-[#6250A0] hover:bg-[#52428B] text-white dark:bg-[#FFC928] dark:hover:bg-[#FFD557] dark:text-[#1C1D20] text-xs font-bold transition-colors flex items-center justify-center gap-1.5 self-end shrink-0 disabled:opacity-50"
                         >
                           <Send className="w-3.5 h-3.5" />
                           <span>{isSendingMessage ? 'Sending...' : 'Send'}</span>
@@ -1063,7 +1063,7 @@ export const ClientPortal: React.FC = () => {
       <div className="p-6 rounded-2xl border border-vjs-subtle bg-vjs-surface space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-vjs-subtle pb-4">
           <div>
-            <div className="text-[11px] font-mono uppercase tracking-wider text-[#008899] dark:text-[#00E5FF]">
+            <div className="text-[11px] font-mono uppercase tracking-wider text-[#6250A0] dark:text-[#FFC928]">
               Verified Client Testimonial
             </div>
             <h2 className="text-lg font-bold text-vjs-primary">
@@ -1080,7 +1080,7 @@ export const ClientPortal: React.FC = () => {
                 type="button"
                 onClick={() => setPublicRating(star)}
                 aria-label={`Rate ${star} out of 5 stars`}
-                className="p-1 rounded hover:scale-110 transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]"
+                className="p-1 rounded hover:scale-110 transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6250A0] dark:ring-[#FFC928]"
               >
                 <Star
                   className={`w-5 h-5 ${
@@ -1106,7 +1106,7 @@ export const ClientPortal: React.FC = () => {
                 value={publicProjectName}
                 onChange={e => setPublicProjectName(e.target.value)}
                 placeholder={projects[0]?.name || 'e.g., Enterprise Web Platform'}
-                className="w-full px-3 py-2 text-xs rounded-lg border border-vjs-subtle bg-vjs-surface-elevated text-vjs-primary focus:outline-none focus:ring-2 focus:ring-[#00E5FF]"
+                className="w-full px-3 py-2 text-xs rounded-lg border border-vjs-subtle bg-vjs-surface-elevated text-vjs-primary focus:outline-none focus:ring-2 focus:ring-[#6250A0] dark:ring-[#FFC928]"
               />
             </div>
             <div>
@@ -1132,7 +1132,7 @@ export const ClientPortal: React.FC = () => {
               value={publicReviewText}
               onChange={e => setPublicReviewText(e.target.value)}
               placeholder="Share your experience working with VJS TECH on architecture, delivery, and quality..."
-              className="w-full px-3 py-2 text-xs rounded-lg border border-vjs-subtle bg-vjs-surface-elevated text-vjs-primary focus:outline-none focus:ring-2 focus:ring-[#00E5FF]"
+              className="w-full px-3 py-2 text-xs rounded-lg border border-vjs-subtle bg-vjs-surface-elevated text-vjs-primary focus:outline-none focus:ring-2 focus:ring-[#6250A0] dark:ring-[#FFC928]"
             />
           </div>
 
@@ -1140,7 +1140,7 @@ export const ClientPortal: React.FC = () => {
             <button
               type="submit"
               disabled={isPostingPublicReview || publicReviewText.trim().length < 10}
-              className="px-5 py-2.5 rounded-lg bg-[#00E5FF] hover:bg-[#33EBFF] disabled:opacity-50 text-[#050505] font-bold text-xs transition-colors flex items-center gap-2"
+              className="px-5 py-2.5 rounded-lg bg-[#6250A0] dark:bg-[#FFC928] hover:bg-[#52428B] dark:hover:bg-[#FFD557] disabled:opacity-50 text-[#1C1D20] font-bold text-xs transition-colors flex items-center gap-2"
             >
               <Send className="w-3.5 h-3.5" />
               <span>{isPostingPublicReview ? 'Publishing...' : 'Publish Review'}</span>

@@ -103,13 +103,13 @@ export const translations: Record<Language, Translations> = {
       getQuote: 'Get a Quote',
     },
     hero: {
-      badge: 'Freelance Software Solutions Agency • India',
-      headline: 'Software built around your next big idea.',
+      badge: 'Software, Websites & AI Studio • India',
+      headline: 'We Build Websites, Apps & Smart Software for Your Business.',
       subheadline:
-        'VJS TECH helps individuals, startups, and businesses turn ideas into thoughtfully designed digital products — from websites and web applications to automation and AI-powered solutions.',
-      ctaPrimary: 'Discuss Your Project',
-      ctaSecondary: 'Explore Our Work',
-      stackTitle: 'Architected for Resilience & Scale',
+        'Whether you run a shop, a startup, or a growing company — VJS TECH turns your idea into a fast, modern website, online store, or custom software that works smoothly on every phone and computer.',
+      ctaPrimary: 'Start Your Project',
+      ctaSecondary: 'See Our Work',
+      stackTitle: 'What We Can Build For You',
     },
     services: {
       sectionTitle: 'Technical Capabilities',

@@ -86,23 +86,23 @@ export const Home: React.FC = () => {
   const getServiceIcon = (id: string) => {
     switch (id) {
       case 'web-dev':
-        return <Globe className="w-5 h-5 text-[#00E5FF]" />;
+        return <Globe className="w-5 h-5 text-[#6250A0] dark:text-[#FFC928]" />;
       case 'full-stack':
-        return <Code2 className="w-5 h-5 text-[#00E5FF]" />;
+        return <Code2 className="w-5 h-5 text-[#6250A0] dark:text-[#FFC928]" />;
       case 'ui-ux':
-        return <Layers className="w-5 h-5 text-[#00E5FF]" />;
+        return <Layers className="w-5 h-5 text-[#6250A0] dark:text-[#FFC928]" />;
       case 'ai-solutions':
-        return <Cpu className="w-5 h-5 text-[#00E5FF]" />;
+        return <Cpu className="w-5 h-5 text-[#6250A0] dark:text-[#FFC928]" />;
       case 'database-dev':
-        return <Database className="w-5 h-5 text-[#00E5FF]" />;
+        return <Database className="w-5 h-5 text-[#6250A0] dark:text-[#FFC928]" />;
       case 'automation-tools':
-        return <Workflow className="w-5 h-5 text-[#00E5FF]" />;
+        return <Workflow className="w-5 h-5 text-[#6250A0] dark:text-[#FFC928]" />;
       case 'cybersecurity':
-        return <Lock className="w-5 h-5 text-[#00E5FF]" />;
+        return <Lock className="w-5 h-5 text-[#6250A0] dark:text-[#FFC928]" />;
       case 'mobile-apps':
-        return <Smartphone className="w-5 h-5 text-[#00E5FF]" />;
+        return <Smartphone className="w-5 h-5 text-[#6250A0] dark:text-[#FFC928]" />;
       default:
-        return <Code2 className="w-5 h-5 text-[#00E5FF]" />;
+        return <Code2 className="w-5 h-5 text-[#6250A0] dark:text-[#FFC928]" />;
     }
   };
 
@@ -146,16 +146,16 @@ export const Home: React.FC = () => {
     <div className="space-y-24 sm:space-y-32 py-10 sm:py-16">
       {/* 1. HERO SECTION */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          <div className="lg:col-span-7 space-y-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
+          <div className="lg:col-span-6 space-y-6">
             {/* Agency Badge */}
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-vjs-subtle bg-vjs-surface text-xs font-mono text-vjs-secondary">
-              <span className="w-2 h-2 rounded-full bg-[#00E5FF]" />
+              <span className="w-2 h-2 rounded-full bg-[#6250A0] dark:bg-[#FFC928]" />
               <span>{t.hero.badge}</span>
             </div>
 
             {/* Headline */}
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-vjs-primary leading-[1.12]">
+            <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-vjs-primary leading-[1.12]">
               {t.hero.headline}
             </h1>
 
@@ -168,40 +168,70 @@ export const Home: React.FC = () => {
             <div className="pt-2 flex flex-wrap items-center gap-4">
               <Link
                 to="/contact"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#00E5FF] hover:bg-[#33EBFF] text-[#050505] font-bold text-sm tracking-wide shadow-lg transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#6250A0] hover:bg-[#52428B] text-white dark:bg-[#FFC928] dark:hover:bg-[#FFD557] dark:text-[#1C1D20] font-bold text-sm tracking-wide shadow-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6250A0] dark:ring-[#FFC928]"
               >
                 <span>{t.hero.ctaPrimary}</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 to="/work"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border border-vjs-strong bg-vjs-surface hover:bg-vjs-surface-hover text-vjs-primary font-semibold text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border border-vjs-strong bg-vjs-surface hover:bg-vjs-surface-hover text-vjs-primary font-semibold text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6250A0] dark:ring-[#FFC928]"
               >
                 <span>{t.hero.ctaSecondary}</span>
               </Link>
             </div>
 
-            {/* Trust Points */}
-            <div className="pt-6 grid grid-cols-3 gap-4 border-t border-vjs-subtle text-xs text-vjs-muted font-mono">
+            {/* Clear Trust Points */}
+            <div className="pt-6 grid grid-cols-3 gap-4 border-t border-vjs-subtle text-xs text-vjs-muted">
               <div>
-                <span className="text-vjs-primary font-bold block">100% Bespoke</span>
-                <span>Zero bloated templates</span>
+                <span className="text-vjs-primary font-bold block">Built From Scratch</span>
+                <span>Tailored to your exact needs</span>
               </div>
               <div>
-                <span className="text-vjs-primary font-bold block">Direct Engineers</span>
-                <span>Direct client collaboration</span>
+                <span className="text-vjs-primary font-bold block">Direct Makers</span>
+                <span>Talk straight to the team</span>
               </div>
               <div>
-                <span className="text-vjs-primary font-bold block">Full Ownership</span>
-                <span>Complete code handover</span>
+                <span className="text-vjs-primary font-bold block">100% Ownership</span>
+                <span>You own all source code</span>
               </div>
             </div>
           </div>
 
-          {/* Technical Illustration */}
-          <div className="lg:col-span-5">
+          {/* Interactive Plain-English Studio Showcase */}
+          <div className="lg:col-span-6">
             <TechnicalIllustration />
           </div>
+        </div>
+
+        {/* Who We Help Strip */}
+        <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {[
+            {
+              title: 'Local Shops & Brands',
+              desc: 'Get a modern website or online store so customers can order and contact you easily.',
+            },
+            {
+              title: 'Startups & Founders',
+              desc: 'Turn your new idea into a real, working web or mobile product ready for users.',
+            },
+            {
+              title: 'Growing Businesses',
+              desc: 'Replace messy spreadsheets with one clean dashboard for staff, clients, and billing.',
+            },
+            {
+              title: 'Colleges & Institutions',
+              desc: 'Build learning portals, student dashboards, automated PDF certificates, and AI tools.',
+            },
+          ].map((item, i) => (
+            <div
+              key={i}
+              className="p-4 rounded-xl border border-vjs-subtle bg-vjs-surface hover:border-[#6250A0]/40 dark:hover:border-[#FFC928]/40 transition-colors space-y-1.5"
+            >
+              <div className="text-xs font-bold text-[#6250A0] dark:text-[#FFC928]">{item.title}</div>
+              <p className="text-xs text-vjs-secondary leading-relaxed">{item.desc}</p>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -209,7 +239,7 @@ export const Home: React.FC = () => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12 border-b border-vjs-subtle">
           <div className="space-y-3 max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-[#00E5FF]">
+            <div className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-[#6250A0] dark:text-[#FFC928]">
               <span>Core Disciplines</span>
             </div>
             <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-vjs-primary">
@@ -221,7 +251,7 @@ export const Home: React.FC = () => {
           </div>
           <Link
             to="/services"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#00E5FF] hover:underline"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#6250A0] dark:text-[#FFC928] hover:underline"
           >
             <span>{t.services.viewAll}</span>
             <ArrowRight className="w-4 h-4" />
@@ -233,14 +263,14 @@ export const Home: React.FC = () => {
           {servicesData.slice(0, 6).map(service => (
             <div
               key={service.id}
-              className="group p-6 rounded-2xl border border-vjs-subtle bg-vjs-surface hover:border-[#00E5FF]/50 transition-all flex flex-col justify-between"
+              className="group p-6 rounded-2xl border border-vjs-subtle bg-vjs-surface hover:border-[#6250A0] dark:border-[#FFC928]/50 transition-all flex flex-col justify-between"
             >
               <div className="space-y-4">
                 <div className="w-10 h-10 rounded-xl bg-vjs-surface-elevated border border-vjs-subtle flex items-center justify-center">
                   {getServiceIcon(service.id)}
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-vjs-primary group-hover:text-[#00E5FF] transition-colors">
+                  <h3 className="text-lg font-bold text-vjs-primary group-hover:text-[#6250A0] dark:text-[#FFC928] transition-colors">
                     {service.title}
                   </h3>
                   <p className="mt-2 text-xs text-vjs-secondary line-clamp-3 leading-relaxed">
@@ -255,7 +285,7 @@ export const Home: React.FC = () => {
                   </span>
                   {service.deliverables.slice(0, 2).map((del, idx) => (
                     <div key={idx} className="flex items-start gap-1.5 text-xs text-vjs-secondary">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#00E5FF] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#6250A0] dark:text-[#FFC928] shrink-0 mt-0.5" />
                       <span className="line-clamp-1">{del}</span>
                     </div>
                   ))}
@@ -265,7 +295,7 @@ export const Home: React.FC = () => {
               <div className="mt-6 pt-4 border-t border-vjs-subtle flex items-center justify-between">
                 <Link
                   to={`/services/${service.slug}`}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-vjs-primary group-hover:text-[#00E5FF] transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-vjs-primary group-hover:text-[#6250A0] dark:text-[#FFC928] transition-colors"
                 >
                   <span>{t.services.exploreService}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -286,7 +316,7 @@ export const Home: React.FC = () => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12 border-b border-vjs-subtle">
           <div className="space-y-3 max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-[#00E5FF]">
+            <div className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-[#6250A0] dark:text-[#FFC928]">
               <span>Verified Case Studies</span>
             </div>
             <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-vjs-primary">
@@ -298,7 +328,7 @@ export const Home: React.FC = () => {
           </div>
           <Link
             to="/work"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#00E5FF] hover:underline"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#6250A0] dark:text-[#FFC928] hover:underline"
           >
             <span>Explore All Projects</span>
             <ArrowRight className="w-4 h-4" />
@@ -309,7 +339,7 @@ export const Home: React.FC = () => {
           {projectsList.slice(0, 3).map(project => (
             <article
               key={project.id || project.slug}
-              className="p-6 rounded-2xl border border-vjs-subtle bg-vjs-surface hover:border-[#00E5FF]/40 transition-all flex flex-col justify-between"
+              className="p-6 rounded-2xl border border-vjs-subtle bg-vjs-surface hover:border-[#6250A0] dark:border-[#FFC928]/40 transition-all flex flex-col justify-between"
             >
               <div className="space-y-4">
                 {/* Project Screenshot & Gallery Preview (renders if images exist) */}
@@ -344,14 +374,14 @@ export const Home: React.FC = () => {
                           loading="lazy"
                         />
                         {/* Hover Overlay */}
-                        <div className="absolute inset-0 bg-[#050505]/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 text-white font-mono text-xs">
-                          <Maximize2 className="w-4 h-4 text-[#00E5FF]" />
-                          <span className="font-semibold text-[#00E5FF]">Click to Expand</span>
+                        <div className="absolute inset-0 bg-[#1C1D20]/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 text-white font-mono text-xs">
+                          <Maximize2 className="w-4 h-4 text-[#6250A0] dark:text-[#FFC928]" />
+                          <span className="font-semibold text-[#6250A0] dark:text-[#FFC928]">Click to Expand</span>
                         </div>
                         {/* Multiple Images Indicator Badge */}
                         {projectImages.length > 1 && (
-                          <div className="absolute bottom-2 right-2 px-2.5 py-1 rounded-lg bg-[#050505]/85 backdrop-blur-sm border border-vjs-subtle text-[11px] font-mono text-vjs-primary flex items-center gap-1.5 shadow-md">
-                            <Images className="w-3.5 h-3.5 text-[#00E5FF]" />
+                          <div className="absolute bottom-2 right-2 px-2.5 py-1 rounded-lg bg-[#1C1D20]/85 backdrop-blur-sm border border-vjs-subtle text-[11px] font-mono text-vjs-primary flex items-center gap-1.5 shadow-md">
+                            <Images className="w-3.5 h-3.5 text-[#6250A0] dark:text-[#FFC928]" />
                             <span>{projectImages.length} Photos</span>
                           </div>
                         )}
@@ -361,7 +391,7 @@ export const Home: React.FC = () => {
                 })()}
 
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-mono px-2.5 py-1 rounded-md bg-[#6D28D9]/10 dark:bg-[#3B0A6B]/20 text-[#5B21B6] dark:text-purple-300 border border-[#6D28D9]/30 dark:border-[#3B0A6B]/50">
+                  <span className="text-[11px] font-mono px-2.5 py-1 rounded-md bg-[#6250A0]/10 dark:bg-[#FFC928]/15 dark:bg-[#6250A0]/10 dark:bg-[#FFC928]/15 text-[#5B21B6] dark:text-[#6250A0] dark:text-[#FFC928] border border-[#6250A0] dark:border-[#FFC928]/30 dark:border-[#6250A0] dark:border-[#FFC928]/50">
                     {project.category}
                   </span>
                   <span className="text-[11px] font-mono text-vjs-muted">
@@ -371,10 +401,10 @@ export const Home: React.FC = () => {
 
                 <div>
                   <div className="text-[11px] font-mono text-vjs-muted mb-1">
-                    Role: <span className="text-[#00E5FF] font-medium">{project.role}</span>
+                    Role: <span className="text-[#6250A0] dark:text-[#FFC928] font-medium">{project.role}</span>
                   </div>
                   <h3 className="text-lg font-bold text-vjs-primary">
-                    <Link to={`/work/${project.slug}`} className="hover:text-[#00E5FF] transition-colors">
+                    <Link to={`/work/${project.slug}`} className="hover:text-[#6250A0] dark:text-[#FFC928] transition-colors">
                       {project.title}
                     </Link>
                   </h3>
@@ -404,7 +434,7 @@ export const Home: React.FC = () => {
               <div className="mt-6 pt-4 border-t border-vjs-subtle flex flex-wrap items-center justify-between gap-3">
                 <Link
                   to={`/work/${project.slug}`}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#00E5FF] hover:underline"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#6250A0] dark:text-[#FFC928] hover:underline"
                 >
                   <span>Case Study</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -415,7 +445,7 @@ export const Home: React.FC = () => {
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs text-vjs-secondary hover:text-[#00E5FF] font-mono transition-colors"
+                    className="inline-flex items-center gap-1.5 text-xs text-vjs-secondary hover:text-[#6250A0] dark:text-[#FFC928] font-mono transition-colors"
                     title="View GitHub Repository"
                   >
                     <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
@@ -432,7 +462,7 @@ export const Home: React.FC = () => {
                         href={preview}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#00E5FF] hover:underline"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#6250A0] dark:text-[#FFC928] hover:underline"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
                         <span>Live Preview</span>
@@ -458,7 +488,7 @@ export const Home: React.FC = () => {
       {/* 4. HOW WE WORK (DELIVERY PROCESS) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl space-y-3 pb-12 border-b border-vjs-subtle">
-          <div className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-[#00E5FF]">
+          <div className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-[#6250A0] dark:text-[#FFC928]">
             <span>{t.process.badge}</span>
           </div>
           <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-vjs-primary">
@@ -475,7 +505,7 @@ export const Home: React.FC = () => {
               key={idx}
               className="p-6 rounded-2xl border border-vjs-subtle bg-vjs-surface space-y-3 relative overflow-hidden"
             >
-              <div className="text-2xl font-mono font-bold text-[#6D28D9] dark:text-[#00E5FF]/60">
+              <div className="text-2xl font-mono font-bold text-[#6250A0] dark:text-[#FFC928]/60">
                 {step.num}
               </div>
               <h3 className="text-base font-bold text-vjs-primary">
@@ -492,7 +522,7 @@ export const Home: React.FC = () => {
       {/* 5. WHY WORK WITH VJS TECH? */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl space-y-3 pb-12 border-b border-vjs-subtle">
-          <div className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-[#00E5FF]">
+          <div className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-[#6250A0] dark:text-[#FFC928]">
             <span>Engineering Principles</span>
           </div>
           <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-vjs-primary">
@@ -509,7 +539,7 @@ export const Home: React.FC = () => {
               key={idx}
               className="p-6 rounded-2xl border border-vjs-subtle bg-vjs-surface space-y-2.5"
             >
-              <div className="w-8 h-8 rounded-lg bg-[#6D28D9]/10 dark:bg-[#3B0A6B]/20 border border-[#6D28D9]/30 dark:border-[#3B0A6B]/40 flex items-center justify-center text-[#008899] dark:text-[#00E5FF]">
+              <div className="w-8 h-8 rounded-lg bg-[#6250A0]/10 dark:bg-[#FFC928]/15 dark:bg-[#6250A0]/10 dark:bg-[#FFC928]/15 border border-[#6250A0] dark:border-[#FFC928]/30 dark:border-[#6250A0] dark:border-[#FFC928]/40 flex items-center justify-center text-[#6250A0] dark:text-[#FFC928]">
                 <ShieldCheck className="w-4 h-4" />
               </div>
               <h3 className="text-base font-bold text-vjs-primary">
@@ -527,7 +557,7 @@ export const Home: React.FC = () => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="relative rounded-3xl border border-vjs-subtle bg-gradient-to-br from-vjs-surface via-vjs-surface-elevated to-[#6D28D9]/10 dark:to-[#3B0A6B]/20 p-8 sm:p-14 overflow-hidden">
           <div className="relative z-10 max-w-2xl space-y-5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md border border-vjs-subtle bg-vjs-surface text-xs font-mono text-[#00E5FF]">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md border border-vjs-subtle bg-vjs-surface text-xs font-mono text-[#6250A0] dark:text-[#FFC928]">
               <span>Next Steps</span>
             </div>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-vjs-primary">
@@ -539,14 +569,14 @@ export const Home: React.FC = () => {
             <div className="pt-2 flex flex-wrap gap-4">
               <Link
                 to="/contact"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#00E5FF] hover:bg-[#33EBFF] text-[#050505] font-bold text-sm tracking-wide shadow-lg transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#6250A0] hover:bg-[#52428B] text-white dark:bg-[#FFC928] dark:hover:bg-[#FFD557] dark:text-[#1C1D20] font-bold text-sm tracking-wide shadow-lg transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6250A0] dark:ring-[#FFC928]"
               >
                 <span>Start a Project</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 to="/team"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border border-vjs-strong bg-vjs-surface hover:bg-vjs-surface-hover text-vjs-primary font-semibold text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border border-vjs-strong bg-vjs-surface hover:bg-vjs-surface-hover text-vjs-primary font-semibold text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6250A0] dark:ring-[#FFC928]"
               >
                 <span>Meet the Team</span>
               </Link>
@@ -559,7 +589,7 @@ export const Home: React.FC = () => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8 space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-vjs-subtle">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-[#008899] dark:text-[#00E5FF]">
+            <div className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-[#6250A0] dark:text-[#FFC928]">
               <Star className="w-3.5 h-3.5 fill-current" />
               <span>Verified Client Feedback</span>
             </div>
@@ -572,7 +602,7 @@ export const Home: React.FC = () => {
           </div>
           <Link
             to="/login"
-            className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#008899] dark:text-[#00E5FF] hover:underline shrink-0"
+            className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#6250A0] dark:text-[#FFC928] hover:underline shrink-0"
           >
             <span>Client Portal Review</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -598,9 +628,9 @@ export const Home: React.FC = () => {
               {[...reviews, ...reviews, ...(reviews.length < 3 ? [...reviews, ...reviews] : [])].map((rev, idx) => (
                 <article
                   key={`${rev.id}-${idx}`}
-                  className="w-[320px] sm:w-[380px] shrink-0 p-6 rounded-2xl border border-vjs-subtle bg-vjs-surface hover:border-[#00E5FF]/50 transition-all duration-300 shadow-lg relative overflow-hidden group flex flex-col justify-between space-y-4"
+                  className="w-[320px] sm:w-[380px] shrink-0 p-6 rounded-2xl border border-vjs-subtle bg-vjs-surface hover:border-[#6250A0] dark:border-[#FFC928]/50 transition-all duration-300 shadow-lg relative overflow-hidden group flex flex-col justify-between space-y-4"
                 >
-                  <div className="pointer-events-none absolute -top-12 -right-12 w-32 h-32 rounded-full bg-[#00E5FF]/5 dark:bg-[#00E5FF]/10 blur-2xl group-hover:bg-[#00E5FF]/20 transition-colors" />
+                  <div className="pointer-events-none absolute -top-12 -right-12 w-32 h-32 rounded-full bg-[#6250A0] dark:bg-[#FFC928]/5 dark:bg-[#6250A0]/10 dark:bg-[#FFC928]/15 blur-2xl group-hover:bg-[#6250A0] dark:bg-[#FFC928]/20 transition-colors" />
 
                   <div className="space-y-3 relative z-10">
                     <div className="flex items-center justify-between gap-2">
@@ -614,7 +644,7 @@ export const Home: React.FC = () => {
                           />
                         ))}
                       </div>
-                      <Quote className="w-4 h-4 text-[#6D28D9] dark:text-[#00E5FF]/60" />
+                      <Quote className="w-4 h-4 text-[#6250A0] dark:text-[#FFC928]/60" />
                     </div>
 
                     <p className="text-xs sm:text-sm text-vjs-secondary leading-relaxed line-clamp-4">
@@ -632,7 +662,7 @@ export const Home: React.FC = () => {
                         {rev.project_name ? ` • ${rev.project_name}` : ''}
                       </div>
                     </div>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#008899]/10 dark:bg-[#00E5FF]/10 text-[#008899] dark:text-[#00E5FF] border border-[#008899]/30 dark:border-[#00E5FF]/30 shrink-0">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#008899]/10 dark:bg-[#6250A0]/10 dark:bg-[#FFC928]/15 text-[#6250A0] dark:text-[#FFC928] border border-[#6250A0] dark:border-[#FFC928]/30 dark:border-[#6250A0] dark:border-[#FFC928]/30 shrink-0">
                       Verified
                     </span>
                   </div>

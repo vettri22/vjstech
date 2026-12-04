@@ -27,7 +27,7 @@ export const Cookies: React.FC = () => {
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10">
       {/* Header */}
       <div className="space-y-3 border-b border-vjs-subtle pb-6">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md border border-vjs-subtle bg-vjs-surface text-xs font-mono text-[#00E5FF]">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md border border-vjs-subtle bg-vjs-surface text-xs font-mono text-[#6250A0] dark:text-[#FFC928]">
           <Cookie className="w-3.5 h-3.5" />
           <span>Storage & Cookies Disclosure</span>
         </div>
@@ -48,7 +48,7 @@ export const Cookies: React.FC = () => {
             Many websites display intrusive cookie consent banners because they deploy optional third-party marketing pixels, advertising networks, or behavioral trackers.
           </p>
           <div className="p-4 rounded-xl border border-vjs-subtle bg-vjs-surface flex items-start gap-2.5">
-            <ShieldCheck className="w-4 h-4 text-[#00E5FF] shrink-0 mt-0.5" />
+            <ShieldCheck className="w-4 h-4 text-[#6250A0] dark:text-[#FFC928] shrink-0 mt-0.5" />
             <p className="text-xs">
               <strong>VJS TECH does not deploy any optional analytics or advertising trackers.</strong> Under privacy standards and India's DPDP framework, purely functional, essential preferences (like theme and language) do not require artificial consent banners.
             </p>
@@ -72,7 +72,7 @@ export const Cookies: React.FC = () => {
               <tbody className="divide-y divide-vjs-subtle text-vjs-secondary font-mono">
                 {actualStorageUsed.map((item, idx) => (
                   <tr key={idx} className="hover:bg-vjs-surface-hover">
-                    <td className="p-3 font-bold text-[#00E5FF]">{item.key}</td>
+                    <td className="p-3 font-bold text-[#6250A0] dark:text-[#FFC928]">{item.key}</td>
                     <td className="p-3">{item.type}</td>
                     <td className="p-3 font-sans text-xs text-vjs-secondary">{item.purpose}</td>
                     <td className="p-3 text-vjs-muted">{item.duration}</td>

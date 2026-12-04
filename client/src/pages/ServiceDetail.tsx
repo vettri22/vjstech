@@ -19,7 +19,7 @@ export const ServiceDetail: React.FC = () => {
         </p>
         <Link
           to="/services"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#00E5FF] text-[#050505] font-semibold text-xs"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#6250A0] text-white dark:bg-[#FFC928] dark:text-[#1C1D20] font-semibold text-xs"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to All Services</span>
@@ -50,7 +50,7 @@ export const ServiceDetail: React.FC = () => {
 
       {/* Header */}
       <div className="max-w-3xl space-y-4">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md border border-vjs-subtle bg-vjs-surface text-xs font-mono text-[#00E5FF]">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md border border-vjs-subtle bg-vjs-surface text-xs font-mono text-[#6250A0] dark:text-[#FFC928]">
           <span>Service Specification</span>
         </div>
         <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-vjs-primary">
@@ -69,13 +69,13 @@ export const ServiceDetail: React.FC = () => {
         {/* Suitable For */}
         <div className="p-6 sm:p-8 rounded-2xl border border-vjs-subtle bg-vjs-surface space-y-4">
           <h2 className="text-lg font-bold text-vjs-primary flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#00E5FF]" />
+            <span className="w-2 h-2 rounded-full bg-[#6250A0] dark:bg-[#FFC928]" />
             <span>Who This Service is Suitable For</span>
           </h2>
           <ul className="space-y-3">
             {service.targetAudience.map((audience, idx) => (
               <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-vjs-secondary">
-                <CheckCircle2 className="w-4 h-4 text-[#00E5FF] shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-4 h-4 text-[#6250A0] dark:text-[#FFC928] shrink-0 mt-0.5" />
                 <span>{audience}</span>
               </li>
             ))}
@@ -102,7 +102,7 @@ export const ServiceDetail: React.FC = () => {
       {/* Engineering Process Steps */}
       <div className="space-y-6">
         <div className="space-y-2">
-          <div className="text-xs font-mono uppercase tracking-wider text-[#00E5FF]">
+          <div className="text-xs font-mono uppercase tracking-wider text-[#6250A0] dark:text-[#FFC928]">
             Milestone Progression
           </div>
           <h2 className="text-2xl font-bold text-vjs-primary">
@@ -116,7 +116,7 @@ export const ServiceDetail: React.FC = () => {
               key={idx}
               className="p-5 rounded-xl border border-vjs-subtle bg-vjs-surface space-y-2"
             >
-              <div className="text-xl font-mono font-bold text-[#6D28D9] dark:text-[#00E5FF]">
+              <div className="text-xl font-mono font-bold text-[#6250A0] dark:text-[#FFC928]">
                 0{idx + 1}
               </div>
               <h3 className="text-sm font-bold text-vjs-primary">{step.title}</h3>
@@ -156,7 +156,7 @@ export const ServiceDetail: React.FC = () => {
                 className="p-6 rounded-2xl border border-vjs-subtle bg-vjs-surface flex flex-col justify-between"
               >
                 <div className="space-y-2">
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#6D28D9]/10 dark:bg-[#3B0A6B]/20 text-[#5B21B6] dark:text-purple-300 border border-[#6D28D9]/30 dark:border-[#3B0A6B]/50">
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#6250A0]/10 dark:bg-[#FFC928]/15 dark:bg-[#6250A0]/10 dark:bg-[#FFC928]/15 text-[#5B21B6] dark:text-[#6250A0] dark:text-[#FFC928] border border-[#6250A0] dark:border-[#FFC928]/30 dark:border-[#6250A0] dark:border-[#FFC928]/50">
                     {proj.category}
                   </span>
                   <h3 className="text-lg font-bold text-vjs-primary">{proj.title}</h3>
@@ -165,7 +165,7 @@ export const ServiceDetail: React.FC = () => {
                 <div className="mt-4 pt-3 border-t border-vjs-subtle">
                   <Link
                     to={`/work/${proj.slug}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#00E5FF] hover:underline"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#6250A0] dark:text-[#FFC928] hover:underline"
                   >
                     <span>Read Technical Review</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -180,7 +180,7 @@ export const ServiceDetail: React.FC = () => {
       {/* Frequently Asked Questions */}
       <div className="space-y-6">
         <div className="space-y-2">
-          <div className="text-xs font-mono uppercase tracking-wider text-[#00E5FF]">
+          <div className="text-xs font-mono uppercase tracking-wider text-[#6250A0] dark:text-[#FFC928]">
             Direct Clarifications
           </div>
           <h2 className="text-2xl font-bold text-vjs-primary">
@@ -199,11 +199,11 @@ export const ServiceDetail: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setOpenFaq(isOpen ? null : idx)}
-                  className="w-full p-4 text-left flex items-center justify-between gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]"
+                  className="w-full p-4 text-left flex items-center justify-between gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6250A0] dark:ring-[#FFC928]"
                 >
                   <span className="text-sm font-semibold text-vjs-primary">{faq.q}</span>
                   {isOpen ? (
-                    <ChevronUp className="w-4 h-4 text-[#00E5FF] shrink-0" />
+                    <ChevronUp className="w-4 h-4 text-[#6250A0] dark:text-[#FFC928] shrink-0" />
                   ) : (
                     <ChevronDown className="w-4 h-4 text-vjs-muted shrink-0" />
                   )}
@@ -231,7 +231,7 @@ export const ServiceDetail: React.FC = () => {
         </div>
         <Link
           to={`/contact?service=${encodeURIComponent(service.title)}`}
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#00E5FF] text-[#050505] font-bold text-xs tracking-wide shadow transition-colors hover:bg-[#33EBFF]"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#6250A0] text-white dark:bg-[#FFC928] dark:text-[#1C1D20] font-bold text-xs tracking-wide shadow transition-colors hover:bg-[#52428B] dark:hover:bg-[#FFD557]"
         >
           <span>Request a Quote for this Service</span>
           <ArrowRight className="w-4 h-4" />

@@ -6,7 +6,7 @@ export const Privacy: React.FC = () => {
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10">
       {/* Header */}
       <div className="space-y-3 border-b border-vjs-subtle pb-6">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md border border-vjs-subtle bg-vjs-surface text-xs font-mono text-[#00E5FF]">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md border border-vjs-subtle bg-vjs-surface text-xs font-mono text-[#6250A0] dark:text-[#FFC928]">
           <ShieldCheck className="w-3.5 h-3.5" />
           <span>DPDP Act 2023 Aligned Notice</span>
         </div>
@@ -40,19 +40,19 @@ export const Privacy: React.FC = () => {
           <div className="p-4 rounded-xl border border-vjs-subtle bg-vjs-surface space-y-2">
             <ul className="space-y-2">
               <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#00E5FF] shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-4 h-4 text-[#6250A0] dark:text-[#FFC928] shrink-0 mt-0.5" />
                 <span>
                   <strong>Project Enquiries:</strong> Full name, business email address, optional contact/WhatsApp number, organization name, project title, and requirement descriptions.
                 </span>
               </li>
               <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#00E5FF] shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-4 h-4 text-[#6250A0] dark:text-[#FFC928] shrink-0 mt-0.5" />
                 <span>
                   <strong>Client Portal Accounts:</strong> Full name, email address, cryptographically hashed passwords (via bcrypt), assigned project identifiers, and milestone notes.
                 </span>
               </li>
               <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#00E5FF] shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-4 h-4 text-[#6250A0] dark:text-[#FFC928] shrink-0 mt-0.5" />
                 <span>
                   <strong>System Security Logs:</strong> Timestamped security events (authentication success/failure, IP address, audit logs) retained strictly to prevent brute-force attacks and abuse.
                 </span>

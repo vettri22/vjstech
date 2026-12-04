@@ -34,7 +34,7 @@ export const About: React.FC = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-16">
       {/* Header */}
       <div className="max-w-3xl space-y-4">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md border border-vjs-subtle bg-vjs-surface text-xs font-mono text-[#00E5FF]">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md border border-vjs-subtle bg-vjs-surface text-xs font-mono text-[#6250A0] dark:text-[#FFC928]">
           <Compass className="w-3.5 h-3.5" />
           <span>About VJS TECH</span>
         </div>
@@ -58,7 +58,7 @@ export const About: React.FC = () => {
           <div className="pt-2">
             <Link
               to="/team"
-              className="inline-flex items-center gap-2 text-xs font-bold text-[#00E5FF] hover:underline"
+              className="inline-flex items-center gap-2 text-xs font-bold text-[#6250A0] dark:text-[#FFC928] hover:underline"
             >
               <span>Meet the 5 Core Engineers Behind VJS TECH</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -68,25 +68,25 @@ export const About: React.FC = () => {
 
         {/* Fact Card */}
         <div className="p-6 sm:p-8 rounded-2xl border border-vjs-subtle bg-vjs-surface space-y-4">
-          <div className="text-xs font-mono uppercase tracking-wider text-[#00E5FF]">
+          <div className="text-xs font-mono uppercase tracking-wider text-[#6250A0] dark:text-[#FFC928]">
             Identity & Standards
           </div>
           <h2 className="text-xl font-bold text-vjs-primary">How We Operate</h2>
           <div className="space-y-2.5 text-xs text-vjs-secondary">
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#00E5FF] shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-[#6250A0] dark:text-[#FFC928] shrink-0" />
               <span>Independent technical initiative based in India</span>
             </div>
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#00E5FF] shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-[#6250A0] dark:text-[#FFC928] shrink-0" />
               <span>Full source-code and IP handover on milestone settlement</span>
             </div>
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#00E5FF] shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-[#6250A0] dark:text-[#FFC928] shrink-0" />
               <span>Transparent milestone progress through client portal</span>
             </div>
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#00E5FF] shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-[#6250A0] dark:text-[#FFC928] shrink-0" />
               <span>Strict compliance with Indian data privacy (DPDP Act 2023)</span>
             </div>
           </div>
@@ -96,7 +96,7 @@ export const About: React.FC = () => {
       {/* Core Engineering Principles */}
       <div className="space-y-8">
         <div className="space-y-2">
-          <div className="text-xs font-mono uppercase tracking-wider text-[#00E5FF]">
+          <div className="text-xs font-mono uppercase tracking-wider text-[#6250A0] dark:text-[#FFC928]">
             Foundations
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold text-vjs-primary">
@@ -110,7 +110,7 @@ export const About: React.FC = () => {
               key={idx}
               className="p-6 rounded-2xl border border-vjs-subtle bg-vjs-surface space-y-2.5"
             >
-              <div className="w-7 h-7 rounded-lg bg-[#6D28D9]/10 dark:bg-[#3B0A6B]/20 border border-[#6D28D9]/30 dark:border-[#3B0A6B]/40 flex items-center justify-center text-[#008899] dark:text-[#00E5FF] text-xs font-mono font-bold">
+              <div className="w-7 h-7 rounded-lg bg-[#6250A0]/10 dark:bg-[#FFC928]/15 dark:bg-[#6250A0]/10 dark:bg-[#FFC928]/15 border border-[#6250A0] dark:border-[#FFC928]/30 dark:border-[#6250A0] dark:border-[#FFC928]/40 flex items-center justify-center text-[#6250A0] dark:text-[#FFC928] text-xs font-mono font-bold">
                 0{idx + 1}
               </div>
               <h3 className="text-base font-bold text-vjs-primary">{p.title}</h3>
@@ -133,7 +133,7 @@ export const About: React.FC = () => {
         <div className="flex flex-wrap gap-3">
           <Link
             to="/team"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#00E5FF] text-[#050505] font-bold text-xs shadow hover:bg-[#33EBFF] transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#6250A0] text-white dark:bg-[#FFC928] dark:text-[#1C1D20] font-bold text-xs shadow hover:bg-[#52428B] dark:hover:bg-[#FFD557] transition-colors"
           >
             <span>View Team</span>
             <ArrowRight className="w-3.5 h-3.5" />

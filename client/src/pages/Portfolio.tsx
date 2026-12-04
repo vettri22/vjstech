@@ -101,7 +101,7 @@ export const Portfolio: React.FC = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12">
       {/* Page Header */}
       <div className="max-w-3xl space-y-4">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md border border-vjs-subtle bg-vjs-surface text-xs font-mono text-[#00E5FF]">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md border border-vjs-subtle bg-vjs-surface text-xs font-mono text-[#6250A0] dark:text-[#FFC928]">
           <Code className="w-3.5 h-3.5" />
           <span>Case Studies & Systems</span>
         </div>
@@ -115,7 +115,7 @@ export const Portfolio: React.FC = () => {
 
       {/* Authenticity Notice */}
       <div className="p-4 rounded-xl border border-vjs-subtle bg-vjs-surface text-xs text-vjs-muted flex items-center gap-2 max-w-3xl">
-        <ShieldCheck className="w-4 h-4 text-[#00E5FF] shrink-0" />
+        <ShieldCheck className="w-4 h-4 text-[#6250A0] dark:text-[#FFC928] shrink-0" />
         <span>
           Every project featured here represents genuine architectural design and implementation. We never display fake corporate logos or fabricated testimonial metrics.
         </span>
@@ -128,9 +128,9 @@ export const Portfolio: React.FC = () => {
             key={cat}
             type="button"
             onClick={() => setSelectedCategory(cat)}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF] ${
+            className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6250A0] dark:ring-[#FFC928] ${
               selectedCategory === cat
-                ? 'bg-[#00E5FF] text-[#050505] font-bold shadow-sm'
+                ? 'bg-[#6250A0] text-white dark:bg-[#FFC928] dark:text-[#1C1D20] font-bold shadow-sm'
                 : 'border border-vjs-subtle bg-vjs-surface hover:bg-vjs-surface-hover text-vjs-secondary hover:text-vjs-primary'
             }`}
           >
@@ -147,7 +147,7 @@ export const Portfolio: React.FC = () => {
           </p>
           <button
             onClick={() => setSelectedCategory('All')}
-            className="text-xs text-[#00E5FF] underline font-semibold"
+            className="text-xs text-[#6250A0] dark:text-[#FFC928] underline font-semibold"
           >
             Reset filter to All
           </button>
@@ -157,7 +157,7 @@ export const Portfolio: React.FC = () => {
           {filteredProjects.map(project => (
             <article
               key={project.id}
-              className="p-6 rounded-2xl border border-vjs-subtle bg-vjs-surface hover:border-[#00E5FF]/40 transition-all flex flex-col justify-between"
+              className="p-6 rounded-2xl border border-vjs-subtle bg-vjs-surface hover:border-[#6250A0] dark:border-[#FFC928]/40 transition-all flex flex-col justify-between"
             >
               <div className="space-y-4">
                 {/* Project Screenshot & Gallery Preview (renders if images exist) */}
@@ -192,14 +192,14 @@ export const Portfolio: React.FC = () => {
                           loading="lazy"
                         />
                         {/* Hover Overlay */}
-                        <div className="absolute inset-0 bg-[#050505]/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 text-white font-mono text-xs">
-                          <Maximize2 className="w-4 h-4 text-[#00E5FF]" />
-                          <span className="font-semibold text-[#00E5FF]">Click to Expand</span>
+                        <div className="absolute inset-0 bg-[#1C1D20]/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 text-white font-mono text-xs">
+                          <Maximize2 className="w-4 h-4 text-[#6250A0] dark:text-[#FFC928]" />
+                          <span className="font-semibold text-[#6250A0] dark:text-[#FFC928]">Click to Expand</span>
                         </div>
                         {/* Multiple Images Indicator Badge */}
                         {projectImages.length > 1 && (
-                          <div className="absolute bottom-2 right-2 px-2.5 py-1 rounded-lg bg-[#050505]/85 backdrop-blur-sm border border-vjs-subtle text-[11px] font-mono text-vjs-primary flex items-center gap-1.5 shadow-md">
-                            <Images className="w-3.5 h-3.5 text-[#00E5FF]" />
+                          <div className="absolute bottom-2 right-2 px-2.5 py-1 rounded-lg bg-[#1C1D20]/85 backdrop-blur-sm border border-vjs-subtle text-[11px] font-mono text-vjs-primary flex items-center gap-1.5 shadow-md">
+                            <Images className="w-3.5 h-3.5 text-[#6250A0] dark:text-[#FFC928]" />
                             <span>{projectImages.length} Screenshots</span>
                           </div>
                         )}
@@ -213,7 +213,7 @@ export const Portfolio: React.FC = () => {
                               key={`${thumb}-${idx}`}
                               type="button"
                               onClick={() => openLightbox(projectImages, idx, project.title || project.name)}
-                              className="relative w-12 h-8 rounded-md overflow-hidden border border-vjs-subtle hover:border-[#00E5FF] transition-all shrink-0 group/t"
+                              className="relative w-12 h-8 rounded-md overflow-hidden border border-vjs-subtle hover:border-[#6250A0] dark:border-[#FFC928] transition-all shrink-0 group/t"
                               title={`View screenshot ${idx + 1} in full screen`}
                             >
                               <img src={thumb} alt="" className="w-full h-full object-cover" />
@@ -224,7 +224,7 @@ export const Portfolio: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => openLightbox(projectImages, 4, project.title || project.name)}
-                              className="w-12 h-8 rounded-md border border-vjs-subtle bg-vjs-surface-elevated hover:border-[#00E5FF] text-[10px] font-mono text-[#00E5FF] flex items-center justify-center shrink-0"
+                              className="w-12 h-8 rounded-md border border-vjs-subtle bg-vjs-surface-elevated hover:border-[#6250A0] dark:border-[#FFC928] text-[10px] font-mono text-[#6250A0] dark:text-[#FFC928] flex items-center justify-center shrink-0"
                             >
                               +{projectImages.length - 4}
                             </button>
@@ -236,7 +236,7 @@ export const Portfolio: React.FC = () => {
                 })()}
 
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-mono px-2.5 py-1 rounded-md bg-[#6D28D9]/10 dark:bg-[#3B0A6B]/20 text-[#5B21B6] dark:text-purple-300 border border-[#6D28D9]/30 dark:border-[#3B0A6B]/50">
+                  <span className="text-[11px] font-mono px-2.5 py-1 rounded-md bg-[#6250A0]/10 dark:bg-[#FFC928]/15 dark:bg-[#6250A0]/10 dark:bg-[#FFC928]/15 text-[#5B21B6] dark:text-[#6250A0] dark:text-[#FFC928] border border-[#6250A0] dark:border-[#FFC928]/30 dark:border-[#6250A0] dark:border-[#FFC928]/50">
                     {project.category}
                   </span>
                   <span className="text-[11px] font-mono text-vjs-muted">
@@ -246,10 +246,10 @@ export const Portfolio: React.FC = () => {
 
                 <div>
                   <div className="text-[11px] font-mono text-vjs-muted mb-1">
-                    Role: <span className="text-[#00E5FF] font-medium">{project.role}</span>
+                    Role: <span className="text-[#6250A0] dark:text-[#FFC928] font-medium">{project.role}</span>
                   </div>
                   <h2 className="text-xl font-bold text-vjs-primary">
-                    <Link to={`/work/${project.slug}`} className="hover:text-[#00E5FF] transition-colors">
+                    <Link to={`/work/${project.slug}`} className="hover:text-[#6250A0] dark:text-[#FFC928] transition-colors">
                       {project.title}
                     </Link>
                   </h2>
@@ -279,7 +279,7 @@ export const Portfolio: React.FC = () => {
               <div className="mt-6 pt-4 border-t border-vjs-subtle flex flex-wrap items-center justify-between gap-3">
                 <Link
                   to={`/work/${project.slug}`}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#00E5FF] hover:underline"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#6250A0] dark:text-[#FFC928] hover:underline"
                 >
                   <span>View Case Study</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -290,7 +290,7 @@ export const Portfolio: React.FC = () => {
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs text-vjs-secondary hover:text-[#00E5FF] font-mono transition-colors"
+                    className="inline-flex items-center gap-1 text-xs text-vjs-secondary hover:text-[#6250A0] dark:text-[#FFC928] font-mono transition-colors"
                     title="View GitHub Repository"
                   >
                     <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
@@ -307,7 +307,7 @@ export const Portfolio: React.FC = () => {
                         href={preview}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#00E5FF] hover:underline"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#6250A0] dark:text-[#FFC928] hover:underline"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
                         <span>Live Preview</span>
@@ -342,7 +342,7 @@ export const Portfolio: React.FC = () => {
         </div>
         <Link
           to="/contact"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#00E5FF] text-[#050505] font-bold text-xs tracking-wide shadow transition-colors hover:bg-[#33EBFF]"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#6250A0] text-white dark:bg-[#FFC928] dark:text-[#1C1D20] font-bold text-xs tracking-wide shadow transition-colors hover:bg-[#52428B] dark:hover:bg-[#FFD557]"
         >
           <span>Start a Project Discussion</span>
           <ArrowRight className="w-4 h-4" />

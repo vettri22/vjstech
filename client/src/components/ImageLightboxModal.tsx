@@ -74,7 +74,7 @@ export const ImageLightboxModal: React.FC<ImageLightboxModalProps> = ({
   return (
     <div
       ref={containerRef}
-      className="fixed inset-0 z-50 bg-[#050505]/95 backdrop-blur-md flex flex-col justify-between p-4 sm:p-6 select-none animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 bg-[#1C1D20]/95 backdrop-blur-md flex flex-col justify-between p-4 sm:p-6 select-none animate-in fade-in duration-200"
       onClick={e => {
         if (e.target === e.currentTarget) {
           onClose();
@@ -89,7 +89,7 @@ export const ImageLightboxModal: React.FC<ImageLightboxModalProps> = ({
               {projectTitle}
             </h3>
           )}
-          <span className="text-xs font-mono px-2.5 py-0.5 rounded-md bg-vjs-surface-elevated text-[#00E5FF] border border-[#00E5FF]/30 shrink-0">
+          <span className="text-xs font-mono px-2.5 py-0.5 rounded-md bg-vjs-surface-elevated text-[#6250A0] dark:text-[#FFC928] border border-[#6250A0] dark:border-[#FFC928]/30 shrink-0">
             {currentIndex + 1} / {images.length}
           </span>
         </div>
@@ -104,9 +104,9 @@ export const ImageLightboxModal: React.FC<ImageLightboxModalProps> = ({
             aria-label={isFullscreen ? 'Exit Fullscreen' : 'Enter Fullscreen'}
           >
             {isFullscreen ? (
-              <Minimize2 className="w-4 h-4 text-[#00E5FF]" />
+              <Minimize2 className="w-4 h-4 text-[#6250A0] dark:text-[#FFC928]" />
             ) : (
-              <Maximize2 className="w-4 h-4 text-[#00E5FF]" />
+              <Maximize2 className="w-4 h-4 text-[#6250A0] dark:text-[#FFC928]" />
             )}
           </button>
 
@@ -140,10 +140,10 @@ export const ImageLightboxModal: React.FC<ImageLightboxModalProps> = ({
               e.stopPropagation();
               handlePrev();
             }}
-            className="p-2.5 sm:p-3 rounded-xl border border-vjs-subtle bg-[#050505]/80 hover:bg-vjs-surface-elevated text-vjs-primary hover:border-[#00E5FF]/50 transition-all z-10 shrink-0 shadow-lg"
+            className="p-2.5 sm:p-3 rounded-xl border border-vjs-subtle bg-[#1C1D20]/80 hover:bg-vjs-surface-elevated text-vjs-primary hover:border-[#6250A0] dark:border-[#FFC928]/50 transition-all z-10 shrink-0 shadow-lg"
             aria-label="Previous screenshot"
           >
-            <ChevronLeft className="w-5 h-5 text-[#00E5FF]" />
+            <ChevronLeft className="w-5 h-5 text-[#6250A0] dark:text-[#FFC928]" />
           </button>
         )}
 
@@ -171,10 +171,10 @@ export const ImageLightboxModal: React.FC<ImageLightboxModalProps> = ({
               e.stopPropagation();
               handleNext();
             }}
-            className="p-2.5 sm:p-3 rounded-xl border border-vjs-subtle bg-[#050505]/80 hover:bg-vjs-surface-elevated text-vjs-primary hover:border-[#00E5FF]/50 transition-all z-10 shrink-0 shadow-lg"
+            className="p-2.5 sm:p-3 rounded-xl border border-vjs-subtle bg-[#1C1D20]/80 hover:bg-vjs-surface-elevated text-vjs-primary hover:border-[#6250A0] dark:border-[#FFC928]/50 transition-all z-10 shrink-0 shadow-lg"
             aria-label="Next screenshot"
           >
-            <ChevronRight className="w-5 h-5 text-[#00E5FF]" />
+            <ChevronRight className="w-5 h-5 text-[#6250A0] dark:text-[#FFC928]" />
           </button>
         )}
       </div>
@@ -189,7 +189,7 @@ export const ImageLightboxModal: React.FC<ImageLightboxModalProps> = ({
               onClick={() => setCurrentIndex(idx)}
               className={`relative w-16 h-10 sm:w-20 sm:h-12 rounded-lg overflow-hidden border transition-all shrink-0 ${
                 idx === currentIndex
-                  ? 'border-[#00E5FF] ring-2 ring-[#00E5FF]/50 scale-105'
+                  ? 'border-[#6250A0] dark:border-[#FFC928] ring-2 ring-[#6250A0] dark:ring-[#FFC928]/50 scale-105'
                   : 'border-vjs-subtle opacity-60 hover:opacity-100 hover:border-vjs-strong'
               }`}
             >

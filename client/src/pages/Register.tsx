@@ -6,7 +6,7 @@ export const Register: React.FC = () => {
   return (
     <div className="max-w-md mx-auto px-4 py-16 sm:py-24 space-y-8">
       <div className="text-center space-y-2">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md border border-vjs-subtle bg-vjs-surface text-xs font-mono text-[#00E5FF]">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md border border-vjs-subtle bg-vjs-surface text-xs font-mono text-[#6250A0] dark:text-[#FFC928]">
           <ShieldCheck className="w-3.5 h-3.5" />
           <span>Restricted Client Provisioning</span>
         </div>
@@ -19,7 +19,7 @@ export const Register: React.FC = () => {
       </div>
 
       <div className="p-6 sm:p-8 rounded-2xl border border-vjs-subtle bg-vjs-surface shadow-xl space-y-6 text-center">
-        <div className="w-12 h-12 rounded-2xl bg-[#00E5FF]/10 border border-[#00E5FF]/30 flex items-center justify-center text-[#00E5FF] mx-auto">
+        <div className="w-12 h-12 rounded-2xl bg-[#6250A0]/10 dark:bg-[#FFC928]/15 border border-[#6250A0] dark:border-[#FFC928]/30 flex items-center justify-center text-[#6250A0] dark:text-[#FFC928] mx-auto">
           <Lock className="w-6 h-6" />
         </div>
 
@@ -33,7 +33,7 @@ export const Register: React.FC = () => {
         <div className="pt-2 space-y-3">
           <Link
             to="/login"
-            className="w-full py-2.5 px-4 rounded-xl bg-[#00E5FF] text-[#050505] font-bold text-xs tracking-wide shadow flex items-center justify-center gap-2 hover:bg-[#33EBFF] transition-colors"
+            className="w-full py-2.5 px-4 rounded-xl bg-[#6250A0] text-white dark:bg-[#FFC928] dark:text-[#1C1D20] font-bold text-xs tracking-wide shadow flex items-center justify-center gap-2 hover:bg-[#52428B] dark:hover:bg-[#FFD557] transition-colors"
           >
             <span>Go to Client Login</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -43,7 +43,7 @@ export const Register: React.FC = () => {
             to="/contact"
             className="w-full py-2.5 px-4 rounded-xl border border-vjs-subtle bg-vjs-surface-elevated hover:bg-vjs-surface-hover text-xs font-medium text-vjs-primary flex items-center justify-center gap-2 transition-colors"
           >
-            <Mail className="w-3.5 h-3.5 text-[#00E5FF]" />
+            <Mail className="w-3.5 h-3.5 text-[#6250A0] dark:text-[#FFC928]" />
             <span>Request Account from Project Lead</span>
           </Link>
         </div>

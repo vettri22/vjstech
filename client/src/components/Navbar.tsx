@@ -72,9 +72,9 @@ export const Navbar: React.FC = () => {
                 key={link.to}
                 to={link.to}
                 className={({ isActive }) =>
-                  `px-3 py-1.5 text-sm font-medium rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF] ${
+                  `px-3 py-1.5 text-sm font-medium rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6250A0] dark:ring-[#FFC928] ${
                     isActive
-                      ? 'text-[#00E5FF] bg-vjs-surface font-semibold'
+                      ? 'text-[#6250A0] dark:text-[#FFC928] bg-vjs-surface font-semibold'
                       : 'text-vjs-secondary hover:text-vjs-primary hover:bg-vjs-surface-hover'
                   }`
                 }
@@ -93,19 +93,19 @@ export const Navbar: React.FC = () => {
             {isAuthenticated ? (
               <Link
                 to={user?.role === 'admin' ? '/admin' : '/portal'}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-vjs-subtle bg-vjs-surface hover:bg-vjs-surface-hover text-vjs-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-vjs-subtle bg-vjs-surface hover:bg-vjs-surface-hover text-vjs-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6250A0] dark:ring-[#FFC928]"
               >
                 {user?.role === 'admin' ? (
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#00E5FF]" />
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#6250A0] dark:text-[#FFC928]" />
                 ) : (
-                  <UserIcon className="w-3.5 h-3.5 text-[#00E5FF]" />
+                  <UserIcon className="w-3.5 h-3.5 text-[#6250A0] dark:text-[#FFC928]" />
                 )}
                 <span>{user?.role === 'admin' ? 'Admin' : t.nav.clientPortal}</span>
               </Link>
             ) : (
               <Link
                 to="/login"
-                className="px-3 py-1.5 text-xs font-medium rounded-lg text-vjs-secondary hover:text-vjs-primary hover:bg-vjs-surface-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]"
+                className="px-3 py-1.5 text-xs font-medium rounded-lg text-vjs-secondary hover:text-vjs-primary hover:bg-vjs-surface-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6250A0] dark:ring-[#FFC928]"
               >
                 {t.nav.clientLogin}
               </Link>
@@ -114,7 +114,7 @@ export const Navbar: React.FC = () => {
             {/* Primary Action Button */}
             <Link
               to="/contact"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-[#00E5FF] hover:bg-[#33EBFF] text-[#050505] shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF] focus-visible:ring-offset-2"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-[#6250A0] hover:bg-[#52428B] text-white dark:bg-[#FFC928] dark:hover:bg-[#FFD557] dark:text-[#1C1D20] shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6250A0] dark:ring-[#FFC928] focus-visible:ring-offset-2"
             >
               <span>{t.nav.getQuote}</span>
               <ArrowRight className="w-3 h-3" />
@@ -127,7 +127,7 @@ export const Navbar: React.FC = () => {
             <button
               type="button"
               onClick={() => setIsOpen(!isOpen)}
-              className="p-2 rounded-lg border border-vjs-subtle text-vjs-primary bg-vjs-surface hover:bg-vjs-surface-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]"
+              className="p-2 rounded-lg border border-vjs-subtle text-vjs-primary bg-vjs-surface hover:bg-vjs-surface-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6250A0] dark:ring-[#FFC928]"
               aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={isOpen}
             >
@@ -159,7 +159,7 @@ export const Navbar: React.FC = () => {
 
             {/* Main Navigation Section */}
             <div className="space-y-1">
-              <div className="text-[10px] font-mono uppercase tracking-wider text-[#00E5FF] px-3 pb-1">
+              <div className="text-[10px] font-mono uppercase tracking-wider text-[#6250A0] dark:text-[#FFC928] px-3 pb-1">
                 Pages & Solutions
               </div>
               <NavLink
@@ -167,11 +167,11 @@ export const Navbar: React.FC = () => {
                 onClick={() => setIsOpen(false)}
                 className={({ isActive }) =>
                   `flex items-center gap-3 px-3.5 py-2.5 text-sm font-medium rounded-xl transition-colors ${
-                    isActive ? 'text-[#00E5FF] bg-vjs-surface font-semibold' : 'text-vjs-primary hover:bg-vjs-surface-hover'
+                    isActive ? 'text-[#6250A0] dark:text-[#FFC928] bg-vjs-surface font-semibold' : 'text-vjs-primary hover:bg-vjs-surface-hover'
                   }`
                 }
               >
-                <HomeIcon className="w-4 h-4 text-[#00E5FF]" />
+                <HomeIcon className="w-4 h-4 text-[#6250A0] dark:text-[#FFC928]" />
                 <span>Home</span>
               </NavLink>
 
@@ -180,11 +180,11 @@ export const Navbar: React.FC = () => {
                 onClick={() => setIsOpen(false)}
                 className={({ isActive }) =>
                   `flex items-center gap-3 px-3.5 py-2.5 text-sm font-medium rounded-xl transition-colors ${
-                    isActive ? 'text-[#00E5FF] bg-vjs-surface font-semibold' : 'text-vjs-primary hover:bg-vjs-surface-hover'
+                    isActive ? 'text-[#6250A0] dark:text-[#FFC928] bg-vjs-surface font-semibold' : 'text-vjs-primary hover:bg-vjs-surface-hover'
                   }`
                 }
               >
-                <Layers className="w-4 h-4 text-[#00E5FF]" />
+                <Layers className="w-4 h-4 text-[#6250A0] dark:text-[#FFC928]" />
                 <span>Services ({t.nav.services})</span>
               </NavLink>
 
@@ -193,11 +193,11 @@ export const Navbar: React.FC = () => {
                 onClick={() => setIsOpen(false)}
                 className={({ isActive }) =>
                   `flex items-center gap-3 px-3.5 py-2.5 text-sm font-medium rounded-xl transition-colors ${
-                    isActive ? 'text-[#00E5FF] bg-vjs-surface font-semibold' : 'text-vjs-primary hover:bg-vjs-surface-hover'
+                    isActive ? 'text-[#6250A0] dark:text-[#FFC928] bg-vjs-surface font-semibold' : 'text-vjs-primary hover:bg-vjs-surface-hover'
                   }`
                 }
               >
-                <Briefcase className="w-4 h-4 text-[#00E5FF]" />
+                <Briefcase className="w-4 h-4 text-[#6250A0] dark:text-[#FFC928]" />
                 <span>Portfolio & Work ({t.nav.work})</span>
               </NavLink>
 
@@ -206,11 +206,11 @@ export const Navbar: React.FC = () => {
                 onClick={() => setIsOpen(false)}
                 className={({ isActive }) =>
                   `flex items-center gap-3 px-3.5 py-2.5 text-sm font-medium rounded-xl transition-colors ${
-                    isActive ? 'text-[#00E5FF] bg-vjs-surface font-semibold' : 'text-vjs-primary hover:bg-vjs-surface-hover'
+                    isActive ? 'text-[#6250A0] dark:text-[#FFC928] bg-vjs-surface font-semibold' : 'text-vjs-primary hover:bg-vjs-surface-hover'
                   }`
                 }
               >
-                <Users className="w-4 h-4 text-[#00E5FF]" />
+                <Users className="w-4 h-4 text-[#6250A0] dark:text-[#FFC928]" />
                 <span>Engineering Team ({t.nav.team})</span>
               </NavLink>
 
@@ -219,11 +219,11 @@ export const Navbar: React.FC = () => {
                 onClick={() => setIsOpen(false)}
                 className={({ isActive }) =>
                   `flex items-center gap-3 px-3.5 py-2.5 text-sm font-medium rounded-xl transition-colors ${
-                    isActive ? 'text-[#00E5FF] bg-vjs-surface font-semibold' : 'text-vjs-primary hover:bg-vjs-surface-hover'
+                    isActive ? 'text-[#6250A0] dark:text-[#FFC928] bg-vjs-surface font-semibold' : 'text-vjs-primary hover:bg-vjs-surface-hover'
                   }`
                 }
               >
-                <Workflow className="w-4 h-4 text-[#00E5FF]" />
+                <Workflow className="w-4 h-4 text-[#6250A0] dark:text-[#FFC928]" />
                 <span>Delivery Process ({t.nav.process})</span>
               </NavLink>
 
@@ -232,11 +232,11 @@ export const Navbar: React.FC = () => {
                 onClick={() => setIsOpen(false)}
                 className={({ isActive }) =>
                   `flex items-center gap-3 px-3.5 py-2.5 text-sm font-medium rounded-xl transition-colors ${
-                    isActive ? 'text-[#00E5FF] bg-vjs-surface font-semibold' : 'text-vjs-primary hover:bg-vjs-surface-hover'
+                    isActive ? 'text-[#6250A0] dark:text-[#FFC928] bg-vjs-surface font-semibold' : 'text-vjs-primary hover:bg-vjs-surface-hover'
                   }`
                 }
               >
-                <Info className="w-4 h-4 text-[#00E5FF]" />
+                <Info className="w-4 h-4 text-[#6250A0] dark:text-[#FFC928]" />
                 <span>About VJS TECH ({t.nav.about})</span>
               </NavLink>
 
@@ -245,11 +245,11 @@ export const Navbar: React.FC = () => {
                 onClick={() => setIsOpen(false)}
                 className={({ isActive }) =>
                   `flex items-center gap-3 px-3.5 py-2.5 text-sm font-medium rounded-xl transition-colors ${
-                    isActive ? 'text-[#00E5FF] bg-vjs-surface font-semibold' : 'text-vjs-primary hover:bg-vjs-surface-hover'
+                    isActive ? 'text-[#6250A0] dark:text-[#FFC928] bg-vjs-surface font-semibold' : 'text-vjs-primary hover:bg-vjs-surface-hover'
                   }`
                 }
               >
-                <Mail className="w-4 h-4 text-[#00E5FF]" />
+                <Mail className="w-4 h-4 text-[#6250A0] dark:text-[#FFC928]" />
                 <span>Contact & Enquiries</span>
               </NavLink>
             </div>
@@ -264,7 +264,7 @@ export const Navbar: React.FC = () => {
                 onClick={() => setIsOpen(false)}
                 className={({ isActive }) =>
                   `flex items-center gap-3 px-3.5 py-2 text-xs font-medium rounded-lg transition-colors ${
-                    isActive ? 'text-[#00E5FF] bg-vjs-surface' : 'text-vjs-secondary hover:text-vjs-primary hover:bg-vjs-surface-hover'
+                    isActive ? 'text-[#6250A0] dark:text-[#FFC928] bg-vjs-surface' : 'text-vjs-secondary hover:text-vjs-primary hover:bg-vjs-surface-hover'
                   }`
                 }
               >
@@ -277,7 +277,7 @@ export const Navbar: React.FC = () => {
                 onClick={() => setIsOpen(false)}
                 className={({ isActive }) =>
                   `flex items-center gap-3 px-3.5 py-2 text-xs font-medium rounded-lg transition-colors ${
-                    isActive ? 'text-[#00E5FF] bg-vjs-surface' : 'text-vjs-secondary hover:text-vjs-primary hover:bg-vjs-surface-hover'
+                    isActive ? 'text-[#6250A0] dark:text-[#FFC928] bg-vjs-surface' : 'text-vjs-secondary hover:text-vjs-primary hover:bg-vjs-surface-hover'
                   }`
                 }
               >
@@ -290,7 +290,7 @@ export const Navbar: React.FC = () => {
                 onClick={() => setIsOpen(false)}
                 className={({ isActive }) =>
                   `flex items-center gap-3 px-3.5 py-2 text-xs font-medium rounded-lg transition-colors ${
-                    isActive ? 'text-[#00E5FF] bg-vjs-surface' : 'text-vjs-secondary hover:text-vjs-primary hover:bg-vjs-surface-hover'
+                    isActive ? 'text-[#6250A0] dark:text-[#FFC928] bg-vjs-surface' : 'text-vjs-secondary hover:text-vjs-primary hover:bg-vjs-surface-hover'
                   }`
                 }
               >
@@ -309,9 +309,9 @@ export const Navbar: React.FC = () => {
                 className="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl border border-vjs-strong bg-vjs-surface text-vjs-primary font-medium text-xs text-center"
               >
                 {user?.role === 'admin' ? (
-                  <ShieldCheck className="w-4 h-4 text-[#00E5FF]" />
+                  <ShieldCheck className="w-4 h-4 text-[#6250A0] dark:text-[#FFC928]" />
                 ) : (
-                  <UserIcon className="w-4 h-4 text-[#00E5FF]" />
+                  <UserIcon className="w-4 h-4 text-[#6250A0] dark:text-[#FFC928]" />
                 )}
                 <span>{user?.role === 'admin' ? 'Administration Portal' : 'Client Project Portal'}</span>
               </Link>
@@ -321,7 +321,7 @@ export const Navbar: React.FC = () => {
                 onClick={() => setIsOpen(false)}
                 className="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl border border-vjs-subtle bg-vjs-surface text-vjs-primary font-medium text-xs text-center"
               >
-                <Lock className="w-3.5 h-3.5 text-[#00E5FF]" />
+                <Lock className="w-3.5 h-3.5 text-[#6250A0] dark:text-[#FFC928]" />
                 <span>{t.nav.clientLogin}</span>
               </Link>
             )}
@@ -329,7 +329,7 @@ export const Navbar: React.FC = () => {
             <Link
               to="/contact"
               onClick={() => setIsOpen(false)}
-              className="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-[#00E5FF] text-[#050505] font-bold text-xs tracking-wide text-center shadow hover:bg-[#33EBFF] transition-colors"
+              className="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-[#6250A0] text-white dark:bg-[#FFC928] dark:text-[#1C1D20] font-bold text-xs tracking-wide text-center shadow hover:bg-[#52428B] dark:hover:bg-[#FFD557] transition-colors"
             >
               <span>{t.nav.getQuote}</span>
               <ArrowRight className="w-3.5 h-3.5" />

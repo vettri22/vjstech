@@ -19,7 +19,7 @@ export const TeamCard: React.FC<{ member: TeamMemberProps }> = ({ member }) => {
   const hasPhoto = member.photo_url && member.photo_url.trim().length > 0 && !imgError;
 
   return (
-    <div className="rounded-2xl border border-vjs-subtle bg-vjs-surface hover:border-[#00E5FF]/40 transition-all flex flex-col justify-between overflow-hidden shadow-lg">
+    <div className="rounded-2xl border border-vjs-subtle bg-vjs-surface hover:border-[#6250A0] dark:border-[#FFC928]/40 transition-all flex flex-col justify-between overflow-hidden shadow-lg">
       {/* 1. Large Portrait-Sized Executive Photo Container */}
       <div className="relative w-full aspect-[4/5] overflow-hidden bg-vjs-surface-elevated border-b border-vjs-subtle">
         {hasPhoto ? (
@@ -31,11 +31,11 @@ export const TeamCard: React.FC<{ member: TeamMemberProps }> = ({ member }) => {
             onError={() => setImgError(true)}
           />
         ) : (
-          <div className="w-full h-full bg-gradient-to-b from-[#260747] via-[#10071c] to-[#050505] flex flex-col items-center justify-center p-6 text-center relative select-none">
+          <div className="w-full h-full bg-gradient-to-b from-[#260747] via-[#10071c] to-[#1C1D20] flex flex-col items-center justify-center p-6 text-center relative select-none">
             {/* Ambient tech grid effect */}
             <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#00E5FF_1px,transparent_1px)] [background-size:16px_16px]" />
-            <div className="w-24 h-24 rounded-2xl bg-[#3B0A6B]/50 border border-[#00E5FF]/50 flex items-center justify-center shadow-xl mb-3">
-              <span className="text-3xl font-mono font-bold text-[#00E5FF] tracking-wider">
+            <div className="w-24 h-24 rounded-2xl bg-[#6250A0]/10 dark:bg-[#FFC928]/15 border border-[#6250A0] dark:border-[#FFC928]/50 flex items-center justify-center shadow-xl mb-3">
+              <span className="text-3xl font-mono font-bold text-[#6250A0] dark:text-[#FFC928] tracking-wider">
                 {member.avatar_initials}
               </span>
             </div>
@@ -47,8 +47,8 @@ export const TeamCard: React.FC<{ member: TeamMemberProps }> = ({ member }) => {
 
         {/* Floating Core Member badge */}
         <div className="absolute top-3 right-3">
-          <span className="inline-flex items-center gap-1 text-[10px] font-mono font-semibold px-2.5 py-1 rounded-md bg-[#050505]/80 backdrop-blur-md text-[#00E5FF] border border-[#00E5FF]/30 shadow">
-            <UserCheck className="w-3 h-3 text-[#00E5FF]" />
+          <span className="inline-flex items-center gap-1 text-[10px] font-mono font-semibold px-2.5 py-1 rounded-md bg-[#1C1D20]/80 backdrop-blur-md text-[#6250A0] dark:text-[#FFC928] border border-[#6250A0] dark:border-[#FFC928]/30 shadow">
+            <UserCheck className="w-3 h-3 text-[#6250A0] dark:text-[#FFC928]" />
             <span>Core Member</span>
           </span>
         </div>
@@ -62,7 +62,7 @@ export const TeamCard: React.FC<{ member: TeamMemberProps }> = ({ member }) => {
             <h3 className="text-xl font-bold text-vjs-primary tracking-tight">
               {member.name}
             </h3>
-            <div className="mt-1 text-xs font-semibold text-[#008899] dark:text-[#00E5FF] font-mono">
+            <div className="mt-1 text-xs font-semibold text-[#6250A0] dark:text-[#FFC928] font-mono">
               {member.role}
             </div>
           </div>

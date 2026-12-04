@@ -1023,7 +1023,7 @@ export const AdminPortal: React.FC = () => {
       {/* Top Header */}
       <div className="p-6 rounded-2xl border border-vjs-subtle bg-vjs-surface flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#6D28D9]/10 dark:bg-[#3B0A6B]/30 border border-[#6D28D9]/35 dark:border-[#3B0A6B] flex items-center justify-center text-[#008899] dark:text-[#00E5FF]">
+          <div className="w-10 h-10 rounded-xl bg-[#6250A0]/10 dark:bg-[#FFC928]/15 dark:bg-[#6250A0]/10 dark:bg-[#FFC928]/15 border border-[#6250A0] dark:border-[#FFC928]/35 dark:border-[#6250A0] dark:border-[#FFC928] flex items-center justify-center text-[#6250A0] dark:text-[#FFC928]">
             <ShieldCheck className="w-5 h-5" />
           </div>
           <div>
@@ -1031,7 +1031,7 @@ export const AdminPortal: React.FC = () => {
               <h1 className="text-base font-bold text-vjs-primary">
                 VJS TECH Staff Administration
               </h1>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#6D28D9]/10 dark:bg-[#3B0A6B]/30 text-[#5B21B6] dark:text-purple-300 border border-[#6D28D9]/35 dark:border-[#3B0A6B]">
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#6250A0]/10 dark:bg-[#FFC928]/15 dark:bg-[#6250A0]/10 dark:bg-[#FFC928]/15 text-[#5B21B6] dark:text-[#6250A0] dark:text-[#FFC928] border border-[#6250A0] dark:border-[#FFC928]/35 dark:border-[#6250A0] dark:border-[#FFC928]">
                 Admin Access
               </span>
             </div>
@@ -1078,7 +1078,7 @@ export const AdminPortal: React.FC = () => {
           onClick={() => setActiveTab('enquiries')}
           className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
             activeTab === 'enquiries'
-              ? 'bg-[#00E5FF] text-[#050505] shadow-sm'
+              ? 'bg-[#6250A0] text-white dark:bg-[#FFC928] dark:text-[#1C1D20] shadow-sm'
               : 'border border-vjs-subtle bg-vjs-surface text-vjs-secondary hover:text-vjs-primary'
           }`}
         >
@@ -1091,7 +1091,7 @@ export const AdminPortal: React.FC = () => {
           onClick={() => setActiveTab('projects')}
           className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
             activeTab === 'projects'
-              ? 'bg-[#00E5FF] text-[#050505] shadow-sm'
+              ? 'bg-[#6250A0] text-white dark:bg-[#FFC928] dark:text-[#1C1D20] shadow-sm'
               : 'border border-vjs-subtle bg-vjs-surface text-vjs-secondary hover:text-vjs-primary'
           }`}
         >
@@ -1104,7 +1104,7 @@ export const AdminPortal: React.FC = () => {
           onClick={() => setActiveTab('clients')}
           className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
             activeTab === 'clients'
-              ? 'bg-[#00E5FF] text-[#050505] shadow-sm'
+              ? 'bg-[#6250A0] text-white dark:bg-[#FFC928] dark:text-[#1C1D20] shadow-sm'
               : 'border border-vjs-subtle bg-vjs-surface text-vjs-secondary hover:text-vjs-primary'
           }`}
         >
@@ -1117,7 +1117,7 @@ export const AdminPortal: React.FC = () => {
           onClick={() => setActiveTab('unlocks')}
           className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
             activeTab === 'unlocks'
-              ? 'bg-[#00E5FF] text-[#050505] shadow-sm'
+              ? 'bg-[#6250A0] text-white dark:bg-[#FFC928] dark:text-[#1C1D20] shadow-sm'
               : 'border border-vjs-subtle bg-vjs-surface text-vjs-secondary hover:text-vjs-primary'
           }`}
         >
@@ -1130,7 +1130,7 @@ export const AdminPortal: React.FC = () => {
           onClick={() => setActiveTab('portfolio')}
           className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
             activeTab === 'portfolio'
-              ? 'bg-[#00E5FF] text-[#050505] shadow-sm'
+              ? 'bg-[#6250A0] text-white dark:bg-[#FFC928] dark:text-[#1C1D20] shadow-sm'
               : 'border border-vjs-subtle bg-vjs-surface text-vjs-secondary hover:text-vjs-primary'
           }`}
         >
@@ -1143,7 +1143,7 @@ export const AdminPortal: React.FC = () => {
           onClick={() => setActiveTab('team')}
           className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
             activeTab === 'team'
-              ? 'bg-[#00E5FF] text-[#050505] shadow-sm'
+              ? 'bg-[#6250A0] text-white dark:bg-[#FFC928] dark:text-[#1C1D20] shadow-sm'
               : 'border border-vjs-subtle bg-vjs-surface text-vjs-secondary hover:text-vjs-primary'
           }`}
         >
@@ -1156,7 +1156,7 @@ export const AdminPortal: React.FC = () => {
           onClick={() => setActiveTab('reviews')}
           className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
             activeTab === 'reviews'
-              ? 'bg-[#00E5FF] text-[#050505] shadow-sm'
+              ? 'bg-[#6250A0] text-white dark:bg-[#FFC928] dark:text-[#1C1D20] shadow-sm'
               : 'border border-vjs-subtle bg-vjs-surface text-vjs-secondary hover:text-vjs-primary'
           }`}
         >
@@ -1169,7 +1169,7 @@ export const AdminPortal: React.FC = () => {
           onClick={() => setActiveTab('audit')}
           className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
             activeTab === 'audit'
-              ? 'bg-[#00E5FF] text-[#050505] shadow-sm'
+              ? 'bg-[#6250A0] text-white dark:bg-[#FFC928] dark:text-[#1C1D20] shadow-sm'
               : 'border border-vjs-subtle bg-vjs-surface text-vjs-secondary hover:text-vjs-primary'
           }`}
         >
@@ -1216,7 +1216,7 @@ export const AdminPortal: React.FC = () => {
                   <div className="flex flex-wrap items-start justify-between gap-2 border-b border-vjs-subtle pb-3">
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-mono font-bold text-[#00E5FF]">
+                        <span className="text-xs font-mono font-bold text-[#6250A0] dark:text-[#FFC928]">
                           {enquiry.reference_code}
                         </span>
                         <span className="text-xs font-mono text-vjs-muted">
@@ -1295,7 +1295,7 @@ export const AdminPortal: React.FC = () => {
             <button
               type="button"
               onClick={() => setShowNewProjectModal(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#00E5FF] text-[#050505] text-xs font-bold hover:bg-[#33EBFF] transition-colors self-start sm:self-auto"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#6250A0] text-white dark:bg-[#FFC928] dark:text-[#1C1D20] text-xs font-bold hover:bg-[#52428B] dark:hover:bg-[#FFD557] transition-colors self-start sm:self-auto"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Create Project</span>
@@ -1312,14 +1312,14 @@ export const AdminPortal: React.FC = () => {
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-mono font-bold text-[#00E5FF]">
+                      <span className="text-xs font-mono font-bold text-[#6250A0] dark:text-[#FFC928]">
                         {proj.reference_code}
                       </span>
                       <div className="flex items-center gap-2">
                         <select
                           value={proj.status}
                           onChange={e => handleUpdateProjectStatus(proj.id, e.target.value)}
-                          className="text-xs font-mono px-2 py-1 rounded-lg border border-[#00E5FF]/40 bg-vjs-surface-elevated text-vjs-primary font-bold focus:outline-none focus:ring-2 focus:ring-[#00E5FF]"
+                          className="text-xs font-mono px-2 py-1 rounded-lg border border-[#6250A0] dark:border-[#FFC928]/40 bg-vjs-surface-elevated text-vjs-primary font-bold focus:outline-none focus:ring-2 focus:ring-[#6250A0] dark:ring-[#FFC928]"
                         >
                           <option value="Requirements Review">Requirements Review</option>
                           <option value="Architecture & Prototype">Architecture & Prototype</option>
@@ -1348,14 +1348,14 @@ export const AdminPortal: React.FC = () => {
                     <div className="p-3 rounded-xl bg-vjs-surface-elevated border border-vjs-subtle space-y-2">
                       <div className="flex items-center justify-between text-xs">
                         <span className="font-mono text-vjs-muted flex items-center gap-1.5 font-medium">
-                          <Calendar className="w-3.5 h-3.5 text-[#00E5FF]" />
+                          <Calendar className="w-3.5 h-3.5 text-[#6250A0] dark:text-[#FFC928]" />
                           <span>Delivery Deadline:</span>
                         </span>
                         <input
                           type="date"
                           value={proj.target_end_date ? proj.target_end_date.split('T')[0] : ''}
                           onChange={e => handleUpdateProjectDeadline(proj.id, e.target.value)}
-                          className="px-2 py-1 rounded text-xs font-mono bg-vjs-surface border border-vjs-subtle text-vjs-primary focus:outline-none focus:border-[#00E5FF]"
+                          className="px-2 py-1 rounded text-xs font-mono bg-vjs-surface border border-vjs-subtle text-vjs-primary focus:outline-none focus:border-[#6250A0] dark:border-[#FFC928]"
                         />
                       </div>
 
@@ -1388,7 +1388,7 @@ export const AdminPortal: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => handleOpenProjectHub(proj.id)}
-                      className="w-full py-2 px-3 rounded-xl border border-[#00E5FF]/40 bg-[#00E5FF]/10 hover:bg-[#00E5FF]/20 text-[#00E5FF] text-xs font-bold transition-colors flex items-center justify-center gap-1.5"
+                      className="w-full py-2 px-3 rounded-xl border border-[#6250A0] dark:border-[#FFC928]/40 bg-[#6250A0]/10 dark:bg-[#FFC928]/15 hover:bg-[#6250A0] dark:bg-[#FFC928]/20 text-[#6250A0] dark:text-[#FFC928] text-xs font-bold transition-colors flex items-center justify-center gap-1.5"
                     >
                       <MessageSquare className="w-3.5 h-3.5" />
                       <span>Project Collaboration Hub (Notes, Feedback & Architecture)</span>
@@ -1408,10 +1408,10 @@ export const AdminPortal: React.FC = () => {
                 <div className="flex items-start justify-between border-b border-vjs-subtle pb-4">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-mono font-bold text-[#00E5FF]">
+                      <span className="text-xs font-mono font-bold text-[#6250A0] dark:text-[#FFC928]">
                         {projectHubDetail.project.reference_code}
                       </span>
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded border border-[#00E5FF]/40 text-[#00E5FF]">
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded border border-[#6250A0] dark:border-[#FFC928]/40 text-[#6250A0] dark:text-[#FFC928]">
                         {projectHubDetail.project.status}
                       </span>
                     </div>
@@ -1439,7 +1439,7 @@ export const AdminPortal: React.FC = () => {
                     onClick={() => setHubTab('overview')}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                       hubTab === 'overview'
-                        ? 'bg-[#00E5FF] text-[#050505]'
+                        ? 'bg-[#6250A0] text-white dark:bg-[#FFC928] dark:text-[#1C1D20]'
                         : 'border border-vjs-subtle text-vjs-secondary'
                     }`}
                   >
@@ -1450,7 +1450,7 @@ export const AdminPortal: React.FC = () => {
                     onClick={() => setHubTab('messages')}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                       hubTab === 'messages'
-                        ? 'bg-[#00E5FF] text-[#050505]'
+                        ? 'bg-[#6250A0] text-white dark:bg-[#FFC928] dark:text-[#1C1D20]'
                         : 'border border-vjs-subtle text-vjs-secondary'
                     }`}
                   >
@@ -1461,7 +1461,7 @@ export const AdminPortal: React.FC = () => {
                     onClick={() => setHubTab('architectures')}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                       hubTab === 'architectures'
-                        ? 'bg-[#00E5FF] text-[#050505]'
+                        ? 'bg-[#6250A0] text-white dark:bg-[#FFC928] dark:text-[#1C1D20]'
                         : 'border border-vjs-subtle text-vjs-secondary'
                     }`}
                   >
@@ -1474,7 +1474,7 @@ export const AdminPortal: React.FC = () => {
                   <div className="space-y-4">
                     <div className="p-4 rounded-xl border border-vjs-subtle bg-vjs-surface-elevated space-y-3">
                       <h4 className="text-xs font-bold font-mono text-vjs-primary uppercase tracking-wider flex items-center gap-2">
-                        <Calendar className="w-4 h-4 text-[#00E5FF]" />
+                        <Calendar className="w-4 h-4 text-[#6250A0] dark:text-[#FFC928]" />
                         <span>Dedicated Client Delivery Calendar</span>
                       </h4>
                       <p className="text-xs text-vjs-secondary">
@@ -1537,12 +1537,12 @@ export const AdminPortal: React.FC = () => {
                               key={m.id}
                               className={`p-3.5 rounded-xl border text-xs space-y-1 ${
                                 isAdminSender
-                                  ? 'border-[#00E5FF]/30 bg-[#00E5FF]/5 ml-6'
+                                  ? 'border-[#6250A0] dark:border-[#FFC928]/30 bg-[#6250A0] dark:bg-[#FFC928]/5 ml-6'
                                   : 'border-purple-500/30 bg-purple-500/5 mr-6'
                               }`}
                             >
                               <div className="flex items-center justify-between text-[11px] font-mono">
-                                <span className={isAdminSender ? 'text-[#00E5FF] font-bold' : 'text-purple-300 font-bold'}>
+                                <span className={isAdminSender ? 'text-[#6250A0] dark:text-[#FFC928] font-bold' : 'text-[#6250A0] dark:text-[#FFC928] font-bold'}>
                                   {m.sender_name} ({isAdminSender ? 'VJS Staff' : 'Client'})
                                 </span>
                                 <span className="text-vjs-muted">
@@ -1589,11 +1589,11 @@ export const AdminPortal: React.FC = () => {
                         value={hubMessageContent}
                         onChange={e => setHubMessageContent(e.target.value)}
                         placeholder="Write a direct note, architecture comment, or update for this client..."
-                        className="w-full px-3 py-2 text-xs rounded-lg border border-vjs-subtle bg-vjs-surface text-vjs-primary focus:outline-none focus:border-[#00E5FF]"
+                        className="w-full px-3 py-2 text-xs rounded-lg border border-vjs-subtle bg-vjs-surface text-vjs-primary focus:outline-none focus:border-[#6250A0] dark:border-[#FFC928]"
                       />
                       <button
                         type="submit"
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#00E5FF] text-[#050505] font-bold text-xs hover:bg-[#33EBFF] transition-colors"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#6250A0] text-white dark:bg-[#FFC928] dark:text-[#1C1D20] font-bold text-xs hover:bg-[#52428B] dark:hover:bg-[#FFD557] transition-colors"
                       >
                         <Send className="w-3.5 h-3.5" />
                         <span>Send to Client</span>
@@ -1608,7 +1608,7 @@ export const AdminPortal: React.FC = () => {
                     {/* Proposal Form */}
                     <form onSubmit={handlePostArchitecture} className="p-4 rounded-xl border border-vjs-subtle bg-vjs-surface-elevated space-y-3">
                       <h4 className="text-xs font-bold font-mono text-vjs-primary uppercase tracking-wider flex items-center gap-2">
-                        <FileText className="w-4 h-4 text-[#00E5FF]" />
+                        <FileText className="w-4 h-4 text-[#6250A0] dark:text-[#FFC928]" />
                         <span>Post Idea or Architecture for Client Approval</span>
                       </h4>
                       <p className="text-xs text-vjs-secondary">
@@ -1664,7 +1664,7 @@ export const AdminPortal: React.FC = () => {
 
                       <button
                         type="submit"
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#00E5FF] text-[#050505] font-bold text-xs hover:bg-[#33EBFF] transition-colors"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#6250A0] text-white dark:bg-[#FFC928] dark:text-[#1C1D20] font-bold text-xs hover:bg-[#52428B] dark:hover:bg-[#FFD557] transition-colors"
                       >
                         <Send className="w-3.5 h-3.5" />
                         <span>Submit Architecture Proposal to Client</span>
@@ -1689,7 +1689,7 @@ export const AdminPortal: React.FC = () => {
                                   ? 'border-emerald-500/40 bg-emerald-500/5'
                                   : isDeclined
                                   ? 'border-red-500/40 bg-red-500/5'
-                                  : 'border-[#00E5FF]/40 bg-[#00E5FF]/5'
+                                  : 'border-[#6250A0] dark:border-[#FFC928]/40 bg-[#6250A0] dark:bg-[#FFC928]/5'
                               }`}
                             >
                               <div className="flex items-center justify-between">
@@ -1712,7 +1712,7 @@ export const AdminPortal: React.FC = () => {
                               </p>
 
                               {arch.tech_spec && (
-                                <div className="text-xs font-mono text-[#00E5FF]">
+                                <div className="text-xs font-mono text-[#6250A0] dark:text-[#FFC928]">
                                   Spec: {arch.tech_spec}
                                 </div>
                               )}
@@ -1723,7 +1723,7 @@ export const AdminPortal: React.FC = () => {
                                     href={arch.diagram_url}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="text-xs text-[#00E5FF] hover:underline inline-flex items-center gap-1 font-mono"
+                                    className="text-xs text-[#6250A0] dark:text-[#FFC928] hover:underline inline-flex items-center gap-1 font-mono"
                                   >
                                     <ExternalLink className="w-3 h-3" />
                                     <span>View Diagram / Reference</span>
@@ -1801,7 +1801,7 @@ export const AdminPortal: React.FC = () => {
                           setShowNewProjectModal(false);
                           setShowNewClientModal(true);
                         }}
-                        className="text-[11px] text-[#00E5FF] hover:underline"
+                        className="text-[11px] text-[#6250A0] dark:text-[#FFC928] hover:underline"
                       >
                         + Provision new client
                       </button>
@@ -1856,7 +1856,7 @@ export const AdminPortal: React.FC = () => {
                   <div className="pt-2">
                     <button
                       type="submit"
-                      className="w-full py-2.5 rounded-xl bg-[#00E5FF] text-[#050505] font-bold text-xs hover:bg-[#33EBFF] transition-colors"
+                      className="w-full py-2.5 rounded-xl bg-[#6250A0] text-white dark:bg-[#FFC928] dark:text-[#1C1D20] font-bold text-xs hover:bg-[#52428B] dark:hover:bg-[#FFD557] transition-colors"
                     >
                       Create Project Record
                     </button>
@@ -1879,7 +1879,7 @@ export const AdminPortal: React.FC = () => {
             <button
               type="button"
               onClick={() => setShowNewClientModal(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#00E5FF] text-[#050505] text-xs font-bold hover:bg-[#33EBFF] transition-colors self-start sm:self-auto"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#6250A0] text-white dark:bg-[#FFC928] dark:text-[#1C1D20] text-xs font-bold hover:bg-[#52428B] dark:hover:bg-[#FFD557] transition-colors self-start sm:self-auto"
             >
               <UserPlus className="w-3.5 h-3.5" />
               <span>Provision Client Account</span>
@@ -1903,7 +1903,7 @@ export const AdminPortal: React.FC = () => {
                           client.client_status === 'inactive'
                             ? 'bg-red-500/10 text-red-400 border-red-500/30'
                             : client.client_status === 'finished'
-                            ? 'bg-purple-500/10 text-purple-300 border-purple-500/30'
+                            ? 'bg-purple-500/10 text-[#6250A0] dark:text-[#FFC928] border-purple-500/30'
                             : 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
                         }`}
                       >
@@ -1925,7 +1925,7 @@ export const AdminPortal: React.FC = () => {
                   <div>
                     <h3 className="text-base font-bold text-vjs-primary">{client.full_name}</h3>
                     <div className="text-xs text-vjs-secondary flex items-center gap-1.5 mt-1 font-mono">
-                      <Mail className="w-3.5 h-3.5 text-[#00E5FF]" />
+                      <Mail className="w-3.5 h-3.5 text-[#6250A0] dark:text-[#FFC928]" />
                       <span>{client.email}</span>
                     </div>
                     {client.organization && (
@@ -1945,7 +1945,7 @@ export const AdminPortal: React.FC = () => {
 
                 <div className="pt-3 border-t border-vjs-subtle flex items-center justify-between text-[11px] font-mono text-vjs-muted">
                   <span>Registered: {new Date(client.created_at).toLocaleDateString()}</span>
-                  <span className="text-[#00E5FF]">Strict Isolation</span>
+                  <span className="text-[#6250A0] dark:text-[#FFC928]">Strict Isolation</span>
                 </div>
               </div>
             ))}
@@ -1957,7 +1957,7 @@ export const AdminPortal: React.FC = () => {
               <div className="w-full max-w-lg p-6 rounded-2xl border border-vjs-subtle bg-vjs-surface space-y-4 shadow-2xl">
                 <div className="flex items-center justify-between border-b border-vjs-subtle pb-3">
                   <div className="flex items-center gap-2">
-                    <UserPlus className="w-4 h-4 text-[#00E5FF]" />
+                    <UserPlus className="w-4 h-4 text-[#6250A0] dark:text-[#FFC928]" />
                     <h3 className="text-base font-bold text-vjs-primary">Provision New Client Account</h3>
                   </div>
                   <button
@@ -2063,7 +2063,7 @@ export const AdminPortal: React.FC = () => {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full py-2.5 rounded-xl bg-[#00E5FF] text-[#050505] font-bold text-xs hover:bg-[#33EBFF] transition-colors disabled:opacity-50"
+                      className="w-full py-2.5 rounded-xl bg-[#6250A0] text-white dark:bg-[#FFC928] dark:text-[#1C1D20] font-bold text-xs hover:bg-[#52428B] dark:hover:bg-[#FFD557] transition-colors disabled:opacity-50"
                     >
                       {isSubmitting ? 'Provisioning Account...' : 'Provision Client Credentials'}
                     </button>
@@ -2114,7 +2114,7 @@ export const AdminPortal: React.FC = () => {
                   >
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
-                        <Mail className="w-4 h-4 text-[#00E5FF]" />
+                        <Mail className="w-4 h-4 text-[#6250A0] dark:text-[#FFC928]" />
                         <span className="text-xs font-mono font-bold text-vjs-primary">{item.email}</span>
                         <span
                           className={`text-[10px] font-mono px-2 py-0.5 rounded border uppercase ${
@@ -2139,7 +2139,7 @@ export const AdminPortal: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => handleApproveUnlock(item.id, item.email)}
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#050505] font-bold text-xs transition-colors shadow"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#1C1D20] font-bold text-xs transition-colors shadow"
                         >
                           <Check className="w-3.5 h-3.5" />
                           <span>Approve Rate Limit (Allow Immediate Sign In)</span>
@@ -2170,7 +2170,7 @@ export const AdminPortal: React.FC = () => {
             <button
               type="button"
               onClick={() => setShowNewPortfolioModal(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#00E5FF] text-[#050505] text-xs font-bold hover:bg-[#33EBFF] transition-colors self-start sm:self-auto"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#6250A0] text-white dark:bg-[#FFC928] dark:text-[#1C1D20] text-xs font-bold hover:bg-[#52428B] dark:hover:bg-[#FFD557] transition-colors self-start sm:self-auto"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Add Showcase Case Study</span>
@@ -2186,7 +2186,7 @@ export const AdminPortal: React.FC = () => {
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-vjs-subtle pb-3">
                   <div className="flex items-center gap-2">
                     <span className="text-base font-bold text-vjs-primary">{item.title}</span>
-                    <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#6D28D9]/10 dark:bg-[#3B0A6B]/30 text-[#5B21B6] dark:text-purple-300 border border-[#6D28D9]/30 dark:border-[#3B0A6B]/50">
+                    <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#6250A0]/10 dark:bg-[#FFC928]/15 dark:bg-[#6250A0]/10 dark:bg-[#FFC928]/15 text-[#5B21B6] dark:text-[#6250A0] dark:text-[#FFC928] border border-[#6250A0] dark:border-[#FFC928]/30 dark:border-[#6250A0] dark:border-[#FFC928]/50">
                       {item.category}
                     </span>
                     <span className={`text-[10px] font-mono px-2 py-0.5 rounded ${item.is_published ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30' : 'bg-amber-500/10 text-amber-400 border border-amber-500/30'}`}>
@@ -2199,7 +2199,7 @@ export const AdminPortal: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => handleSavePortfolioChanges(item.id)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#00E5FF] text-[#050505] text-xs font-bold hover:bg-[#33EBFF] transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#6250A0] text-white dark:bg-[#FFC928] dark:text-[#1C1D20] text-xs font-bold hover:bg-[#52428B] dark:hover:bg-[#FFD557] transition-colors"
                       >
                         <Save className="w-3.5 h-3.5" />
                         <span>Save Changes</span>
@@ -2327,7 +2327,7 @@ export const AdminPortal: React.FC = () => {
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-medium text-[#00E5FF] mb-1">
+                        <label className="block text-xs font-medium text-[#6250A0] dark:text-[#FFC928] mb-1">
                           02 • Engineered Solution *
                         </label>
                         <textarea
@@ -2426,7 +2426,7 @@ export const AdminPortal: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => handleSavePortfolioChanges(item.id)}
-                        className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-[#00E5FF] text-[#050505] text-xs font-bold hover:bg-[#33EBFF] transition-colors shadow-sm"
+                        className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-[#6250A0] text-white dark:bg-[#FFC928] dark:text-[#1C1D20] text-xs font-bold hover:bg-[#52428B] dark:hover:bg-[#FFD557] transition-colors shadow-sm"
                       >
                         <Save className="w-3.5 h-3.5" />
                         <span>Save Case Study Changes</span>
@@ -2441,7 +2441,7 @@ export const AdminPortal: React.FC = () => {
                     <div className="p-4 rounded-xl bg-vjs-surface-elevated border border-vjs-subtle space-y-3">
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-vjs-subtle pb-2.5">
                         <div className="flex items-center gap-2">
-                          <Camera className="w-4 h-4 text-[#00E5FF]" />
+                          <Camera className="w-4 h-4 text-[#6250A0] dark:text-[#FFC928]" />
                           <span className="text-xs font-bold text-vjs-primary font-mono uppercase tracking-wider">
                             Project Screenshots Gallery ({(item.gallery_images || (item.cover_image ? [item.cover_image] : [])).length})
                           </span>
@@ -2469,7 +2469,7 @@ export const AdminPortal: React.FC = () => {
                             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
                               isUploadingPortfolioImage === item.id
                                 ? 'bg-vjs-surface text-vjs-muted cursor-wait'
-                                : 'bg-[#00E5FF] text-[#050505] hover:bg-[#33EBFF] shadow-sm'
+                                : 'bg-[#6250A0] text-white dark:bg-[#FFC928] dark:text-[#1C1D20] hover:bg-[#52428B] dark:hover:bg-[#FFD557] shadow-sm'
                             }`}
                           >
                             <Upload className="w-3.5 h-3.5" />
@@ -2518,7 +2518,7 @@ export const AdminPortal: React.FC = () => {
                                   key={`${imgUrl}-${idx}`}
                                   className={`relative group rounded-xl overflow-hidden border transition-all ${
                                     isCover
-                                      ? 'border-[#00E5FF] ring-2 ring-[#00E5FF]/40 bg-vjs-surface'
+                                      ? 'border-[#6250A0] dark:border-[#FFC928] ring-2 ring-[#6250A0] dark:ring-[#FFC928]/40 bg-vjs-surface'
                                       : 'border-vjs-subtle bg-vjs-surface hover:border-vjs-strong'
                                   }`}
                                 >
@@ -2542,7 +2542,7 @@ export const AdminPortal: React.FC = () => {
                                   {/* Cover Badge or Set as Cover Button */}
                                   <div className="p-1.5 bg-vjs-surface-elevated border-t border-vjs-subtle flex items-center justify-between gap-1 text-[10px] font-mono">
                                     {isCover ? (
-                                      <span className="text-[#00E5FF] font-bold flex items-center gap-1">
+                                      <span className="text-[#6250A0] dark:text-[#FFC928] font-bold flex items-center gap-1">
                                         <Star className="w-3 h-3 fill-current" />
                                         <span>Cover</span>
                                       </span>
@@ -2550,7 +2550,7 @@ export const AdminPortal: React.FC = () => {
                                       <button
                                         type="button"
                                         onClick={() => handleSetCoverImage(item.id, imgUrl)}
-                                        className="text-vjs-muted hover:text-[#00E5FF] transition-colors"
+                                        className="text-vjs-muted hover:text-[#6250A0] dark:text-[#FFC928] transition-colors"
                                         title="Set as primary cover image"
                                       >
                                         Set Cover
@@ -2577,14 +2577,14 @@ export const AdminPortal: React.FC = () => {
                     <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-vjs-muted pt-2 border-t border-vjs-subtle">
                       <div>
                         <span className="text-vjs-primary">GitHub: </span>
-                        <a href={item.repo_url} target="_blank" rel="noopener noreferrer" className="text-[#00E5FF] hover:underline">
+                        <a href={item.repo_url} target="_blank" rel="noopener noreferrer" className="text-[#6250A0] dark:text-[#FFC928] hover:underline">
                           {item.repo_url || 'None'}
                         </a>
                       </div>
                       <div>
                         <span className="text-vjs-primary">Preview Link: </span>
                         {item.project_url ? (
-                          <a href={item.project_url} target="_blank" rel="noopener noreferrer" className="text-[#00E5FF] hover:underline">
+                          <a href={item.project_url} target="_blank" rel="noopener noreferrer" className="text-[#6250A0] dark:text-[#FFC928] hover:underline">
                             {item.project_url}
                           </a>
                         ) : (
@@ -2604,7 +2604,7 @@ export const AdminPortal: React.FC = () => {
               <div className="w-full max-w-3xl my-auto p-6 sm:p-8 rounded-2xl border border-vjs-subtle bg-vjs-surface space-y-6 shadow-2xl max-h-[92vh] overflow-y-auto">
                 <div className="flex items-start justify-between border-b border-vjs-subtle pb-4">
                   <div>
-                    <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md border border-[#00E5FF]/30 bg-[#00E5FF]/10 text-[11px] font-mono text-[#00E5FF] mb-1.5">
+                    <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md border border-[#6250A0] dark:border-[#FFC928]/30 bg-[#6250A0]/10 dark:bg-[#FFC928]/15 text-[11px] font-mono text-[#6250A0] dark:text-[#FFC928] mb-1.5">
                       <Briefcase className="w-3 h-3" />
                       <span>Portfolio Case Study</span>
                     </div>
@@ -2626,7 +2626,7 @@ export const AdminPortal: React.FC = () => {
                 <form onSubmit={handleCreatePortfolioItem} className="space-y-6 text-xs">
                   {/* Section 1: Identity & Meta */}
                   <div className="space-y-3">
-                    <h4 className="text-xs font-mono uppercase tracking-wider text-[#00E5FF] font-bold">
+                    <h4 className="text-xs font-mono uppercase tracking-wider text-[#6250A0] dark:text-[#FFC928] font-bold">
                       1 • Identity & Role
                     </h4>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -2690,7 +2690,7 @@ export const AdminPortal: React.FC = () => {
 
                   {/* Section 2: Descriptions */}
                   <div className="space-y-3 pt-3 border-t border-vjs-subtle">
-                    <h4 className="text-xs font-mono uppercase tracking-wider text-[#00E5FF] font-bold">
+                    <h4 className="text-xs font-mono uppercase tracking-wider text-[#6250A0] dark:text-[#FFC928] font-bold">
                       2 • Project Descriptions
                     </h4>
                     <div>
@@ -2727,7 +2727,7 @@ export const AdminPortal: React.FC = () => {
 
                   {/* Section 3: Deep Technical Architecture */}
                   <div className="space-y-3 pt-3 border-t border-vjs-subtle">
-                    <h4 className="text-xs font-mono uppercase tracking-wider text-[#00E5FF] font-bold">
+                    <h4 className="text-xs font-mono uppercase tracking-wider text-[#6250A0] dark:text-[#FFC928] font-bold">
                       3 • Technical Architecture Deep-Dive
                     </h4>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -2746,7 +2746,7 @@ export const AdminPortal: React.FC = () => {
                       </div>
 
                       <div>
-                        <label className="block font-medium text-[#00E5FF] mb-1">
+                        <label className="block font-medium text-[#6250A0] dark:text-[#FFC928] mb-1">
                           02 • Engineered Solution *
                         </label>
                         <textarea
@@ -2794,7 +2794,7 @@ export const AdminPortal: React.FC = () => {
 
                   {/* Section 4: Tech Stack & Links */}
                   <div className="space-y-3 pt-3 border-t border-vjs-subtle">
-                    <h4 className="text-xs font-mono uppercase tracking-wider text-[#00E5FF] font-bold">
+                    <h4 className="text-xs font-mono uppercase tracking-wider text-[#6250A0] dark:text-[#FFC928] font-bold">
                       4 • Technologies & Links
                     </h4>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -2843,7 +2843,7 @@ export const AdminPortal: React.FC = () => {
                   {/* Section 5: Direct Multiple Screenshot Upload */}
                   <div className="space-y-3 pt-3 border-t border-vjs-subtle">
                     <div className="flex items-center justify-between">
-                      <h4 className="text-xs font-mono uppercase tracking-wider text-[#00E5FF] font-bold">
+                      <h4 className="text-xs font-mono uppercase tracking-wider text-[#6250A0] dark:text-[#FFC928] font-bold">
                         5 • Project Screenshots ({newPortfolioItem.imagesData.length})
                       </h4>
                       <span className="text-[10px] text-vjs-muted">
@@ -2865,7 +2865,7 @@ export const AdminPortal: React.FC = () => {
                       />
                       <label
                         htmlFor="new-portfolio-multi-file-input"
-                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#00E5FF] text-[#050505] font-bold cursor-pointer hover:bg-[#33EBFF] transition-colors shadow-sm"
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#6250A0] text-white dark:bg-[#FFC928] dark:text-[#1C1D20] font-bold cursor-pointer hover:bg-[#52428B] dark:hover:bg-[#FFD557] transition-colors shadow-sm"
                       >
                         <Upload className="w-4 h-4" />
                         <span>Select Screenshots from Computer</span>
@@ -2885,7 +2885,7 @@ export const AdminPortal: React.FC = () => {
                               key={idx}
                               className={`relative group rounded-xl overflow-hidden border transition-all ${
                                 isCover
-                                  ? 'border-[#00E5FF] ring-2 ring-[#00E5FF]/40 bg-vjs-surface'
+                                  ? 'border-[#6250A0] dark:border-[#FFC928] ring-2 ring-[#6250A0] dark:ring-[#FFC928]/40 bg-vjs-surface'
                                   : 'border-vjs-subtle bg-vjs-surface hover:border-vjs-strong'
                               }`}
                             >
@@ -2898,7 +2898,7 @@ export const AdminPortal: React.FC = () => {
                               </div>
                               <div className="p-1.5 bg-vjs-surface-elevated border-t border-vjs-subtle flex items-center justify-between gap-1 text-[10px] font-mono">
                                 {isCover ? (
-                                  <span className="text-[#00E5FF] font-bold flex items-center gap-1">
+                                  <span className="text-[#6250A0] dark:text-[#FFC928] font-bold flex items-center gap-1">
                                     <Star className="w-3 h-3 fill-current" />
                                     <span>Cover</span>
                                   </span>
@@ -2906,7 +2906,7 @@ export const AdminPortal: React.FC = () => {
                                   <button
                                     type="button"
                                     onClick={() => handleModalSetCover(imgData)}
-                                    className="text-vjs-muted hover:text-[#00E5FF] transition-colors"
+                                    className="text-vjs-muted hover:text-[#6250A0] dark:text-[#FFC928] transition-colors"
                                   >
                                     Set Cover
                                   </button>
@@ -2939,7 +2939,7 @@ export const AdminPortal: React.FC = () => {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#00E5FF] hover:bg-[#33EBFF] text-[#050505] font-bold tracking-wide shadow-lg transition-all disabled:opacity-50"
+                      className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#6250A0] hover:bg-[#52428B] text-white dark:bg-[#FFC928] dark:hover:bg-[#FFD557] dark:text-[#1C1D20] font-bold tracking-wide shadow-lg transition-all disabled:opacity-50"
                     >
                       <Plus className="w-4 h-4" />
                       <span>{isSubmitting ? 'Publishing Case Study...' : 'Publish Case Study to Portfolio'}</span>
@@ -2962,7 +2962,7 @@ export const AdminPortal: React.FC = () => {
                 Upload and manage real photos for each team member. Photos are updated live across the public website.
               </p>
             </div>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[#00E5FF]/30 bg-[#00E5FF]/10 text-xs font-mono text-[#00E5FF] shrink-0">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[#6250A0] dark:border-[#FFC928]/30 bg-[#6250A0]/10 dark:bg-[#FFC928]/15 text-xs font-mono text-[#6250A0] dark:text-[#FFC928] shrink-0">
               <Camera className="w-3.5 h-3.5" />
               <span>{team.filter(m => m.photo_url).length} / {team.length} Photos Configured</span>
             </div>
@@ -2972,13 +2972,13 @@ export const AdminPortal: React.FC = () => {
             {team.map(member => (
               <div
                 key={member.id}
-                className="p-5 rounded-2xl border border-vjs-subtle bg-vjs-surface space-y-4 flex flex-col justify-between hover:border-[#00E5FF]/30 transition-all shadow-sm"
+                className="p-5 rounded-2xl border border-vjs-subtle bg-vjs-surface space-y-4 flex flex-col justify-between hover:border-[#6250A0] dark:border-[#FFC928]/30 transition-all shadow-sm"
               >
                 <div className="space-y-3">
                   <div className="flex items-start gap-3.5">
                     {/* Member Photo Avatar or Initials Fallback */}
                     {member.photo_url ? (
-                      <div className="relative w-14 h-14 rounded-2xl overflow-hidden border border-[#00E5FF]/60 shadow-md bg-vjs-surface-elevated shrink-0">
+                      <div className="relative w-14 h-14 rounded-2xl overflow-hidden border border-[#6250A0] dark:border-[#FFC928]/60 shadow-md bg-vjs-surface-elevated shrink-0">
                         <img
                           src={member.photo_url}
                           alt={member.name}
@@ -2986,14 +2986,14 @@ export const AdminPortal: React.FC = () => {
                         />
                       </div>
                     ) : (
-                      <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#6D28D9] to-[#4C1D95] dark:from-[#3B0A6B] dark:to-[#0B0B0E] border border-[#6D28D9] dark:border-[#3B0A6B]/60 text-white dark:text-[#00E5FF] font-mono font-bold flex items-center justify-center text-base shadow-md shrink-0">
+                      <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#6D28D9] to-[#4C1D95] dark:from-[#3B0A6B] dark:to-[#232428] border border-[#6250A0] dark:border-[#FFC928] dark:border-[#6250A0] dark:border-[#FFC928]/60 text-white dark:text-[#6250A0] dark:text-[#FFC928] font-mono font-bold flex items-center justify-center text-base shadow-md shrink-0">
                         {member.avatar_initials}
                       </div>
                     )}
 
                     <div className="flex-1 min-w-0">
                       <h3 className="text-sm font-bold text-vjs-primary truncate">{member.name}</h3>
-                      <div className="text-xs text-[#00E5FF] font-mono truncate">{member.role}</div>
+                      <div className="text-xs text-[#6250A0] dark:text-[#FFC928] font-mono truncate">{member.role}</div>
                       <div className="text-[11px] font-mono text-vjs-muted mt-0.5">
                         {member.photo_url ? (
                           <span className="text-emerald-400">● Photo uploaded</span>
@@ -3032,7 +3032,7 @@ export const AdminPortal: React.FC = () => {
                       className={`flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
                         isUploadingPhoto === member.id
                           ? 'bg-vjs-surface-elevated text-vjs-muted cursor-wait'
-                          : 'bg-[#00E5FF] text-[#050505] hover:bg-[#33EBFF] shadow-sm'
+                          : 'bg-[#6250A0] text-white dark:bg-[#FFC928] dark:text-[#1C1D20] hover:bg-[#52428B] dark:hover:bg-[#FFD557] shadow-sm'
                       }`}
                     >
                       <Upload className="w-3.5 h-3.5" />
@@ -3157,7 +3157,7 @@ export const AdminPortal: React.FC = () => {
                     <td className="p-3 text-vjs-muted">
                       {new Date(log.created_at).toLocaleString()}
                     </td>
-                    <td className="p-3 font-bold text-[#00E5FF]">{log.action}</td>
+                    <td className="p-3 font-bold text-[#6250A0] dark:text-[#FFC928]">{log.action}</td>
                     <td className="p-3">{log.entity_type}</td>
                     <td className="p-3 text-vjs-muted">{log.ip_address || 'Localhost'}</td>
                   </tr>

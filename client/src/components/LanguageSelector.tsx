@@ -18,7 +18,7 @@ export const LanguageSelector: React.FC<{ className?: string }> = ({ className =
         id="language-select"
         value={language}
         onChange={e => setLanguage(e.target.value as Language)}
-        className="pl-8 pr-3 py-1.5 text-xs font-medium rounded-lg border border-vjs-subtle bg-vjs-surface hover:bg-vjs-surface-hover text-vjs-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF] cursor-pointer appearance-none"
+        className="pl-8 pr-3 py-1.5 text-xs font-medium rounded-lg border border-vjs-subtle bg-vjs-surface hover:bg-vjs-surface-hover text-vjs-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6250A0] dark:ring-[#FFC928] cursor-pointer appearance-none"
       >
         <option value="en">English (EN)</option>
         <option value="ta">தமிழ் (Tamil)</option>

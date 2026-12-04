@@ -78,7 +78,7 @@ export const Team: React.FC = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12">
       {/* Header */}
       <div className="max-w-3xl space-y-4">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md border border-vjs-subtle bg-vjs-surface text-xs font-mono text-[#00E5FF]">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md border border-vjs-subtle bg-vjs-surface text-xs font-mono text-[#6250A0] dark:text-[#FFC928]">
           <Users className="w-3.5 h-3.5" />
           <span>{t.team.badge}</span>
         </div>
@@ -92,7 +92,7 @@ export const Team: React.FC = () => {
 
       {/* Disclaimers & Ethics statement */}
       <div className="p-4 rounded-xl border border-vjs-subtle bg-vjs-surface text-xs text-vjs-muted flex items-start gap-2.5 max-w-3xl">
-        <Info className="w-4 h-4 text-[#00E5FF] shrink-0 mt-0.5" />
+        <Info className="w-4 h-4 text-[#6250A0] dark:text-[#FFC928] shrink-0 mt-0.5" />
         <p className="leading-relaxed">
           The profiles below describe the assigned operational responsibilities of each team member within VJS TECH projects. We do not publish fabricated certifications, exaggerated employee headcounts, or invented corporate histories.
         </p>
@@ -118,7 +118,7 @@ export const Team: React.FC = () => {
         <div className="flex flex-wrap items-center gap-3">
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#00E5FF] text-[#050505] font-semibold text-xs transition-colors hover:bg-[#33EBFF]"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#6250A0] text-white dark:bg-[#FFC928] dark:text-[#1C1D20] font-semibold text-xs transition-colors hover:bg-[#52428B] dark:hover:bg-[#FFD557]"
           >
             <span>Start a Conversation</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -129,7 +129,7 @@ export const Team: React.FC = () => {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-vjs-strong bg-vjs-surface hover:bg-vjs-surface-hover text-vjs-primary font-medium text-xs transition-colors"
           >
-            <MessageSquare className="w-3.5 h-3.5 text-[#00E5FF]" />
+            <MessageSquare className="w-3.5 h-3.5 text-[#6250A0] dark:text-[#FFC928]" />
             <span>WhatsApp Project Lead</span>
           </a>
         </div>

@@ -14,7 +14,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [theme, setThemeState] = useState<Theme>(() => {
     const saved = localStorage.getItem('vjs_theme') as Theme;
     if (saved === 'dark' || saved === 'light') return saved;
-    // Default to dark mode for VJS TECH signature identity
+    // Default to dark mode (Deep Graphite, Soft Cloud White, Sunshine Yellow)
     return 'dark';
   });
 

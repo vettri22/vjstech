@@ -61,7 +61,7 @@ export const CaseStudyDetail: React.FC = () => {
         </p>
         <Link
           to="/work"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#00E5FF] text-[#050505] font-semibold text-xs"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#6250A0] text-white dark:bg-[#FFC928] dark:text-[#1C1D20] font-semibold text-xs"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to All Projects</span>
@@ -87,10 +87,10 @@ export const CaseStudyDetail: React.FC = () => {
       {/* Header */}
       <div className="space-y-6 border-b border-vjs-subtle pb-8">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="text-xs font-mono px-3 py-1 rounded-md bg-[#6D28D9]/10 dark:bg-[#3B0A6B]/20 text-[#5B21B6] dark:text-purple-300 border border-[#6D28D9]/30 dark:border-[#3B0A6B]/50">
+          <span className="text-xs font-mono px-3 py-1 rounded-md bg-[#6250A0]/10 dark:bg-[#FFC928]/15 dark:bg-[#6250A0]/10 dark:bg-[#FFC928]/15 text-[#5B21B6] dark:text-[#6250A0] dark:text-[#FFC928] border border-[#6250A0] dark:border-[#FFC928]/30 dark:border-[#6250A0] dark:border-[#FFC928]/50">
             {project.category}
           </span>
-          <span className="text-xs font-mono px-3 py-1 rounded-md bg-[#00E5FF]/10 text-[#00E5FF] border border-[#00E5FF]/30">
+          <span className="text-xs font-mono px-3 py-1 rounded-md bg-[#6250A0]/10 dark:bg-[#FFC928]/15 text-[#6250A0] dark:text-[#FFC928] border border-[#6250A0] dark:border-[#FFC928]/30">
             Role: {project.role}
           </span>
           <span className="text-xs font-mono text-vjs-muted">
@@ -114,7 +114,7 @@ export const CaseStudyDetail: React.FC = () => {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-vjs-subtle bg-vjs-surface hover:bg-vjs-surface-hover text-xs font-mono text-vjs-primary transition-colors"
           >
-            <svg className="w-4 h-4 fill-current text-[#00E5FF]" viewBox="0 0 24 24" aria-hidden="true">
+            <svg className="w-4 h-4 fill-current text-[#6250A0] dark:text-[#FFC928]" viewBox="0 0 24 24" aria-hidden="true">
               <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
             </svg>
             <span>GitHub Repository</span>
@@ -128,7 +128,7 @@ export const CaseStudyDetail: React.FC = () => {
                 href={preview}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#00E5FF] text-[#050505] font-semibold text-xs tracking-wide hover:bg-[#33EBFF] transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#6250A0] text-white dark:bg-[#FFC928] dark:text-[#1C1D20] font-semibold text-xs tracking-wide hover:bg-[#52428B] dark:hover:bg-[#FFD557] transition-colors"
               >
                 <ExternalLink className="w-4 h-4" />
                 <span>Live Website Preview</span>
@@ -179,14 +179,14 @@ export const CaseStudyDetail: React.FC = () => {
                   decoding="async"
                 />
                 {/* Hover Overlay */}
-                <div className="absolute inset-0 bg-[#050505]/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 text-white font-mono text-sm">
-                  <Maximize2 className="w-5 h-5 text-[#00E5FF]" />
-                  <span className="font-semibold text-[#00E5FF]">Click to Expand Fullscreen</span>
+                <div className="absolute inset-0 bg-[#1C1D20]/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 text-white font-mono text-sm">
+                  <Maximize2 className="w-5 h-5 text-[#6250A0] dark:text-[#FFC928]" />
+                  <span className="font-semibold text-[#6250A0] dark:text-[#FFC928]">Click to Expand Fullscreen</span>
                 </div>
                 {/* Multiple Images Badge */}
                 {projectImages.length > 1 && (
-                  <div className="absolute bottom-3 right-3 px-3 py-1.5 rounded-lg bg-[#050505]/85 backdrop-blur-sm border border-vjs-subtle text-xs font-mono text-vjs-primary flex items-center gap-2 shadow-lg">
-                    <Images className="w-4 h-4 text-[#00E5FF]" />
+                  <div className="absolute bottom-3 right-3 px-3 py-1.5 rounded-lg bg-[#1C1D20]/85 backdrop-blur-sm border border-vjs-subtle text-xs font-mono text-vjs-primary flex items-center gap-2 shadow-lg">
+                    <Images className="w-4 h-4 text-[#6250A0] dark:text-[#FFC928]" />
                     <span>{projectImages.length} Screenshots Available</span>
                   </div>
                 )}
@@ -211,7 +211,7 @@ export const CaseStudyDetail: React.FC = () => {
 
         {/* The Solution */}
         <div className="p-6 sm:p-8 rounded-2xl border border-vjs-subtle bg-vjs-surface space-y-3">
-          <div className="text-xs font-mono uppercase tracking-wider text-[#00E5FF] font-bold">
+          <div className="text-xs font-mono uppercase tracking-wider text-[#6250A0] dark:text-[#FFC928] font-bold">
             02 • Engineered Solution
           </div>
           <h2 className="text-xl font-bold text-vjs-primary">Architecture & Implementation</h2>
@@ -224,7 +224,7 @@ export const CaseStudyDetail: React.FC = () => {
       {/* Architecture Highlights */}
       <div className="p-6 sm:p-8 rounded-2xl border border-vjs-subtle bg-vjs-surface space-y-4">
         <div className="flex items-center gap-2">
-          <Cpu className="w-4 h-4 text-[#00E5FF]" />
+          <Cpu className="w-4 h-4 text-[#6250A0] dark:text-[#FFC928]" />
           <h3 className="text-base font-bold text-vjs-primary font-mono uppercase tracking-wider">
             Key Architectural Highlights
           </h3>
@@ -232,7 +232,7 @@ export const CaseStudyDetail: React.FC = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {project.architectureHighlights?.map((highlight: string, idx: number) => (
             <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-vjs-secondary">
-              <CheckCircle2 className="w-4 h-4 text-[#00E5FF] shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-4 h-4 text-[#6250A0] dark:text-[#FFC928] shrink-0 mt-0.5" />
               <span>{highlight}</span>
             </div>
           ))}
@@ -250,7 +250,7 @@ export const CaseStudyDetail: React.FC = () => {
           <div className="p-6 sm:p-8 rounded-2xl border border-vjs-subtle bg-vjs-surface space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Images className="w-4 h-4 text-[#00E5FF]" />
+                <Images className="w-4 h-4 text-[#6250A0] dark:text-[#FFC928]" />
                 <h3 className="text-base font-bold text-vjs-primary font-mono uppercase tracking-wider">
                   Interface & Architecture Screenshots ({projectImages.length})
                 </h3>
@@ -265,7 +265,7 @@ export const CaseStudyDetail: React.FC = () => {
                 <div
                   key={`${img}-${idx}`}
                   onClick={() => openLightbox(projectImages, idx)}
-                  className="group relative aspect-video rounded-xl overflow-hidden border border-vjs-subtle bg-vjs-surface-elevated cursor-pointer hover:border-[#00E5FF] transition-all shadow"
+                  className="group relative aspect-video rounded-xl overflow-hidden border border-vjs-subtle bg-vjs-surface-elevated cursor-pointer hover:border-[#6250A0] dark:border-[#FFC928] transition-all shadow"
                   role="button"
                   tabIndex={0}
                   onKeyDown={e => {
@@ -281,8 +281,8 @@ export const CaseStudyDetail: React.FC = () => {
                     className="w-full h-full object-cover transition-transform duration-200 group-hover:scale-105"
                     loading="lazy"
                   />
-                  <div className="absolute inset-0 bg-[#050505]/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                    <Maximize2 className="w-4 h-4 text-[#00E5FF]" />
+                  <div className="absolute inset-0 bg-[#1C1D20]/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <Maximize2 className="w-4 h-4 text-[#6250A0] dark:text-[#FFC928]" />
                   </div>
                   <span className="absolute bottom-1 right-1 text-[10px] font-mono px-1.5 py-0.5 rounded bg-black/70 text-vjs-secondary">
                     #{idx + 1}
@@ -295,8 +295,8 @@ export const CaseStudyDetail: React.FC = () => {
       })()}
 
       {/* Measured Results & Outcomes */}
-      <div className="p-6 sm:p-8 rounded-2xl border border-[#6D28D9]/30 dark:border-[#3B0A6B]/50 bg-gradient-to-br from-vjs-surface to-[#6D28D9]/10 dark:to-[#3B0A6B]/15 space-y-2">
-        <div className="text-xs font-mono uppercase tracking-wider text-[#008899] dark:text-[#00E5FF]">
+      <div className="p-6 sm:p-8 rounded-2xl border border-[#6250A0] dark:border-[#FFC928]/30 dark:border-[#6250A0] dark:border-[#FFC928]/50 bg-gradient-to-br from-vjs-surface to-[#6D28D9]/10 dark:to-[#3B0A6B]/15 space-y-2">
+        <div className="text-xs font-mono uppercase tracking-wider text-[#6250A0] dark:text-[#FFC928]">
           Verified Result
         </div>
         <h3 className="text-lg font-bold text-vjs-primary">Measured Technical Outcome</h3>
@@ -334,7 +334,7 @@ export const CaseStudyDetail: React.FC = () => {
         </div>
         <Link
           to="/contact"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#00E5FF] text-[#050505] font-bold text-xs tracking-wide shadow hover:bg-[#33EBFF] transition-colors"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#6250A0] text-white dark:bg-[#FFC928] dark:text-[#1C1D20] font-bold text-xs tracking-wide shadow hover:bg-[#52428B] dark:hover:bg-[#FFD557] transition-colors"
         >
           <span>Start a Project Discussion</span>
           <ArrowRight className="w-4 h-4" />

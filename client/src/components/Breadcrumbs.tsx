@@ -49,7 +49,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, className = '' 
                 {isLast || !item.to ? (
                   <span
                     aria-current="page"
-                    className="text-[#00E5FF] font-medium truncate max-w-[200px] sm:max-w-xs"
+                    className="text-[#6250A0] dark:text-[#FFC928] font-medium truncate max-w-[200px] sm:max-w-xs"
                   >
                     {item.label}
                   </span>

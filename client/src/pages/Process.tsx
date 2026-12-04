@@ -49,7 +49,7 @@ export const Process: React.FC = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-16">
       {/* Header */}
       <div className="max-w-3xl space-y-4">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md border border-vjs-subtle bg-vjs-surface text-xs font-mono text-[#00E5FF]">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md border border-vjs-subtle bg-vjs-surface text-xs font-mono text-[#6250A0] dark:text-[#FFC928]">
           <Workflow className="w-3.5 h-3.5" />
           <span>{t.process.badge}</span>
         </div>
@@ -63,7 +63,7 @@ export const Process: React.FC = () => {
 
       {/* Scope Disclaimer */}
       <div className="p-4 rounded-xl border border-vjs-subtle bg-vjs-surface text-xs text-vjs-muted flex items-start gap-2.5 max-w-3xl">
-        <ShieldCheck className="w-4 h-4 text-[#00E5FF] shrink-0 mt-0.5" />
+        <ShieldCheck className="w-4 h-4 text-[#6250A0] dark:text-[#FFC928] shrink-0 mt-0.5" />
         <p className="leading-relaxed">
           Every project is unique. The exact milestone stages, review checkpoints, and timeline durations are agreed upon collaboratively in the written project proposal before development begins.
         </p>
@@ -74,10 +74,10 @@ export const Process: React.FC = () => {
         {steps.map((step, idx) => (
           <div
             key={idx}
-            className="p-6 sm:p-8 rounded-2xl border border-vjs-subtle bg-vjs-surface grid grid-cols-1 lg:grid-cols-12 gap-6 items-start hover:border-[#00E5FF]/40 transition-colors"
+            className="p-6 sm:p-8 rounded-2xl border border-vjs-subtle bg-vjs-surface grid grid-cols-1 lg:grid-cols-12 gap-6 items-start hover:border-[#6250A0] dark:border-[#FFC928]/40 transition-colors"
           >
             <div className="lg:col-span-2">
-              <span className="text-3xl sm:text-4xl font-mono font-bold text-[#6D28D9] dark:text-[#00E5FF]">
+              <span className="text-3xl sm:text-4xl font-mono font-bold text-[#6250A0] dark:text-[#FFC928]">
                 {step.number}
               </span>
             </div>
@@ -98,7 +98,7 @@ export const Process: React.FC = () => {
               <ul className="space-y-1.5 text-xs text-vjs-secondary">
                 {step.deliverables.map((del, dIdx) => (
                   <li key={dIdx} className="flex items-start gap-1.5">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#00E5FF] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#6250A0] dark:text-[#FFC928] shrink-0 mt-0.5" />
                     <span>{del}</span>
                   </li>
                 ))}
@@ -110,7 +110,7 @@ export const Process: React.FC = () => {
 
       {/* Optional Maintenance & Growth */}
       <div className="p-6 sm:p-8 rounded-2xl border border-vjs-subtle bg-vjs-surface space-y-3">
-        <div className="text-xs font-mono uppercase tracking-wider text-[#00E5FF]">
+        <div className="text-xs font-mono uppercase tracking-wider text-[#6250A0] dark:text-[#FFC928]">
           Beyond Release
         </div>
         <h2 className="text-xl font-bold text-vjs-primary">
@@ -133,7 +133,7 @@ export const Process: React.FC = () => {
         </div>
         <Link
           to="/contact"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#00E5FF] text-[#050505] font-bold text-xs tracking-wide shadow hover:bg-[#33EBFF] transition-colors"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#6250A0] text-white dark:bg-[#FFC928] dark:text-[#1C1D20] font-bold text-xs tracking-wide shadow hover:bg-[#52428B] dark:hover:bg-[#FFD557] transition-colors"
         >
           <span>Request a Project Proposal</span>
           <ArrowRight className="w-4 h-4" />

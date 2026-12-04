@@ -167,7 +167,7 @@ export const Contact: React.FC = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12">
       {/* Header */}
       <div className="max-w-3xl space-y-4">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md border border-vjs-subtle bg-vjs-surface text-xs font-mono text-[#00E5FF]">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md border border-vjs-subtle bg-vjs-surface text-xs font-mono text-[#6250A0] dark:text-[#FFC928]">
           <Mail className="w-3.5 h-3.5" />
           <span>{t.contact.badge}</span>
         </div>
@@ -180,7 +180,7 @@ export const Contact: React.FC = () => {
 
         {/* Domain Infrastructure Notice */}
         <div className="p-3.5 rounded-xl border border-vjs-subtle bg-vjs-surface-elevated text-xs text-vjs-secondary flex items-start gap-2.5">
-          <span className="font-mono text-[#00E5FF] font-bold">ℹ</span>
+          <span className="font-mono text-[#6250A0] dark:text-[#FFC928] font-bold">ℹ</span>
           <p className="text-[12px] leading-relaxed text-vjs-muted">
             <strong className="text-vjs-primary">Domain Cost Notice:</strong> Domain name registration and yearly registrar renewals are a <strong className="text-vjs-primary">separate third-party cost</strong> billed directly at registrar pricing, or you may point an existing domain you already own to your project.
           </p>
@@ -201,10 +201,10 @@ export const Contact: React.FC = () => {
               <div className="p-4 rounded-xl border border-vjs-subtle bg-vjs-surface-elevated space-y-2">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2 text-xs font-semibold text-vjs-primary">
-                    <MessageSquare className="w-4 h-4 text-[#00E5FF]" />
+                    <MessageSquare className="w-4 h-4 text-[#6250A0] dark:text-[#FFC928]" />
                     <span>WhatsApp Direct</span>
                   </div>
-                  <span className="text-[10px] font-mono text-[#00E5FF] px-2 py-0.5 rounded bg-[#00E5FF]/10">
+                  <span className="text-[10px] font-mono text-[#6250A0] dark:text-[#FFC928] px-2 py-0.5 rounded bg-[#6250A0]/10 dark:bg-[#FFC928]/15">
                     Fastest Response
                   </span>
                 </div>
@@ -215,7 +215,7 @@ export const Contact: React.FC = () => {
                   href={whatsappDirectUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#00E5FF] hover:underline"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#6250A0] dark:text-[#FFC928] hover:underline"
                 >
                   <span>+91 9360761552</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -233,7 +233,7 @@ export const Contact: React.FC = () => {
                 </p>
                 <a
                   href="mailto:vjstechofficial@gmail.com"
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-vjs-primary hover:text-[#00E5FF] transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-vjs-primary hover:text-[#6250A0] dark:text-[#FFC928] transition-colors"
                 >
                   <span>vjstechofficial@gmail.com</span>
                   <ArrowRight className="w-3.5 h-3.5 text-vjs-muted" />
@@ -245,24 +245,24 @@ export const Contact: React.FC = () => {
           {/* Transparent Next Steps */}
           <div className="p-6 rounded-2xl border border-vjs-subtle bg-vjs-surface space-y-4">
             <h3 className="text-sm font-bold text-vjs-primary font-mono uppercase tracking-wider flex items-center gap-2">
-              <Clock className="w-4 h-4 text-[#00E5FF]" />
+              <Clock className="w-4 h-4 text-[#6250A0] dark:text-[#FFC928]" />
               <span>What Happens After You Submit?</span>
             </h3>
             <ol className="space-y-3 text-xs text-vjs-secondary">
               <li className="flex items-start gap-2.5">
-                <span className="font-mono font-bold text-[#00E5FF]">1.</span>
+                <span className="font-mono font-bold text-[#6250A0] dark:text-[#FFC928]">1.</span>
                 <span>
                   <strong>Technical Review:</strong> We examine your scope, target users, and architectural feasibility.
                 </span>
               </li>
               <li className="flex items-start gap-2.5">
-                <span className="font-mono font-bold text-[#00E5FF]">2.</span>
+                <span className="font-mono font-bold text-[#6250A0] dark:text-[#FFC928]">2.</span>
                 <span>
                   <strong>Discovery Discussion:</strong> We coordinate a 30-minute requirement session to align on edge cases.
                 </span>
               </li>
               <li className="flex items-start gap-2.5">
-                <span className="font-mono font-bold text-[#00E5FF]">3.</span>
+                <span className="font-mono font-bold text-[#6250A0] dark:text-[#FFC928]">3.</span>
                 <span>
                   <strong>Formal Proposal:</strong> We provide milestone breakdowns, delivery timelines, and transparent quotations.
                 </span>
@@ -273,7 +273,7 @@ export const Contact: React.FC = () => {
           {/* Privacy Assurance */}
           <div className="p-4 rounded-xl border border-vjs-subtle bg-vjs-surface text-[11px] text-vjs-muted space-y-1.5">
             <div className="flex items-center gap-1.5 font-semibold text-vjs-primary">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#00E5FF]" />
+              <ShieldCheck className="w-3.5 h-3.5 text-[#6250A0] dark:text-[#FFC928]" />
               <span>Confidentiality & Privacy</span>
             </div>
             <p className="leading-relaxed">
@@ -287,7 +287,7 @@ export const Contact: React.FC = () => {
           <div className="p-6 sm:p-8 rounded-2xl border border-vjs-subtle bg-vjs-surface shadow-xl">
             {submissionSuccess ? (
               <div className="py-10 text-center space-y-6">
-                <div className="w-16 h-16 mx-auto rounded-full bg-[#00E5FF]/20 border border-[#00E5FF] flex items-center justify-center text-[#00E5FF]">
+                <div className="w-16 h-16 mx-auto rounded-full bg-[#6250A0] dark:bg-[#FFC928]/20 border border-[#6250A0] dark:border-[#FFC928] flex items-center justify-center text-[#6250A0] dark:text-[#FFC928]">
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
                 <div className="space-y-2">
@@ -301,7 +301,7 @@ export const Contact: React.FC = () => {
 
                 <div className="p-4 rounded-xl border border-vjs-subtle bg-vjs-surface-elevated max-w-sm mx-auto font-mono text-center">
                   <div className="text-xs text-vjs-muted">Unique Tracking Reference</div>
-                  <div className="text-lg font-bold text-[#00E5FF] mt-1">
+                  <div className="text-lg font-bold text-[#6250A0] dark:text-[#FFC928] mt-1">
                     {submissionSuccess.referenceCode}
                   </div>
                 </div>
@@ -340,7 +340,7 @@ export const Contact: React.FC = () => {
                   </button>
                   <Link
                     to="/"
-                    className="px-4 py-2 rounded-lg bg-[#00E5FF] text-[#050505] text-xs font-bold hover:bg-[#33EBFF] transition-colors"
+                    className="px-4 py-2 rounded-lg bg-[#6250A0] text-white dark:bg-[#FFC928] dark:text-[#1C1D20] text-xs font-bold hover:bg-[#52428B] dark:hover:bg-[#FFD557] transition-colors"
                   >
                     Return to Homepage
                   </Link>
@@ -391,7 +391,7 @@ export const Contact: React.FC = () => {
                       value={formData.fullName}
                       onChange={e => setFormData({ ...formData, fullName: e.target.value })}
                       placeholder="e.g. Ramesh Kumar"
-                      className={`w-full px-3 py-2 text-xs rounded-lg border bg-vjs-surface-elevated text-vjs-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF] ${
+                      className={`w-full px-3 py-2 text-xs rounded-lg border bg-vjs-surface-elevated text-vjs-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6250A0] dark:ring-[#FFC928] ${
                         errors.fullName ? 'border-red-500' : 'border-vjs-subtle'
                       }`}
                     />
@@ -409,7 +409,7 @@ export const Contact: React.FC = () => {
                       value={formData.email}
                       onChange={e => setFormData({ ...formData, email: e.target.value })}
                       placeholder="ramesh@company.com"
-                      className={`w-full px-3 py-2 text-xs rounded-lg border bg-vjs-surface-elevated text-vjs-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF] ${
+                      className={`w-full px-3 py-2 text-xs rounded-lg border bg-vjs-surface-elevated text-vjs-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6250A0] dark:ring-[#FFC928] ${
                         errors.email ? 'border-red-500' : 'border-vjs-subtle'
                       }`}
                     />
@@ -428,7 +428,7 @@ export const Contact: React.FC = () => {
                       value={formData.phone}
                       onChange={e => setFormData({ ...formData, phone: e.target.value })}
                       placeholder="+91 9876543210"
-                      className="w-full px-3 py-2 text-xs rounded-lg border border-vjs-subtle bg-vjs-surface-elevated text-vjs-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]"
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-vjs-subtle bg-vjs-surface-elevated text-vjs-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6250A0] dark:ring-[#FFC928]"
                     />
                   </div>
 
@@ -442,7 +442,7 @@ export const Contact: React.FC = () => {
                       value={formData.organization}
                       onChange={e => setFormData({ ...formData, organization: e.target.value })}
                       placeholder="e.g. Apex Dynamics Ltd"
-                      className="w-full px-3 py-2 text-xs rounded-lg border border-vjs-subtle bg-vjs-surface-elevated text-vjs-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]"
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-vjs-subtle bg-vjs-surface-elevated text-vjs-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6250A0] dark:ring-[#FFC928]"
                     />
                   </div>
                 </div>
@@ -456,7 +456,7 @@ export const Contact: React.FC = () => {
                     id="clientCategory"
                     value={formData.clientCategory}
                     onChange={e => setFormData({ ...formData, clientCategory: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-lg border border-vjs-subtle bg-vjs-surface-elevated text-vjs-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]"
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-vjs-subtle bg-vjs-surface-elevated text-vjs-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6250A0] dark:ring-[#FFC928]"
                   >
                     {clientCategories.map(cat => (
                       <option key={cat} value={cat}>
@@ -483,9 +483,9 @@ export const Contact: React.FC = () => {
                             type="checkbox"
                             checked={isChecked}
                             onChange={() => handleServiceToggle(service)}
-                            className="rounded border-vjs-subtle text-[#00E5FF] focus:ring-[#00E5FF]"
+                            className="rounded border-vjs-subtle text-[#6250A0] dark:text-[#FFC928] focus:ring-[#6250A0] dark:ring-[#FFC928]"
                           />
-                          <span className={isChecked ? 'text-[#00E5FF] font-semibold' : ''}>
+                          <span className={isChecked ? 'text-[#6250A0] dark:text-[#FFC928] font-semibold' : ''}>
                             {service}
                           </span>
                         </label>
@@ -507,7 +507,7 @@ export const Contact: React.FC = () => {
                     value={formData.projectTitle}
                     onChange={e => setFormData({ ...formData, projectTitle: e.target.value })}
                     placeholder="e.g. Multi-tenant Logistics Tracking Portal"
-                    className={`w-full px-3 py-2 text-xs rounded-lg border bg-vjs-surface-elevated text-vjs-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF] ${
+                    className={`w-full px-3 py-2 text-xs rounded-lg border bg-vjs-surface-elevated text-vjs-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6250A0] dark:ring-[#FFC928] ${
                       errors.projectTitle ? 'border-red-500' : 'border-vjs-subtle'
                     }`}
                   />
@@ -525,7 +525,7 @@ export const Contact: React.FC = () => {
                     value={formData.projectDescription}
                     onChange={e => setFormData({ ...formData, projectDescription: e.target.value })}
                     placeholder="Describe your user journeys, core features, expected scale, or specific operational challenges..."
-                    className={`w-full px-3 py-2 text-xs rounded-lg border bg-vjs-surface-elevated text-vjs-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF] ${
+                    className={`w-full px-3 py-2 text-xs rounded-lg border bg-vjs-surface-elevated text-vjs-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6250A0] dark:ring-[#FFC928] ${
                       errors.projectDescription ? 'border-red-500' : 'border-vjs-subtle'
                     }`}
                   />
@@ -544,7 +544,7 @@ export const Contact: React.FC = () => {
                       id="budgetRange"
                       value={formData.budgetRange}
                       onChange={e => setFormData({ ...formData, budgetRange: e.target.value })}
-                      className="w-full px-3 py-2 text-xs rounded-lg border border-vjs-subtle bg-vjs-surface-elevated text-vjs-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]"
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-vjs-subtle bg-vjs-surface-elevated text-vjs-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6250A0] dark:ring-[#FFC928]"
                     >
                       {budgetOptions.map(opt => (
                         <option key={opt} value={opt}>
@@ -562,7 +562,7 @@ export const Contact: React.FC = () => {
                       id="desiredTimeline"
                       value={formData.desiredTimeline}
                       onChange={e => setFormData({ ...formData, desiredTimeline: e.target.value })}
-                      className="w-full px-3 py-2 text-xs rounded-lg border border-vjs-subtle bg-vjs-surface-elevated text-vjs-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]"
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-vjs-subtle bg-vjs-surface-elevated text-vjs-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6250A0] dark:ring-[#FFC928]"
                     >
                       {timelineOptions.map(opt => (
                         <option key={opt} value={opt}>
@@ -580,7 +580,7 @@ export const Contact: React.FC = () => {
                       id="preferredContactMethod"
                       value={formData.preferredContactMethod}
                       onChange={e => setFormData({ ...formData, preferredContactMethod: e.target.value })}
-                      className="w-full px-3 py-2 text-xs rounded-lg border border-vjs-subtle bg-vjs-surface-elevated text-vjs-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]"
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-vjs-subtle bg-vjs-surface-elevated text-vjs-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6250A0] dark:ring-[#FFC928]"
                     >
                       <option value="Email">Email</option>
                       <option value="WhatsApp">WhatsApp</option>
@@ -601,7 +601,7 @@ export const Contact: React.FC = () => {
                     value={formData.additionalNotes}
                     onChange={e => setFormData({ ...formData, additionalNotes: e.target.value })}
                     placeholder="Existing system links, API documentation, or deadline constraints..."
-                    className="w-full px-3 py-2 text-xs rounded-lg border border-vjs-subtle bg-vjs-surface-elevated text-vjs-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]"
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-vjs-subtle bg-vjs-surface-elevated text-vjs-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6250A0] dark:ring-[#FFC928]"
                   />
                 </div>
 
@@ -613,11 +613,11 @@ export const Contact: React.FC = () => {
                       required
                       checked={formData.consentGiven}
                       onChange={e => setFormData({ ...formData, consentGiven: e.target.checked })}
-                      className="mt-0.5 rounded border-vjs-subtle text-[#00E5FF] focus:ring-[#00E5FF]"
+                      className="mt-0.5 rounded border-vjs-subtle text-[#6250A0] dark:text-[#FFC928] focus:ring-[#6250A0] dark:ring-[#FFC928]"
                     />
                     <span className="text-xs text-vjs-secondary">
                       I acknowledge that my submitted details will be processed exclusively to assess my enquiry in accordance with the{' '}
-                      <Link to="/privacy" className="text-[#00E5FF] underline" target="_blank">
+                      <Link to="/privacy" className="text-[#6250A0] dark:text-[#FFC928] underline" target="_blank">
                         VJS TECH Privacy Policy
                       </Link>
                       .
@@ -633,7 +633,7 @@ export const Contact: React.FC = () => {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-3.5 px-6 rounded-xl bg-[#00E5FF] hover:bg-[#33EBFF] disabled:opacity-50 text-[#050505] font-bold text-sm tracking-wide shadow-md transition-all flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]"
+                    className="w-full py-3.5 px-6 rounded-xl bg-[#6250A0] dark:bg-[#FFC928] hover:bg-[#52428B] dark:hover:bg-[#FFD557] disabled:opacity-50 text-[#1C1D20] font-bold text-sm tracking-wide shadow-md transition-all flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6250A0] dark:ring-[#FFC928]"
                   >
                     <span>{isSubmitting ? t.contact.submitting : t.contact.submitButton}</span>
                     <ArrowRight className="w-4 h-4" />

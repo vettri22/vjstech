@@ -36,11 +36,11 @@ export const App: React.FC = () => {
         <AuthProvider>
           <Router>
             <ScrollToTop />
-            <div className="min-h-screen flex flex-col bg-vjs-main text-vjs-primary antialiased selection:bg-[#00E5FF]/20 selection:text-[#00E5FF]">
+            <div className="min-h-screen flex flex-col bg-vjs-main text-vjs-primary antialiased selection:bg-[#89CFF0]/45 selection:text-[#171719] dark:selection:bg-[#89CFF0]/35 dark:selection:text-[#F2F4F1]">
               {/* Accessible Skip Link */}
               <a
                 href="#main-content"
-                className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#00E5FF] focus:text-[#050505] focus:font-bold focus:rounded-lg focus:shadow-xl"
+                className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#6250A0] dark:bg-[#FFC928] focus:text-[#1C1D20] focus:font-bold focus:rounded-lg focus:shadow-xl"
               >
                 Skip to main content
               </a>
