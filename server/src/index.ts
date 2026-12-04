@@ -16,6 +16,7 @@ import { teamRouter } from './routes/team';
 import { portfolioRouter } from './routes/portfolio';
 import { paymentsRouter } from './routes/payments';
 import { systemRouter } from './routes/system';
+import { reviewsRouter } from './routes/reviews';
 import { getRedirectUrl, injectSeoMetadata } from './services/seo';
 
 export const app = express();
@@ -152,6 +153,7 @@ export async function startServer() {
     app.use('/api/team', teamRouter);
     app.use('/api/portfolio', portfolioRouter);
     app.use('/api/payments', paymentsRouter);
+    app.use('/api/reviews', reviewsRouter);
     app.use('/api', systemRouter);
 
     // 404 for unmatched API routes

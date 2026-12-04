@@ -90,3 +90,24 @@ body {
 .text-vjs-purple { color: var(--accent-purple); }
 .bg-vjs-cyan-dim { background-color: var(--accent-cyan-bg); }
 .bg-vjs-purple-dim { background-color: var(--accent-purple-bg); }
+
+/* Cinematic Reviews Marquee */
+@keyframes vjs-marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.vjs-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: vjs-marquee-scroll 34s linear infinite;
+}
+
+.vjs-marquee-container:hover .vjs-marquee-track {
+  animation-play-state: paused;
+}

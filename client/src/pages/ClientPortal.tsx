@@ -14,6 +14,7 @@ import {
   X,
   ExternalLink,
   FileText,
+  Star,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
@@ -43,6 +44,49 @@ export const ClientPortal: React.FC = () => {
 
   // Traditional sprint note state
   const [updateTitle, setUpdateTitle] = useState('');
+
+  // Public Client Review state
+  const [publicRating, setPublicRating] = useState<number>(5);
+  const [publicProjectName, setPublicProjectName] = useState('');
+  const [publicReviewText, setPublicReviewText] = useState('');
+  const [isPostingPublicReview, setIsPostingPublicReview] = useState(false);
+
+  const handlePostPublicReview = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!publicReviewText.trim() || publicReviewText.trim().length < 10) {
+      setError('Please write at least 10 characters for your review.');
+      return;
+    }
+    setIsPostingPublicReview(true);
+    setError(null);
+    try {
+      const res = await fetch('/api/reviews', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          rating: publicRating,
+          projectName: publicProjectName.trim() || undefined,
+          reviewText: publicReviewText.trim(),
+        }),
+      });
+      const data = await res.json();
+      if (res.ok) {
+        setFeedbackMessage(data.message || 'Thank you! Your review is now live on the VJS TECH homepage.');
+        setPublicReviewText('');
+        setPublicProjectName('');
+        setPublicRating(5);
+      } else {
+        setError(data.error || 'Failed to publish review.');
+      }
+    } catch {
+      setError('Network error while publishing review.');
+    } finally {
+      setIsPostingPublicReview(false);
+    }
+  };
   const [updateMessage, setUpdateMessage] = useState('');
   const [isPostingUpdate, setIsPostingUpdate] = useState(false);
 
@@ -1014,6 +1058,96 @@ export const ClientPortal: React.FC = () => {
           ) : null}
         </div>
       )}
+
+      {/* Public Client Review Form (Only verified clients provisioned by Admin) */}
+      <div className="p-6 rounded-2xl border border-vjs-subtle bg-vjs-surface space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-vjs-subtle pb-4">
+          <div>
+            <div className="text-[11px] font-mono uppercase tracking-wider text-[#008899] dark:text-[#00E5FF]">
+              Verified Client Testimonial
+            </div>
+            <h2 className="text-lg font-bold text-vjs-primary">
+              Post a Public Review for VJS TECH
+            </h2>
+            <p className="text-xs text-vjs-secondary">
+              Your review will be displayed publicly on the VJS TECH homepage under your verified client name.
+            </p>
+          </div>
+          <div className="flex items-center gap-1" role="group" aria-label="Select rating">
+            {[1, 2, 3, 4, 5].map(star => (
+              <button
+                key={star}
+                type="button"
+                onClick={() => setPublicRating(star)}
+                aria-label={`Rate ${star} out of 5 stars`}
+                className="p-1 rounded hover:scale-110 transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]"
+              >
+                <Star
+                  className={`w-5 h-5 ${
+                    star <= publicRating
+                      ? 'text-amber-400 fill-amber-400'
+                      : 'text-vjs-muted'
+                  }`}
+                />
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <form onSubmit={handlePostPublicReview} className="space-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label htmlFor="review-project" className="block text-xs font-medium text-vjs-primary mb-1">
+                Project Name (Optional)
+              </label>
+              <input
+                id="review-project"
+                type="text"
+                value={publicProjectName}
+                onChange={e => setPublicProjectName(e.target.value)}
+                placeholder={projects[0]?.name || 'e.g., Enterprise Web Platform'}
+                className="w-full px-3 py-2 text-xs rounded-lg border border-vjs-subtle bg-vjs-surface-elevated text-vjs-primary focus:outline-none focus:ring-2 focus:ring-[#00E5FF]"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-vjs-primary mb-1">
+                Posting As
+              </label>
+              <div className="px-3 py-2 text-xs rounded-lg border border-vjs-subtle bg-vjs-surface-elevated text-vjs-secondary font-mono">
+                {user?.fullName}{user?.organization ? ` • ${user.organization}` : ''}
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label htmlFor="review-text" className="block text-xs font-medium text-vjs-primary mb-1">
+              Your Review *
+            </label>
+            <textarea
+              id="review-text"
+              rows={3}
+              required
+              minLength={10}
+              maxLength={1000}
+              value={publicReviewText}
+              onChange={e => setPublicReviewText(e.target.value)}
+              placeholder="Share your experience working with VJS TECH on architecture, delivery, and quality..."
+              className="w-full px-3 py-2 text-xs rounded-lg border border-vjs-subtle bg-vjs-surface-elevated text-vjs-primary focus:outline-none focus:ring-2 focus:ring-[#00E5FF]"
+            />
+          </div>
+
+          <div className="flex justify-end">
+            <button
+              type="submit"
+              disabled={isPostingPublicReview || publicReviewText.trim().length < 10}
+              className="px-5 py-2.5 rounded-lg bg-[#00E5FF] hover:bg-[#33EBFF] disabled:opacity-50 text-[#050505] font-bold text-xs transition-colors flex items-center gap-2"
+            >
+              <Send className="w-3.5 h-3.5" />
+              <span>{isPostingPublicReview ? 'Publishing...' : 'Publish Review'}</span>
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
   );
 };

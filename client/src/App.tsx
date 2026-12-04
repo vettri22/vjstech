@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
 import { LanguageProvider } from './context/LanguageContext';
@@ -30,26 +30,13 @@ import { Refunds } from './pages/Refunds';
 import { NotFound } from './pages/NotFound';
 
 export const App: React.FC = () => {
-  const [cookiesAccepted, setCookiesAccepted] = useState<boolean>(() => {
-    return localStorage.getItem('vjs_cookie_consent') === 'accepted';
-  });
-
   return (
     <ThemeProvider>
       <LanguageProvider>
         <AuthProvider>
           <Router>
             <ScrollToTop />
-            <CookieBanner
-              hasAccepted={cookiesAccepted}
-              onAccept={() => setCookiesAccepted(true)}
-            />
-            <div
-              aria-hidden={!cookiesAccepted}
-              className={`min-h-screen flex flex-col bg-vjs-main text-vjs-primary antialiased selection:bg-[#00E5FF]/20 selection:text-[#00E5FF] ${
-                !cookiesAccepted ? 'h-screen overflow-hidden pointer-events-none select-none blur-sm' : ''
-              }`}
-            >
+            <div className="min-h-screen flex flex-col bg-vjs-main text-vjs-primary antialiased selection:bg-[#00E5FF]/20 selection:text-[#00E5FF]">
               {/* Accessible Skip Link */}
               <a
                 href="#main-content"
@@ -93,6 +80,7 @@ export const App: React.FC = () => {
                 </Routes>
               </main>
 
+              <CookieBanner />
               <Footer />
             </div>
           </Router>

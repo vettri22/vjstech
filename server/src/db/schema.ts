@@ -189,6 +189,18 @@ CREATE TABLE IF NOT EXISTS audit_events (
   created_at TEXT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS reviews (
+  id TEXT PRIMARY KEY,
+  client_id TEXT NOT NULL,
+  client_name TEXT NOT NULL,
+  organization TEXT,
+  project_name TEXT,
+  rating INTEGER NOT NULL CHECK(rating >= 1 AND rating <= 5),
+  review_text TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  FOREIGN KEY (client_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
 -- Essential Performance & Integrity Indexes
 CREATE INDEX IF NOT EXISTS idx_enquiries_status ON enquiries(status);
 CREATE INDEX IF NOT EXISTS idx_enquiries_ref ON enquiries(reference_code);

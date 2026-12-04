@@ -40,7 +40,10 @@ export const AdminPortal: React.FC = () => {
   const { user, token, logout, isAdmin, isAuthenticated } = useAuth();
   const navigate = useNavigate();
 
-  const [activeTab, setActiveTab] = useState<'enquiries' | 'projects' | 'clients' | 'unlocks' | 'portfolio' | 'team' | 'audit'>('enquiries');
+  const [activeTab, setActiveTab] = useState<'enquiries' | 'projects' | 'clients' | 'unlocks' | 'portfolio' | 'team' | 'reviews' | 'audit'>('enquiries');
+
+  // Client Reviews moderation state
+  const [reviews, setReviews] = useState<any[]>([]);
 
   // Enquiries state
   const [enquiries, setEnquiries] = useState<any[]>([]);
@@ -211,8 +214,34 @@ export const AdminPortal: React.FC = () => {
         const unlockData = await unlockRes.json();
         setUnlockRequests(unlockData.requests || []);
       }
+
+      // Load Client Reviews
+      const reviewsRes = await fetch('/api/reviews');
+      if (reviewsRes.ok) {
+        const reviewsData = await reviewsRes.json();
+        setReviews(reviewsData.reviews || []);
+      }
     } catch (err) {
       console.error('Error loading admin portal data:', err);
+    }
+  };
+
+  const handleDeleteReview = async (reviewId: string) => {
+    if (!window.confirm('Are you sure you want to permanently delete this client review?')) return;
+    try {
+      const res = await fetch(`/api/reviews/${reviewId}`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (res.ok) {
+        setReviews(prev => prev.filter(r => r.id !== reviewId));
+        setFeedbackMessage('Client review deleted successfully.');
+      } else {
+        const data = await res.json();
+        alert(data.error || 'Failed to delete review.');
+      }
+    } catch {
+      alert('Network error deleting review.');
     }
   };
 
@@ -1120,6 +1149,19 @@ export const AdminPortal: React.FC = () => {
         >
           <Users className="w-3.5 h-3.5" />
           <span>Team ({team.length})</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveTab('reviews')}
+          className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
+            activeTab === 'reviews'
+              ? 'bg-[#00E5FF] text-[#050505] shadow-sm'
+              : 'border border-vjs-subtle bg-vjs-surface text-vjs-secondary hover:text-vjs-primary'
+          }`}
+        >
+          <Star className="w-3.5 h-3.5" />
+          <span>Reviews ({reviews.length})</span>
         </button>
 
         <button
@@ -3023,6 +3065,75 @@ export const AdminPortal: React.FC = () => {
               </div>
             ))}
           </div>
+        </div>
+      )}
+
+      {/* Tab: Client Reviews Moderation */}
+      {activeTab === 'reviews' && (
+        <div className="space-y-4">
+          <div className="flex items-center justify-between gap-4">
+            <div>
+              <h2 className="text-base font-bold text-vjs-primary">Verified Client Reviews</h2>
+              <p className="text-xs text-vjs-secondary">
+                Reviews posted by admin-provisioned clients appear on the homepage. You can delete any review here.
+              </p>
+            </div>
+          </div>
+
+          {reviews.length === 0 ? (
+            <div className="p-8 rounded-2xl border border-vjs-subtle bg-vjs-surface text-center text-xs text-vjs-muted">
+              No client reviews have been posted yet.
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {reviews.map(rev => (
+                <div
+                  key={rev.id}
+                  className="p-5 rounded-2xl border border-vjs-subtle bg-vjs-surface space-y-3 flex flex-col justify-between"
+                >
+                  <div className="space-y-2.5">
+                    <div className="flex items-start justify-between gap-3">
+                      <div>
+                        <div className="text-sm font-bold text-vjs-primary">{rev.client_name}</div>
+                        <div className="text-[11px] font-mono text-vjs-muted">
+                          {rev.organization || 'Verified Client'}
+                          {rev.project_name ? ` • ${rev.project_name}` : ''}
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteReview(rev.id)}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-red-500/40 bg-red-500/10 hover:bg-red-500/20 text-red-400 text-[11px] font-bold transition-colors"
+                        title="Delete review"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                        <span>Delete</span>
+                      </button>
+                    </div>
+
+                    <div className="flex items-center gap-1">
+                      {[1, 2, 3, 4, 5].map(star => (
+                        <Star
+                          key={star}
+                          className={`w-3.5 h-3.5 ${
+                            star <= rev.rating ? 'text-amber-400 fill-amber-400' : 'text-vjs-muted'
+                          }`}
+                        />
+                      ))}
+                    </div>
+
+                    <p className="text-xs text-vjs-secondary leading-relaxed">
+                      &ldquo;{rev.review_text}&rdquo;
+                    </p>
+                  </div>
+
+                  <div className="pt-2 border-t border-vjs-subtle text-[10px] font-mono text-vjs-muted">
+                    Posted {new Date(rev.created_at).toLocaleString()}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       )}
 

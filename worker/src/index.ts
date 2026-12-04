@@ -954,6 +954,93 @@ app.post('/api/projects/:id/messages', requireAuth, async (c) => {
   return c.json({ success: true }, 201);
 });
 
+// ==========================================
+// CLIENT REVIEWS ROUTES
+// ==========================================
+const reviewSchema = z.object({
+  rating: z.number().int().min(1).max(5),
+  projectName: z.string().max(120).optional(),
+  reviewText: z.string().min(10, 'Review must be at least 10 characters long').max(1000),
+});
+
+app.get('/api/reviews', async (c) => {
+  const { results } = await c.env.DB.prepare('SELECT * FROM reviews ORDER BY created_at DESC').all();
+  return c.json({ reviews: results });
+});
+
+app.post('/api/reviews', requireAuth, async (c) => {
+  const user = c.get('user');
+  if (user.role !== 'client') {
+    return c.json({ error: 'Only verified client accounts can post reviews.' }, 403);
+  }
+  const body = await c.req.json().catch(() => ({}));
+  const parsed = reviewSchema.safeParse(body);
+  if (!parsed.success) return c.json({ error: parsed.error.errors[0].message }, 400);
+
+  const client = await c.env.DB.prepare(
+    "SELECT id, full_name, organization, COALESCE(client_status, 'active') as client_status FROM users WHERE id = ? AND role = 'client'"
+  )
+    .bind(user.id)
+    .first<any>();
+
+  if (!client || client.client_status === 'inactive') {
+    return c.json({ error: 'Active client account required to post reviews.' }, 403);
+  }
+
+  const id = crypto.randomUUID();
+  const now = new Date().toISOString();
+  const { rating, projectName, reviewText } = parsed.data;
+
+  await c.env.DB.prepare(
+    `INSERT INTO reviews (id, client_id, client_name, organization, project_name, rating, review_text, created_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
+  )
+    .bind(id, client.id, client.full_name, client.organization || null, projectName?.trim() || null, rating, reviewText.trim(), now)
+    .run();
+
+  await logAudit(c.env.DB, {
+    userId: client.id,
+    action: 'CLIENT_REVIEW_POSTED',
+    entityType: 'REVIEW',
+    entityId: id,
+    details: { rating, projectName },
+    ipAddress: c.req.header('cf-connecting-ip') || '',
+  });
+
+  return c.json(
+    {
+      success: true,
+      review: {
+        id,
+        client_id: client.id,
+        client_name: client.full_name,
+        organization: client.organization || null,
+        project_name: projectName?.trim() || null,
+        rating,
+        review_text: reviewText.trim(),
+        created_at: now,
+      },
+      message: 'Thank you! Your review has been published.',
+    },
+    201
+  );
+});
+
+app.delete('/api/reviews/:id', requireAdmin, async (c) => {
+  const id = c.req.param('id') || '';
+  const existing = await c.env.DB.prepare('SELECT id FROM reviews WHERE id = ?').bind(id).first();
+  if (!existing) return c.json({ error: 'Review not found.' }, 404);
+  await c.env.DB.prepare('DELETE FROM reviews WHERE id = ?').bind(id).run();
+  await logAudit(c.env.DB, {
+    userId: c.get('user').id,
+    action: 'ADMIN_DELETED_REVIEW',
+    entityType: 'REVIEW',
+    entityId: id,
+    ipAddress: c.req.header('cf-connecting-ip') || '',
+  });
+  return c.json({ success: true, message: 'Review deleted successfully.' });
+});
+
 // Catch-all 404 for unmatched /api/*
 app.all('/api/*', (c) => c.json({ error: 'The requested API route does not exist.' }, 404));
 

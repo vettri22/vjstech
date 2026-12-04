@@ -15,6 +15,8 @@ import {
   ExternalLink,
   Maximize2,
   Images,
+  Star,
+  Quote,
 } from 'lucide-react';
 import { TechnicalIllustration } from '../components/TechnicalIllustration';
 import { servicesData } from '../data/servicesData';
@@ -25,6 +27,7 @@ import { ImageLightboxModal } from '../components/ImageLightboxModal';
 export const Home: React.FC = () => {
   const { t } = useLanguage();
   const [projectsList, setProjectsList] = React.useState<any[]>(portfolioData);
+  const [reviews, setReviews] = React.useState<any[]>([]);
   const [lightboxOpen, setLightboxOpen] = React.useState(false);
   const [lightboxImages, setLightboxImages] = React.useState<string[]>([]);
   const [lightboxIndex, setLightboxIndex] = React.useState(0);
@@ -68,6 +71,15 @@ export const Home: React.FC = () => {
       .catch(err => {
         console.warn('Home live portfolio fallback:', err);
       });
+
+    fetch('/api/reviews')
+      .then(res => (res.ok ? res.json() : null))
+      .then(data => {
+        if (data && Array.isArray(data.reviews)) {
+          setReviews(data.reviews);
+        }
+      })
+      .catch(() => {});
   }, []);
 
   // Icons map for service categories
@@ -541,6 +553,94 @@ export const Home: React.FC = () => {
             </div>
           </div>
         </div>
+      </section>
+
+      {/* 7. VERIFIED CLIENT REVIEWS (CINEMATIC MOVING SHOWCASE) */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8 space-y-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-vjs-subtle">
+          <div className="space-y-2">
+            <div className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-[#008899] dark:text-[#00E5FF]">
+              <Star className="w-3.5 h-3.5 fill-current" />
+              <span>Verified Client Feedback</span>
+            </div>
+            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-vjs-primary">
+              What Our Clients Say
+            </h2>
+            <p className="text-sm text-vjs-secondary">
+              Authentic reviews published directly by verified VJS TECH clients.
+            </p>
+          </div>
+          <Link
+            to="/login"
+            className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#008899] dark:text-[#00E5FF] hover:underline shrink-0"
+          >
+            <span>Client Portal Review</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+
+        {reviews.length === 0 ? (
+          <div className="p-8 rounded-2xl border border-vjs-subtle bg-vjs-surface text-center space-y-2">
+            <p className="text-sm text-vjs-secondary">
+              Verified client reviews will appear here as projects are delivered.
+            </p>
+            <p className="text-xs font-mono text-vjs-muted">
+              Have an active client account? Sign in to the Client Portal to post your review.
+            </p>
+          </div>
+        ) : (
+          <div className="relative overflow-hidden vjs-marquee-container py-2">
+            {/* Cinematic edge fade masks */}
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-20 z-10 bg-gradient-to-r from-[var(--bg-main)] to-transparent" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-20 z-10 bg-gradient-to-l from-[var(--bg-main)] to-transparent" />
+
+            <div className="vjs-marquee-track gap-6">
+              {[...reviews, ...reviews, ...(reviews.length < 3 ? [...reviews, ...reviews] : [])].map((rev, idx) => (
+                <article
+                  key={`${rev.id}-${idx}`}
+                  className="w-[320px] sm:w-[380px] shrink-0 p-6 rounded-2xl border border-vjs-subtle bg-vjs-surface hover:border-[#00E5FF]/50 transition-all duration-300 shadow-lg relative overflow-hidden group flex flex-col justify-between space-y-4"
+                >
+                  <div className="pointer-events-none absolute -top-12 -right-12 w-32 h-32 rounded-full bg-[#00E5FF]/5 dark:bg-[#00E5FF]/10 blur-2xl group-hover:bg-[#00E5FF]/20 transition-colors" />
+
+                  <div className="space-y-3 relative z-10">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-1">
+                        {[1, 2, 3, 4, 5].map(star => (
+                          <Star
+                            key={star}
+                            className={`w-3.5 h-3.5 ${
+                              star <= rev.rating ? 'text-amber-400 fill-amber-400' : 'text-vjs-muted'
+                            }`}
+                          />
+                        ))}
+                      </div>
+                      <Quote className="w-4 h-4 text-[#6D28D9] dark:text-[#00E5FF]/60" />
+                    </div>
+
+                    <p className="text-xs sm:text-sm text-vjs-secondary leading-relaxed line-clamp-4">
+                      &ldquo;{rev.review_text}&rdquo;
+                    </p>
+                  </div>
+
+                  <div className="pt-3 border-t border-vjs-subtle flex items-center justify-between gap-2 relative z-10">
+                    <div className="min-w-0">
+                      <div className="text-xs font-bold text-vjs-primary truncate">
+                        {rev.client_name}
+                      </div>
+                      <div className="text-[11px] font-mono text-vjs-muted truncate">
+                        {rev.organization || 'Verified Client'}
+                        {rev.project_name ? ` • ${rev.project_name}` : ''}
+                      </div>
+                    </div>
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#008899]/10 dark:bg-[#00E5FF]/10 text-[#008899] dark:text-[#00E5FF] border border-[#008899]/30 dark:border-[#00E5FF]/30 shrink-0">
+                      Verified
+                    </span>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        )}
       </section>
 
       {/* Fullscreen Interactive Lightbox Modal */}
